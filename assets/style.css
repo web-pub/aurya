@@ -185,3 +185,8 @@ a{color:var(--royal);text-decoration:none;}
 .chat-msg .meta{font-size:10px;opacity:.6;margin-top:3px;}
 .chat-input-row{display:flex;gap:8px;}
 .chat-input-row input{flex:1;}
+
+/* Accès Hexelya (connexion Google du super admin) : lien discret */
+.login-google{text-align:center;margin-top:10px;}
+.lien-discret{background:none;border:0;padding:8px 6px;min-height:44px;color:var(--cream);opacity:.75;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.lien-discret:hover,.lien-discret:focus-visible{opacity:1;}

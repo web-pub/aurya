@@ -1,22 +1,30 @@
-// Projet : Aurya — Version V01-035
+// Projet : Aurya — Version V01-036
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Connecté : compte identifiant/mot de passe, ou compte Google seulement
+    // s'il est lié au super admin (Accès Hexelya). Un autre compte Google est refusé partout.
+    function authOK() {
+      return request.auth != null
+        && (request.auth.token.firebase.sign_in_provider != 'google.com'
+            || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
     // Documents des membres : profil, postes, projets, réels encodés
     match /auryaUsers/{userId} {
       // Lecture : le membre lui-même, ou l'admin (aperçu global pour le conseil)
-      allow get: if request.auth != null && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
-      allow list: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow get: if authOK() && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      allow list: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
 
       // Création : le membre lui-même (onboarding), ou l'admin (création de compte depuis l'espace conseil)
-      allow create: if request.auth != null && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      allow create: if authOK() && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
 
       // Modification : le membre lui-même à tout moment,
       // ou l'admin si le membre a coché la case d'autorisation,
       // ou l'admin dans tous les cas pour archiver/désarchiver uniquement (gestion de compte,
       // ne touche à aucune donnée financière donc pas besoin du consentement)
-      allow update: if request.auth != null && (
+      allow update: if authOK() && (
         (request.auth.uid == userId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['archived'])) ||
         (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && resource.data.profile.consentementAdmin == true) ||
         (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['archived']))
@@ -24,12 +32,12 @@ service cloud.firestore {
 
       // Suppression : jamais par le membre lui-même (pour éviter un effacement accidentel),
       // et par l'admin uniquement si le membre a explicitement demandé la suppression de son compte.
-      allow delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && resource.data.profile.suppressionDemandee == true;
+      allow delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && resource.data.profile.suppressionDemandee == true;
     }
 
     // Liste des administrateurs (ajoutée manuellement depuis la console Firebase)
     match /admins/{adminId} {
-      allow get: if request.auth != null && request.auth.uid == adminId;
+      allow get: if authOK() && request.auth.uid == adminId;
       allow list, create, update, delete: if false;
     }
 
@@ -37,12 +45,12 @@ service cloud.firestore {
     // ce qui permet de vérifier que l'expéditeur déclaré est bien la personne connectée —
     // impossible à valider si les messages étaient stockés dans un simple tableau)
     match /chats/{userId} {
-      allow read: if request.auth != null && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      allow read: if authOK() && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
       allow write: if false; // le document racine n'est jamais écrit directement
 
       match /messages/{messageId} {
-        allow read: if request.auth != null && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
-        allow create: if request.auth != null
+        allow read: if authOK() && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+        allow create: if authOK()
           && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)))
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.keys().hasOnly(['senderId','text','ts'])
@@ -58,7 +66,7 @@ service cloud.firestore {
     // écriture réservée à l'admin depuis l'onglet "Contenu du site"
     match /siteContent/{docId} {
       allow read: if true;
-      allow write: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow write: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     // Demandes "Devenez membre" (formulaire public sur la page de connexion, non authentifié)
@@ -76,7 +84,7 @@ service cloud.firestore {
         && (request.resource.data.mdpSouhaite.size() == 0 || request.resource.data.mdpSouhaite.size() >= 6)
         && request.resource.data.mdpSouhaite.size() <= 100
         && request.resource.data.creeLe is string && request.resource.data.creeLe.size() <= 40;
-      allow read, update, delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow read, update, delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     // Demandes de réservation / rendez-vous conseil (formulaire public, non authentifié)
@@ -90,7 +98,7 @@ service cloud.firestore {
         && request.resource.data.dateSouhaitee is string && request.resource.data.dateSouhaitee.size() <= 50
         && request.resource.data.message is string && request.resource.data.message.size() <= 1000
         && request.resource.data.creeLe is string && request.resource.data.creeLe.size() <= 40;
-      allow read, update, delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow read, update, delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     // Messages du formulaire de contact public (page contact.html, non authentifié)
     match /contacts/{contactId} {
@@ -101,7 +109,7 @@ service cloud.firestore {
         && request.resource.data.email is string && request.resource.data.email.size() > 0 && request.resource.data.email.size() <= 200
         && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 3000
         && request.resource.data.creeLe is string && request.resource.data.creeLe.size() <= 40;
-      allow read, update, delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow read, update, delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     // Livre d'or (page publique) : n'importe qui peut proposer un message, seules les
     // entrées validées par l'admin sont visibles publiquement ; l'admin voit et gère tout.
@@ -111,14 +119,14 @@ service cloud.firestore {
         && request.resource.data.prenom is string && request.resource.data.prenom.size() > 0 && request.resource.data.prenom.size() <= 100
         && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 500
         && request.resource.data.creeLe is string && request.resource.data.creeLe.size() <= 40;
-      allow read: if resource.data.statut == "valide" || (request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
-      allow update, delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow read: if resource.data.statut == "valide" || (authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      allow update, delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     // Conseils publiés sur la page publique "Conseils" — gérés un par un depuis l'admin
     // (ajout, modification, publication, masquage), lecture publique seulement si publié.
     match /conseils/{conseilId} {
-      allow read: if resource.data.statut == "publie" || (request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
-      allow create, update, delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow read: if resource.data.statut == "publie" || (authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      allow create, update, delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
   }
 }

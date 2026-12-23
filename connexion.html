@@ -35,6 +35,7 @@
       <div style="height:16px;"></div>
       <button id="login-submit" class="btn btn-primary" style="width:100%;">Me connecter →</button>
       <p class="muted-dark" style="font-size:12px;text-align:center;margin-top:12px;">Identifiant et mot de passe te sont attribués par Hélène.</p>
+      <p class="login-google"><button type="button" class="lien-discret" id="login-google">Accès Hexelya</button></p>
     </div>
 
     <div class="divider-row"><hr/>ou<hr/></div>
@@ -114,8 +115,9 @@ if(!initFirebaseApp()){
   const auth = firebase.auth();
   const db = firebase.firestore();
   let redirecting = false;
+  let googleEnCours = false;
   async function redirectAfterLogin(user){
-    if(redirecting) return; redirecting = true;
+    if(redirecting || googleEnCours) return; redirecting = true;
     try{
       const adminSnap = await db.collection("admins").doc(user.uid).get();
       window.location.href = adminSnap.exists ? "admin.html" : "app.html";
@@ -141,6 +143,48 @@ if(!initFirebaseApp()){
       errEl.textContent = translateAuthError(e.code);
       errEl.style.display = "block";
       btn.disabled = false; btn.textContent = "Me connecter →";
+    }
+  });
+
+  // Accès Hexelya : connexion Google réservée au super admin.
+  // Champs remplis : connexion habituelle puis liaison du compte Google (une seule fois).
+  // Champs vides : connexion Google directe, refusée si le compte n'est pas lié au super admin.
+  document.getElementById("login-google").addEventListener("click", async ()=>{
+    const idVal = document.getElementById("login-id").value.trim();
+    const pwdVal = pwdInput.value;
+    const errEl = document.getElementById("login-error");
+    errEl.style.display = "none";
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    const estAdmin = async (u)=>{ try{ return (await db.collection("admins").doc(u.uid).get()).exists; }catch(e){ return false; } };
+    googleEnCours = true;
+    try{
+      if(idVal && pwdVal){
+        const cred = await auth.signInWithEmailAndPassword(identifiantToEmail(idVal), pwdVal);
+        if(!(await estAdmin(cred.user))){
+          await auth.signOut();
+          throw { code: "hexelya/refuse" };
+        }
+        try{ await cred.user.linkWithPopup(provider); }
+        catch(e){ if(e.code !== "auth/provider-already-linked") throw e; }
+        window.location.href = "admin.html";
+        return;
+      }
+      const res = await auth.signInWithPopup(provider);
+      if(!(await estAdmin(res.user))){
+        try{ await res.user.delete(); }catch(e){ await auth.signOut(); }
+        throw { code: "hexelya/non-lie" };
+      }
+      window.location.href = "admin.html";
+    }catch(e){
+      googleEnCours = false;
+      if(e && e.code === "auth/popup-closed-by-user") return;
+      errEl.textContent = (e && e.code === "hexelya/non-lie")
+        ? "Compte Google pas encore lié. Saisissez une fois votre identifiant et votre mot de passe, puis touchez « Accès Hexelya »."
+        : (e && e.code === "hexelya/refuse") ? "Cet accès est réservé au super admin."
+        : (e && e.code === "auth/credential-already-in-use") ? "Ce compte Google est déjà lié à un autre compte."
+        : translateAuthError(e && e.code);
+      errEl.style.display = "block";
     }
   });
 
