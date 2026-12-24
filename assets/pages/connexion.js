@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-050. Script de la page connexion.html */
+/* Projet : Aurya — Version V01-051. Script de la page connexion.html */
 document.getElementById("logo").src = LOGO_WORDMARK;
 document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
 document.getElementById("year").textContent = new Date().getFullYear();

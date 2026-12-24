@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-050. Script de la page admin.html */
+/* Projet : Aurya — Version V01-051. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-050</span>
+          <span class="version-tag">V01-051</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -914,7 +914,7 @@ const CONSEILS_MENSUELS = [
   {date:"2027-11-01", titre:"17. Écrivez votre liste avant les promotions", texte:"Notez ce dont vous avez besoin et le prix habituel, avant l'arrivée des promotions. Le jour venu, comparez avec votre liste. Un article qui n'y figure pas reste une dépense en plus, même à moitié prix."},
   {date:"2027-12-01", titre:"18. Donnez un plafond aux fêtes", texte:"Fixez un montant total pour décembre, puis partagez-le : cadeaux, repas, déplacements, sorties. Quand vous dépassez dans une case, diminuez une autre. Janvier commencera plus légèrement."},
 ];
-const dateConseilFr = d => new Date(d+"T12:00:00Z").toLocaleDateString('fr-BE', {day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Brussels'});
+const dateConseilFr = d => new Date(d+"T12:00:00Z").toLocaleDateString('fr-BE', {day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Brussels'}).replace(/^1 /, "1er ");
 /* Premier 1er du mois sans conseil prévu */
 function prochainMoisLibre(){
   const pris = new Set(conseilsList.map(c=> String(c.dateParution||"").slice(0,7)));
