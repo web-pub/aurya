@@ -8,6 +8,7 @@
 // 3. Signale les nouvelles pages à IndexNow (Bing et autres).
 // Tests : BLOG_SOURCE_JSON = fichier local au lieu de Firestore, sans envoi.
 // ===================================================================
+import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { SITE, esc, slugValide, titrePage, metaDescription, articleHtml, carteHtml, imageSure, ldArticle, voisins } from '../assets/blog-rendu.js';
 
@@ -44,11 +45,15 @@ await mkdir('blog', { recursive: true });
 // Pages des articles
 const modele = await readFile('scripts/modele-article.html', 'utf8');
 const attendus = new Set();
+const enLigne = new Set(articles.map(a => a.id));
+// Un lien vers un article pas encore paru reste du simple texte ; il devient un lien à sa sortie.
+const liensSurs = h => h.replace(/<a href="blog\/([a-z0-9-]+)\.html">(.*?)<\/a>/g, (m, id, t) => enLigne.has(id) ? m : t);
 for (const a of articles) {
   const url = `${SITE}blog/${a.id}.html`;
+  if (a.image && !existsSync(a.image)) { console.log('Photo absente, article publié sans : ' + a.image); a.image = ''; }
   const ld = [ldArticle(a), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Accueil', SITE], ['Blog', SITE + 'blog.html'], [a.titre, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }]
     .map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
-  const valeurs = { TITRE: esc(titrePage(a)), DESCRIPTION: esc(metaDescription(a.description || a.enBref)), URL: url, IMAGE: SITE + (imageSure(a.image) || 'assets/og-aurya.png'), DATE: a.date.toISOString(), LD: ld, ARTICLE: articleHtml(a, voisins(a, articles)) };
+  const valeurs = { TITRE: esc(titrePage(a)), DESCRIPTION: esc(metaDescription(a.description || a.enBref)), URL: url, IMAGE: SITE + (imageSure(a.image) || 'assets/og-aurya.png'), DATE: a.date.toISOString(), LD: ld, ARTICLE: liensSurs(articleHtml(a, voisins(a, articles))) };
   await ecrire(`blog/${a.id}.html`, modele.replace(/\{\{([A-Z]+)\}\}/g, (m, k) => valeurs[k] ?? m));
   attendus.add(a.id + '.html');
 }

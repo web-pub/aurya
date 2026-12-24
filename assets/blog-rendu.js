@@ -10,6 +10,9 @@ export const SITE = 'https://web-pub.github.io/aurya/';
 
 export const THEMES = {
   budget: 'Mon budget',
+  premiers: 'Mes premiers budgets',
+  famille: 'L\'argent en famille',
+  achat: 'Pouvoir d\'achat',
   monde: 'Le budget dans le monde',
   conseils: 'Conseils pratiques',
   epargne: 'Épargne et projets',
@@ -37,7 +40,8 @@ export function dateFr(d) {
 function liens(t) {
   return t.replace(/ ([:?!»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/\*\*([^*\n]{1,200})\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]\n]{1,120})\]\(((?:blog\/)?[a-z0-9-]+\.html(?:#[a-z0-9-]+)?)\)/g, '<a href="$2">$1</a>')
-    .replace(/(\d) (\d{3})(?!\d)/g, '$1&#8239;$2').replace(/(\d) €/g, '$1&nbsp;€');
+    .replace(/\[([^\]\n]{1,200})\]\((https:\/\/[a-z0-9.-]+\/[A-Za-z0-9\/._-]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(\d) (\d{3})(?!\d)/g, '$1&#8239;$2').replace(/(\d) ([€%])/g, '$1&nbsp;$2');
 }
 const ligne = t => liens(esc(t));
 
@@ -65,6 +69,11 @@ export function corpsHtml(contenu) {
     const l = b.split('\n').map(x => x.trim());
     if (l.every(x => x.startsWith('- '))) return `<ul>${l.map(x => `<li>${ligne(x.slice(2))}</li>`).join('')}</ul>`;
     if (l.every(x => /^\d+\. /.test(x))) return `<ol>${l.map(x => `<li>${ligne(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
+    // Tableau « | a | b | » : 1re ligne = titres, 2e ligne = alignement (---: à droite)
+    if (l.length > 2 && l.every(x => x.startsWith('|') && x.endsWith('|')) && /^\|[\s:|-]+\|$/.test(l[1])) {
+      const cel = x => x.slice(1, -1).split('|').map(c => c.trim()), al = cel(l[1]).map(c => c.endsWith(':') ? ' class="droite"' : '');
+      return `<div class="table-article"><table><thead><tr>${cel(l[0]).map((c, i) => `<th scope="col"${al[i]}>${ligne(c)}</th>`).join('')}</tr></thead><tbody>${l.slice(2).map(r => `<tr>${cel(r).map((c, i) => `<td${al[i]}>${ligne(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
     return `<p>${l.map(ligne).join('<br>')}</p>`;
   }).join('\n');
 }
@@ -84,7 +93,7 @@ export function articleHtml(a, autres = []) {
   <p class="article-meta">Par <a href="histoire.html">Hélène Laruelle</a> · <time datetime="${a.date.toISOString()}">${esc(dateFr(a.date))}</time> · ${minutes} min de lecture</p>
   ${imageSure(a.image) ? `<figure class="article-photo"><img src="${imageSure(a.image)}" width="1200" height="630" alt="${esc(a.imageAlt)}"></figure>` : ''}<p class="article-chapo">${ligne(a.enBref)}</p>
 ${corpsHtml(a.contenu)}
-  <p class="article-avert">Article à visée informative. Il ne remplace pas l'avis d'un professionnel agréé (comptable, conseiller financier, avocat).</p>
+  <p class="article-avert">Les informations et conseils proposés par Aurya ont un caractère informatif et pédagogique. Ils ne constituent pas une consultation financière, comptable, fiscale ou juridique réglementée et ne garantissent aucun résultat. Chaque situation étant différente, il appartient au lecteur d'apprécier la pertinence des conseils au regard de sa situation personnelle et, si nécessaire, de consulter un professionnel compétent. La responsabilité de l'auteure ne peut être engagée du seul fait de l'application de ces conseils, dans les limites prévues par la législation applicable.</p>
 </article>
 <div class="card article-appel">
   <p>Envie de faire le point sur votre budget ?</p>

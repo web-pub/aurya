@@ -306,3 +306,8 @@ a{color:var(--royal);text-decoration:none;}
 .article-photo img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:14px;}
 .avert-bas{font-size:13px;line-height:1.6;color:var(--muted);margin:24px 0 0;}
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.table-article{overflow-x:auto;margin:16px 0;}
+.table-article table{display:table;font-size:15px;}
+.table-article .droite{text-align:right;white-space:nowrap;padding-right:0;}
+.table-article td,.table-article th{padding:9px 12px 9px 0;}
+.article li a,.article p a{overflow-wrap:anywhere;}

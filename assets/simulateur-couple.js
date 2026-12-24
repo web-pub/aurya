@@ -40,7 +40,7 @@ function calculer() {
   const versement = v => v > 0 ? `verse ${euros(v)} sur le compte commun` : v < 0 ? `a déjà payé ${euros(-v)} de trop, à récupérer` : 'n\'a rien à verser';
   const colonne = (nom, p, part, moitie, reste, v) => `<div class="card sim-part"><h3 class="display">${esc(nom)}</h3><p class="sim-montant">${euros(part)}</p><p class="muted">par mois, soit ${pct(p)} des dépenses</p>
     <dl><div><dt>Il lui reste</dt><dd>${euros(reste)}</dd></div><div><dt>Avec un partage 50/50</dt><dd>${euros(moitie)}</dd></div></dl><p class="sim-versement">${esc(nom)} ${versement(v)}.</p></div>`;
-  $('sim-resultat').innerHTML = `<p>Dépenses communes : <strong>${euros(r.total)} par mois</strong>.</p>
+  $('sim-resultat').innerHTML = `<p>Dépenses communes : <strong>${euros(r.total)} par mois</strong>. Chacun y consacre <strong>${pct(r.total / (ra + rb) * 100)}</strong> de son revenu.</p>
     <div class="sim-barre" role="img" aria-label="${esc(A)} ${pct(r.pourcentA)}, ${esc(B)} ${pct(r.pourcentB)}"><span></span></div>
     <div class="sim-parts">${colonne(A, r.pourcentA, r.partA, r.moitieA, r.resteA, r.versementA)}${colonne(B, r.pourcentB, r.partB, r.moitieB, r.resteB, r.versementB)}</div>
     ${r.total > ra + rb ? '<p class="compte-info erreur">Vos dépenses communes dépassent vos revenus.</p>' : ''}

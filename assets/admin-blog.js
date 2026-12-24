@@ -121,15 +121,15 @@ async function supprimer(a) {
 }
 
 // Horaires fixés par Hélène (24/12/2026), heure belge :
-// articles généraux le dimanche à 18 h, tous les 15 jours ; rubrique Enfants
+// articles généraux chaque dimanche à 18 h (premier dimanche libre) ; rubrique Enfants
 // le 1er mercredi du mois à 17 h 30.
 function prochaineDate(theme) {
-  const enfants = theme === 'enfants';
-  const futurs = articles.filter(a => (a.theme === 'enfants') === enfants).map(a => +a.date).filter(t => t > Date.now());
-  let d = new Date(futurs.length ? Math.max(...futurs) + (enfants ? 1 : 14) * JOUR : Date.now() + JOUR);
-  const convient = x => enfants ? jourSemaine(x) === 'Wed' && +versChamp(x).slice(8, 10) <= 7 : jourSemaine(x) === 'Sun';
+  const enfants = theme === 'enfants', jour = d => versChamp(d).slice(0, 10);
+  const pris = new Set(articles.filter(a => (a.theme === 'enfants') === enfants).map(a => jour(a.date)));
+  const convient = x => !pris.has(jour(x)) && (enfants ? jourSemaine(x) === 'Wed' && +jour(x).slice(8) <= 7 : jourSemaine(x) === 'Sun');
+  let d = new Date(Date.now() + JOUR);
   while (!convient(d)) d = new Date(+d + JOUR);
-  return depuisChamp(versChamp(d).slice(0, 10) + (enfants ? 'T17:30' : 'T18:00'));
+  return depuisChamp(jour(d) + (enfants ? 'T17:30' : 'T18:00'));
 }
 function identifiant(titre) {
   const s = titre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').slice(0, 65).replace(/^-+|-+$/g, '') || 'article';
@@ -153,7 +153,7 @@ function editer(art) {
     ${champ('motsCles', 'Mots-clés, séparés par des virgules')}<input class="blog-champ" id="ba-motsCles" value="${esc(a.motsCles)}"></div>
     ${champ('image', 'Photo (ex. assets/blog/budget-mensuel-2027-aurya.webp)')}<input class="blog-champ" id="ba-image" autocapitalize="none" value="${esc(a.image)}"></div>
     ${champ('imageAlt', 'Description de la photo, pour les personnes malvoyantes')}<input class="blog-champ" id="ba-imageAlt" value="${esc(a.imageAlt)}"></div>
-    ${champ('contenu', 'Texte. Une ligne vide sépare deux paragraphes, « ## » fait un intertitre, « - » une liste, **deux étoiles** du gras')}<textarea class="blog-champ" id="ba-contenu" rows="20">${esc(a.contenu)}</textarea></div>
+    ${champ('contenu', 'Texte. Une ligne vide sépare deux paragraphes, « ## » fait un intertitre, « - » une liste, **deux étoiles** du gras, « | a | b | » un tableau')}<textarea class="blog-champ" id="ba-contenu" rows="20">${esc(a.contenu)}</textarea></div>
     <p class="compte-info erreur" id="ba-info" role="status" hidden></p>
     <div class="blog-actions"><button class="btn btn-primary" data-enregistrer="non">${art && !art.brouillon ? 'Enregistrer' : 'Programmer'}</button><button class="btn btn-ghost" data-enregistrer="oui">Garder en brouillon</button></div>
   </div>`;
