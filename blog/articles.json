@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "id": "regle-des-24-heures-avant-d-acheter",
+  "titre": "La règle des 24 heures : avant d'acheter, attendez demain",
+  "enBref": "Vous avez repéré une veste, un gadget ou une déco pour la maison, et vous vous dites : « Allez, je me fais plaisir. » Pourquoi pas, mais demain.",
+  "date": "2026-12-20T17:00:00.000Z"
+ },
+ {
+  "id": "besoin-ou-envie-avant-d-acheter",
+  "titre": "Besoin ou envie ? La question à se poser avant d'acheter",
+  "enBref": "Se faire plaisir a sa place dans un budget. Encore faut-il savoir quand on le fait.",
+  "date": "2026-12-06T17:00:00.000Z"
+ },
+ {
+  "id": "factures-annuelles-divisees-par-12",
+  "titre": "Divisez vos factures annuelles par 12",
+  "enBref": "L'assurance auto n'est pas un imprévu : elle revient chaque année. Il suffit de la préparer.",
+  "date": "2026-11-22T17:00:00.000Z"
+ },
+ {
+  "id": "fonds-d-urgence-combien-prevoir",
+  "titre": "Le fonds d'urgence : combien prévoir et où le garder",
+  "enBref": "Une panne de voiture coûte cher. Sans réserve, elle devient une dette. Voici comment constituer la vôtre, sans se presser.",
+  "date": "2026-11-08T17:00:00.000Z"
+ },
+ {
+  "id": "savoir-ce-qu-il-reste-chaque-mois",
+  "titre": "Savoir ce qu'il vous reste vraiment chaque mois",
+  "enBref": "Le solde affiché par la banque ne dit pas ce que vous pouvez dépenser. Une liste faite une seule fois donne la réponse.",
+  "date": "2026-10-25T17:00:00.000Z"
+ },
+ {
+  "id": "epargner-des-le-jour-du-salaire",
+  "titre": "Épargnez dès que le salaire arrive",
+  "enBref": "Mettre de côté « ce qu'il reste » à la fin du mois, c'est souvent mettre de côté zéro. Inversez l'ordre.",
+  "date": "2026-10-11T16:00:00.000Z"
+ }
+]
