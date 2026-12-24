@@ -11,12 +11,13 @@ TU = dict(aies='ayez', es='êtes', paies='payez', possèdes='possédez', suis='s
   viens='venez', deviens='devenez', lis='lisez', choisis='choisissez', crois='croyez', perds='perdez', vends='vendez', attends='attendez',
   determines='déterminez', gères='gérez', achètes='achetez', considères='considérez', préfères='préférez', espères='espérez', acceptes='acceptez', sors='sortez', ouvres='ouvrez', établis='établissez')
 TU['as'] = 'avez'
+TU.update(sois='soyez', connais='connaissez', souscris='souscrivez')
 IMP = dict(Apprends='Apprenez', Construis='Construisez', Prends='Prenez', Prévois='Prévoyez', Fais='Faites', Lis='Lisez', Choisis='Choisissez',
   Comprends='Comprenez', Répartis='Répartissez', Reproduis='Reproduisez', Attends='Attendez', Confonds='Confondez', Mets='Mettez', Réduis='Réduisez',
   Définis='Définissez', Suis='Suivez', Établis='Établissez', Gère='Gérez', Intègre='Intégrez', Sépare='Séparez', Considère='Considérez', Préserve='Préservez', Découvre='Découvrez', Déduis='Déduisez', Recherche='Recherchez', Reconnais='Reconnaissez', Reconstruis='Reconstruisez', Inscris='Inscrivez')
 for v in ('Accepte Adapte Additionne Ajoute Ajuste Calcule Cherche Commence Compare Connecte Consulte Distingue Divise Donne Détermine Examine Identifie '
           'Installe Note Organise Prépare Rassemble Recense Renseigne Teste Transforme Utilise Vérifie Évite Essaye Essaie Recommence Oublie Valide Suppose Regarde Indique '
-          'Arrête Consacre Respecte Emporte Privilégie Réexamine Limite Pose Paie Conserve Ouvre Discute Explique Laisse Bloque Propose Contacte Demande Repars Anticipe Profite Méfie Garde Conserve Commence Revois Reporte Classe Crée Imagine Relève Fixe Mesure').split():
+          'Vide Réalise Échelonne Constitue Arrête Consacre Respecte Emporte Privilégie Réexamine Limite Pose Paie Conserve Ouvre Discute Explique Laisse Bloque Propose Contacte Demande Repars Anticipe Profite Méfie Garde Conserve Commence Revois Reporte Classe Crée Imagine Relève Fixe Mesure').split():
     IMP.setdefault(v, v + 'z')
 IMP.update(Repars='Repartez', Revois='Revoyez')
 NOMS = 'Réserve Liste Estime Contrôle Analyse Compte Mesure Note Classe Demande Garde'.split()   # aussi des noms communs
@@ -58,7 +59,7 @@ def vous(t, ou=''):
     for a, b in IMP.items():
         if a in NOMS: t = re.sub(deb + a + DET, lambda m: b, t)
         else: t = re.sub(deb + a + r"\b(?!-t-)", lambda m: b, t)
-        t = re.sub(r"\b(Ne |ne |N'|n')((?:te |t'|vous )?)" + a[0].lower() + a[1:] + r"\b(?= (?:pas|jamais|plus|donc pas|toutefois))", lambda m: m[1] + m[2] + b[0].lower() + b[1:], t)
+        t = re.sub(r"(\bNe |\bN'|(?<=, )ne |(?<=, )n'|(?<=ez et )ne )((?:te |t'|vous )?)" + a[0].lower() + a[1:] + r"\b(?= (?:pas|jamais|plus|donc pas|toutefois))", lambda m: m[1] + m[2] + b[0].lower() + b[1:], t)
     for a, b in (('Réserve', 'Réservez'), ('Liste', 'Listez'), ('Estime', 'Estimez'), ('Contrôle', 'Contrôlez'), ('Analyse', 'Analysez')): t = re.sub(deb + a + DET, lambda m: b, t)
     # impératifs dans une phrase qui en contient déjà un, ou après « si vous », « lorsque vous »
     def phrase(m):
@@ -71,7 +72,7 @@ def vous(t, ou=''):
     t = re.sub(r"\b([a-zA-Zéè]+)ezz\b", r"\1ez", t)
     return t
 
-THEMES = [('premiers', 'premiers'), ('famille', 'famille'), ('profiter', 'plaisir'), ('suivi', 'budget'), ('vacances et', 'plaisir'), ('loisirs', 'plaisir'), ('optimisation', 'achat'), ('éducation financière', 'famille'), ('épargne', 'epargne'), ('mobilité', 'mobilite'), ('salaires et', 'revenus'), ('fiscalité', 'fiscalite'), ("pouvoir d'achat", 'achat'), ('enfant', 'enfants')]
+THEMES = [('premiers', 'premiers'), ('famille', 'famille'), ('profiter', 'plaisir'), ('suivi', 'budget'), ('jeunes', 'premiers'), ('revenus et', 'revenus'), ('vacances et', 'plaisir'), ('loisirs', 'plaisir'), ('optimisation', 'achat'), ('éducation financière', 'famille'), ('épargne', 'epargne'), ('mobilité', 'mobilite'), ('salaires et', 'revenus'), ('fiscalité', 'fiscalite'), ("pouvoir d'achat", 'achat'), ('enfant', 'enfants')]
 MOIS = dict(janvier=1, février=2, mars=3, avril=4, mai=5, juin=6, juillet=7, août=8, septembre=9, octobre=10, novembre=11, décembre=12)
 
 def lire(dossier):
@@ -85,7 +86,7 @@ def article(n, p, A, slugs, titres):
     m = re.search(r"(\d\d)/(\d\d)/(\d{4})", p.split('\n')[0]) or None
     if m: date = f"{m[3]}-{m[2]}-{m[1]}"
     else:
-        d = re.search(r"(\d{1,2}) (\w+) (\d{4})", ch('Publication')); date = f"{d[3]}-{MOIS[d[2]]:02d}-{int(d[1]):02d}"
+        d = re.search(r"(\d{1,2})(?:er)? (\w+) (\d{4})", ch('Publication')); date = f"{d[3]}-{MOIS[d[2]]:02d}-{int(d[1]):02d}"
     i = re.search(r"\n\*{1,2}Par Hélène Laruelle\*{1,2}\n", p).end(); t = p[i:]
     fin = re.search(r"\n(?:\*\*Sources :\*\*|### Sources|### Maillage|\*\*Hélène — Aurya)", t); c = t[:fin.start()]
     c = re.sub(r"^\s*(?:---\s*\n)?\s*# [^\n]*\n", '', c); c = re.sub(r"(?m)^### ", '## ', c).strip()

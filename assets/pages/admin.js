@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-042. Script de la page admin.html */
+/* Projet : Aurya — Version V01-043. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-042</span>
+          <span class="version-tag">V01-043</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">

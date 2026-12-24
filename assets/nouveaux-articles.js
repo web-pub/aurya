@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-042
+// Projet : Aurya — Version V01-043
 // Articles préparés, ajoutés depuis l'onglet Blog de l'administration.
 export const ARTICLES_DEPART = [
 // Conseils déjà publiés sur le site depuis septembre 2026, relus et complétés.
@@ -4074,6 +4074,664 @@ Et chaque amélioration compte, quelle que soit sa taille.
 - [Wikifin (FSMA), Pourquoi épargner ?](https://www.wikifin.be/fr/epargner-et-investir/compte-depargne/pourquoi-epargner)
 - [Service public de Wallonie, Services de médiation de dettes](https://actionsociale.wallonie.be/home/thematiques/mediation-de-dettes/service-de-mediation-de-dettes.html)
 - [Service public de Wallonie, Mon budget, portail des familles monoparentales](https://famillemonoparentale.wallonie.be/home/droits-et-soutiens-aux-familles/mon-budget.html)
+
+Sources consultées le 24/12/2026.` },
+// Lot 07 d'Hélène (articles 31 à 35), reçu le 24/12/2026 : vouvoiement, relecture, montants recalculés.
+{ id: "budget-rentree-scolaire-belgique-2027", date: "2027-08-01T18:00", theme: 'famille',
+titre: "Rentrée scolaire en Belgique : quel budget faut-il prévoir ?",
+titreSeo: "Rentrée scolaire en Belgique : quel budget faut-il prévoir ?",
+description: "Quel budget prévoir pour la rentrée scolaire en Belgique ? Découvrez un exemple chiffré et les règles de gratuité en Fédération Wallonie-Bruxelles.",
+enBref: "Anticipez la rentrée scolaire en Belgique en distinguant les fournitures, les frais scolaires, les vêtements et les autres dépenses de vos enfants.",
+motsCles: "budget rentrée scolaire Belgique, frais scolaires Belgique, fournitures scolaires, gratuité scolaire, prime rentrée scolaire Wallonie, budget enfants, dépenses rentrée 2027",
+image: "assets/blog/budget-rentree-scolaire-belgique-2027.webp", imageAlt: "Des livres, une pomme et des crayons sur un bureau d'école.",
+contenu: `Nous sommes à peine au début du mois d'août que les publicités pour la rentrée scolaire commencent déjà à nous rappeler que les vacances ont une date de fin.
+
+Les cartables réapparaissent dans les magasins, les promotions se multiplient et les enfants découvrent soudainement qu'absolument tout leur matériel de l'année précédente est devenu terriblement démodé.
+
+Pour les parents, la rentrée scolaire représente surtout une accumulation de dépenses sur une période relativement courte. Comment préparer cette échéance sans déséquilibrer le budget familial ?
+
+## 1. Identifiez toutes les dépenses liées à la rentrée
+
+Le budget de rentrée scolaire ne se limite pas aux fournitures. Il peut comprendre :
+
+- Le matériel scolaire restant à charge des parents.
+- Les cartables et plumiers.
+- Les vêtements et chaussures nécessaires.
+- Les équipements sportifs.
+- Les frais de transport.
+- Les garderies et repas.
+- Certains frais scolaires autorisés.
+- Les inscriptions aux activités extrascolaires.
+
+Toutes ces dépenses ne doivent pas nécessairement être réalisées au même moment. Faire une liste permet de distinguer les achats indispensables à la rentrée de ceux qui peuvent attendre quelques semaines.
+
+## 2. Vérifiez ce que l'école doit fournir gratuitement
+
+En Belgique, l'enseignement relève des Communautés. Les règles ne sont donc pas nécessairement identiques sur l'ensemble du territoire.
+
+En Fédération Wallonie-Bruxelles, le principe de gratuité de l'accès à l'enseignement obligatoire s'accompagne de dispositions spécifiques concernant les frais scolaires.
+
+Le décret-programme du 5 juin 2026 prévoit notamment l'extension de la mise à disposition gratuite des fournitures scolaires à l'ensemble de l'enseignement fondamental à partir de la rentrée 2027-2028.
+
+La sixième primaire, qui bénéficiait d'une période transitoire en 2026-2027, est donc concernée par cette extension prévue. Certains équipements personnels peuvent toutefois rester à charge des parents, notamment :
+
+- Le cartable vide.
+- Le plumier vide.
+- Les vêtements habituels.
+- Les tenues sportives.
+
+D'autres frais peuvent également être autorisés selon les circonstances. Dans l'enseignement secondaire, les dispositions applicables sont différentes. Il faut donc vérifier les informations communiquées par l'établissement.
+
+Avant d'acheter du matériel, consultez les documents officiels de l'école et, si nécessaire, les informations de la Fédération Wallonie-Bruxelles.
+
+## 3. Construisons un exemple de budget de rentrée
+
+Prenons une famille fictive de deux enfants, dont l'un fréquente l'enseignement primaire et l'autre l'enseignement secondaire.
+
+| Poste de dépense | Budget estimé |
+|---|---:|
+| Fournitures restant à charge pour le secondaire | 65 € |
+| Cartables et plumiers à remplacer | 65 € |
+| Équipements sportifs et chaussures | 110 € |
+| Vêtements nécessaires | 100 € |
+| Frais scolaires autorisés à anticiper | 70 € |
+| Transport | 60 € |
+| Repas et garderies | 70 € |
+| Marge pour imprévus | 60 € |
+| **Budget total** | **600 €** |
+
+Ces montants sont fictifs et ne correspondent pas à des tarifs officiels. Certaines familles dépenseront beaucoup moins, notamment lorsqu'une grande partie des équipements peut être réutilisée.
+
+D'autres devront consacrer davantage à la rentrée, particulièrement en cas de changement d'établissement ou de nouvelles exigences matérielles. Ce tableau permet surtout de visualiser l'ensemble des dépenses, y compris celles qui sont facilement oubliées.
+
+## 4. Utilisez intelligemment le supplément de rentrée scolaire
+
+En Wallonie francophone, les allocations familiales comportent notamment un supplément d'âge annuel, couramment appelé prime scolaire. Il est généralement versé avec les allocations familiales du mois de juillet, payées au début du mois d'août.
+
+Son montant varie selon les conditions applicables à l'enfant. Cette somme peut contribuer au financement de la rentrée, mais elle ne couvre pas nécessairement toutes les dépenses. Si, dans notre exemple, la famille dispose d'un supplément de rentrée de 100 €, elle devra encore financer 500 €.
+
+Il est préférable de réserver cette somme aux dépenses prévues plutôt que de considérer automatiquement son arrivée sur le compte comme un revenu supplémentaire disponible pour les vacances.
+
+## 5. Évitez de tout acheter avant la rentrée
+
+La rentrée constitue une période particulièrement importante pour les commerces. Les rayons sont remplis de nouveautés et les promotions donnent parfois l'impression qu'il faut acheter immédiatement. Pourtant, certains achats peuvent attendre que les besoins réels soient connus.
+
+Il est fréquent de découvrir qu'un cahier prévu n'est finalement pas nécessaire ou qu'un équipement acheté en avance ne correspond pas aux consignes d'un enseignant. Commencez donc par :
+
+1. Vérifier ce que vous possédez déjà.
+2. Identifier le matériel réellement inutilisable.
+3. Attendre les informations de l'établissement.
+4. Comparer les prix uniquement pour les achats nécessaires.
+
+Un cartable utilisé pendant plusieurs années est rarement moins efficace qu'un cartable neuf. Il a simplement moins de chances d'être placé dans une publicité.
+
+## 6. Anticipez les dépenses de toute l'année scolaire
+
+Les dépenses liées à l'école ne disparaissent pas après la rentrée. Des sorties, des activités, des garderies ou des voyages scolaires peuvent être prévus ultérieurement. Les établissements doivent communiquer les informations relatives aux frais selon les dispositions qui leur sont applicables.
+
+Intégrez les montants annoncés à votre budget annuel. Si vos charges scolaires et périscolaires représentent 720 € par an, une provision moyenne de 60 € par mois permettrait de préparer une partie ou l'ensemble de ces dépenses, selon leurs échéances.
+
+Si une difficulté de paiement apparaît, contactez rapidement la direction pour connaître les solutions possibles. Il ne faut pas attendre que plusieurs décomptes restent impayés.
+
+## Le défi Aurya de la semaine
+
+Préparez une liste complète des dépenses de rentrée pour chaque enfant. Distinguez :
+
+- Le matériel fourni par l'école.
+- Les achats réellement nécessaires.
+- Les équipements réutilisables.
+- Les frais déjà annoncés.
+- Les dépenses pouvant être reportées.
+
+Créez ensuite une catégorie « Rentrée scolaire » dans Aurya. La rentrée scolaire revient chaque année. Ce n'est pas une surprise financière, même si son montant peut parfois nous surprendre.
+
+## Pour aller plus loin
+
+- [Budget familial : comment le construire étape par étape ?](blog/budget-familial-construire-etapes.html)
+- [Charges annuelles : comment les mensualiser sans stress ?](blog/mensualiser-charges-annuelles-budget.html)
+- [Fournitures scolaires : 7 astuces pour limiter la facture](blog/fournitures-scolaires-7-astuces-economies.html)
+- [Activités extrascolaires : combien prévoir par enfant ?](blog/budget-activites-extrascolaires-enfants.html)
+- [Allocations familiales : comment les intégrer au budget ?](blog/allocations-familiales-budget-belgique.html)
+
+## Sources
+
+- [Fédération Wallonie-Bruxelles, Circulaire n° 9692 relative à la gratuité scolaire dans l'enseignement fondamental ordinaire et spécialisé](https://gallilex.cfwb.be/sites/default/files/circulaires/2026-03/53192_0000.pdf)
+- [Fédération Wallonie-Bruxelles, Circulaire explicative du décret-programme du 5 juin 2026](https://gallilex.cfwb.be/sites/default/files/circulaires/2026-06/53241_0000.pdf)
+- [FAMIWAL, Supplément d'âge annuel, prime scolaire](https://www.famiwal.be/vos-allocations-familiales/votre-supplement-dage-annuel-prime-scolaire)
+
+Sources consultées le 24/12/2026.` },
+{ id: "fournitures-scolaires-7-astuces-economies", date: "2027-08-08T18:00", theme: 'achat',
+titre: "Fournitures scolaires : 7 astuces pour limiter la facture",
+titreSeo: "Fournitures scolaires : 7 astuces pour limiter la facture",
+description: "Découvrez 7 astuces pour réduire la facture des fournitures scolaires en Belgique, réutiliser le matériel existant et éviter les achats inutiles.",
+enBref: "Réduisez le coût des fournitures scolaires grâce à sept astuces concrètes, en réutilisant le matériel et en vérifiant ce que l'école doit fournir.",
+motsCles: "économiser sur les fournitures scolaires, fournitures scolaires Belgique, rentrée scolaire économique, gratuité scolaire FWB, matériel scolaire seconde main, budget scolaire, économies rentrée",
+image: "assets/blog/fournitures-scolaires-economies-rentree.webp", imageAlt: "Une boîte remplie de crayons, de bics et de papiers.",
+contenu: `La rentrée scolaire est souvent l'occasion de découvrir une étrange disparition collective des fournitures. Nous achetons des bics, des crayons, des lattes et des gommes chaque année.
+
+Pourtant, lorsque nous préparons les cartables en août, une partie de ce matériel semble avoir quitté définitivement le domicile familial. Avant de foncer dans les magasins pour tout remplacer, il existe quelques réflexes simples qui peuvent permettre de réduire la facture.
+
+Voici sept astuces pour préparer la rentrée sans remplir inutilement son panier.
+
+## 1. Vérifiez ce que l'établissement doit fournir
+
+C'est la première vérification à effectuer.
+
+En Fédération Wallonie-Bruxelles, les dispositions relatives à la gratuité scolaire prévoient une prise en charge des fournitures nécessaires aux apprentissages dans l'enseignement fondamental, avec une extension à l'ensemble de celui-ci prévue pour la rentrée 2027-2028.
+
+Certains équipements personnels, notamment le cartable ou le plumier vide, restent toutefois à charge des parents. Dans le secondaire, les règles sont différentes et des fournitures personnelles peuvent devoir être achetées. Avant de vous rendre en magasin, vérifiez donc précisément :
+
+- Ce que l'école fournit.
+- Ce que votre enfant doit apporter.
+- Ce qui est simplement proposé à l'achat.
+- Ce qui constitue un choix personnel.
+
+Il est inutile d'acheter du matériel déjà mis à disposition gratuitement.
+
+## 2. Réalisez un inventaire à la maison
+
+Videz les cartables, les bureaux, les tiroirs et les anciennes trousses. Vous pourriez retrouver :
+
+- Des crayons en bon état.
+- Des intercalaires réutilisables.
+- Des feuilles encore vierges.
+- Des classeurs parfaitement fonctionnels.
+- Des calculatrices.
+- Des cahiers à peine utilisés.
+- Du matériel de géométrie.
+
+Classez le matériel en trois catégories :
+
+1. À conserver.
+2. À nettoyer ou réparer.
+3. À remplacer.
+
+Un classeur légèrement abîmé n'est pas nécessairement inutilisable. Une paire de ciseaux achetée l'année précédente fonctionne généralement encore très bien. C'est aussi une excellente occasion de faire participer les enfants à la préparation de leur rentrée.
+
+## 3. Comparez les prix à l'unité
+
+Un grand conditionnement ne constitue pas systématiquement une bonne affaire. Un lot de douze articles à 12 € revient à 1 € par article. Un lot de trois articles à 3,30 € revient à 1,10 € par article. Le premier est donc moins cher à l'unité.
+
+Mais si votre enfant n'a besoin que de trois articles et qu'il possède déjà suffisamment de matériel pour le reste de l'année, dépenser 12 € n'est pas forcément le meilleur choix pour le budget immédiat. Il faut comparer à la fois :
+
+- Le prix unitaire.
+- La quantité nécessaire.
+- La qualité.
+- La durée d'utilisation.
+- Le montant réellement déboursé.
+
+Une promotion n'est pas une économie si elle conduit à acheter des produits inutiles.
+
+## 4. Utilisez la seconde main lorsque c'est pertinent
+
+Certains équipements se prêtent particulièrement bien à l'achat d'occasion :
+
+- Les cartables en bon état.
+- Les livres scolaires lorsque l'achat est nécessaire.
+- Les classeurs.
+- Les calculatrices.
+- Certains équipements sportifs.
+- Les vêtements utilisés pour les activités scolaires.
+
+Vérifiez cependant que l'article correspond réellement aux consignes de l'école. Une calculatrice achetée à bas prix mais non adaptée au cours ne constitue pas une bonne économie. Lorsque cela est possible, vous pouvez également organiser des échanges entre familles.
+
+Un matériel devenu inutile pour un enfant peut parfaitement servir à un autre.
+
+## 5. Distinguez la fonctionnalité de l'effet de mode
+
+Il existe une différence importante entre ce dont un enfant a besoin et ce qu'il souhaiterait posséder. Un plumier coûteux peut être très joli. Mais il ne permet pas nécessairement d'écrire de manière plus précise, plus rapide ou plus lisible.
+
+Pour autant, il n'est pas interdit de laisser un enfant choisir un article qui lui plaît. Une méthode consiste à définir un montant maximum pour certaines catégories, puis à lui permettre de choisir à l'intérieur de cette enveloppe.
+
+Cette démarche lui apprend progressivement à prendre une décision en tenant compte d'un budget.
+
+## 6. Échelonnez les achats qui peuvent attendre
+
+Tout ne doit pas être acheté avant le premier jour de cours. Certains enseignants communiqueront leurs consignes après la rentrée. Les enfants peuvent également avoir besoin de matériel supplémentaire plus tard dans l'année.
+
+Conservez donc une petite réserve pour les achats qui ne peuvent pas encore être identifiés. Prenons un exemple fictif pour un élève du secondaire, uniquement pour des fournitures réellement à charge de sa famille :
+
+| Catégorie | Achat entièrement neuf | Achat après inventaire |
+|---|---:|---:|
+| Cahiers et feuilles | 28 € | 19 € |
+| Matériel d'écriture | 20 € | 12 € |
+| Classeurs | 22 € | 12 € |
+| Géométrie | 14 € | 6 € |
+| Autres fournitures | 14 € | 14 € |
+| **Total** | **98 €** | **63 €** |
+
+Dans cet exemple, la réutilisation permet d'économiser 35 €. Pour une famille avec plusieurs enfants, ces petites différences peuvent rapidement devenir intéressantes.
+
+## 7. Constituez une réserve de matériel raisonnable
+
+Lorsque vous trouvez une véritable promotion sur des fournitures régulièrement utilisées, il peut être pertinent d'en acheter une petite quantité supplémentaire. Mais évitez de transformer votre domicile en papeterie. Conservez les fournitures dans un endroit identifié et notez ce qui est disponible.
+
+Lorsque votre enfant aura besoin d'un nouveau bic ou d'un cahier, il pourra d'abord vérifier cette réserve. Vous éviterez ainsi certains achats réalisés dans l'urgence et les doublons.
+
+## Le défi Aurya de la semaine
+
+Avant d'effectuer les achats de rentrée, construisez une liste en indiquant pour chaque article :
+
+- Le matériel déjà disponible.
+- Celui fourni gratuitement par l'établissement.
+- Le matériel à acheter.
+- Le prix maximum envisagé.
+- Le niveau de priorité.
+
+Utilisez Aurya pour suivre le montant total consacré à la rentrée. L'objectif n'est pas de priver les enfants de matériel. C'est de leur permettre de commencer l'année avec ce dont ils ont réellement besoin, sans payer inutilement ce qu'ils possèdent déjà.
+
+## Pour aller plus loin
+
+- [Dépenses fixes et variables : comment faire le tri ?](blog/depenses-fixes-variables-budget.html)
+- [Argent de poche : combien donner à un enfant en Belgique ?](blog/argent-de-poche-enfants-belgique.html)
+- [Rentrée scolaire en Belgique : quel budget faut-il prévoir ?](blog/budget-rentree-scolaire-belgique-2027.html)
+- [Activités extrascolaires : combien prévoir par enfant ?](blog/budget-activites-extrascolaires-enfants.html)
+
+## Sources
+
+- [Fédération Wallonie-Bruxelles, Circulaire n° 9692, gratuité scolaire](https://gallilex.cfwb.be/sites/default/files/circulaires/2026-03/53192_0000.pdf)
+- [Fédération Wallonie-Bruxelles, Circulaire explicative du décret-programme du 5 juin 2026](https://gallilex.cfwb.be/sites/default/files/circulaires/2026-06/53241_0000.pdf)
+- [Fédération Wallonie-Bruxelles, Portail officiel de l'enseignement](https://www.enseignement.be/)
+
+Sources consultées le 24/12/2026.` },
+{ id: "budget-etudiant-kot-belgique", date: "2027-08-15T18:00", theme: 'premiers',
+titre: "Études supérieures en Belgique : quel budget pour un kot ?",
+titreSeo: "Études supérieures en Belgique : quel budget pour un kot ?",
+description: "Combien coûte un kot en Belgique ? Découvrez un budget étudiant chiffré, les frais de logement, la garantie locative et les dépenses à anticiper.",
+enBref: "Préparez votre budget étudiant en Belgique en calculant le coût du kot, des charges, des repas, du transport et des dépenses liées aux études.",
+motsCles: "budget kot Belgique, budget étudiant Belgique, coût kot Liège, logement étudiant Wallonie, garantie locative étudiant, frais études supérieures, job étudiant",
+image: "assets/blog/kot-etudiant-budget-belgique.webp", imageAlt: "Trois étudiants travaillent ensemble autour d'une table.",
+contenu: `Commencer des études supérieures représente une étape importante vers l'autonomie. Pour certains jeunes, c'est également le moment de quitter le domicile familial et de découvrir la vie en kot.
+
+Les premières semaines sont généralement riches en découvertes : les cours, les nouvelles connaissances, les sorties et cette mystérieuse faculté du réfrigérateur à se vider sans se remplir tout seul. Mais avant de se lancer, il est important de comprendre le coût réel de cette nouvelle vie.
+
+Que vous soyez étudiant ou parent, voici une méthode pour construire un budget complet.
+
+## 1. Le loyer ne représente qu'une partie du coût du kot
+
+Lorsqu'on recherche un logement étudiant, le montant du loyer est souvent le premier critère comparé. Il faut pourtant examiner le coût total de l'occupation. Demandez notamment :
+
+- Si les charges sont comprises.
+- Comment sont calculées les consommations d'énergie.
+- Si l'eau et internet sont inclus.
+- Quelle assurance est nécessaire.
+- Si le logement est meublé.
+- Quelle est la durée du contrat.
+- Si des frais supplémentaires sont prévus.
+
+Un kot annoncé à 450 € n'est pas nécessairement moins coûteux qu'un logement à 500 € si ses charges sont beaucoup plus importantes. Lisez attentivement le contrat avant de vous engager.
+
+Les règles du bail étudiant dépendent de la Région où se situe le logement. Les dispositions wallonnes ne doivent pas être automatiquement transposées à Bruxelles ou en Flandre.
+
+## 2. Construisons un budget mensuel étudiant
+
+Imaginons un étudiant vivant en kot dans la région de Liège. Voici une simulation fictive de ses dépenses.
+
+| Poste budgétaire | Montant mensuel |
+|---|---:|
+| Loyer | 450 € |
+| Charges du logement et internet | 75 € |
+| Alimentation | 250 € |
+| Transport | 50 € |
+| Téléphone | 25 € |
+| Hygiène, entretien et santé | 35 € |
+| Matériel et frais courants d'études | 30 € |
+| Sorties et loisirs | 60 € |
+| Réserve pour imprévus | 50 € |
+| **Budget mensuel** | **1 025 €** |
+
+Ce budget ne comprend pas nécessairement tous les frais d'inscription, certains équipements spécifiques ou les dépenses liées à l'installation. Il s'agit d'une simulation, et non d'un tarif moyen officiel des logements étudiants en 2027.
+
+Le montant devra être adapté à la formation suivie, aux conditions du bail et au mode de vie de l'étudiant.
+
+## 3. Prévoyez les frais avant l'installation
+
+Le premier mois peut coûter nettement plus cher que les suivants. En Wallonie, les informations du Service public de Wallonie relatives au bail étudiant indiquent qu'une garantie locative ne peut dépasser deux mois de loyer hors charges pour les baux concernés.
+
+Il faut vérifier les conditions applicables au contrat au moment de sa signature. Dans notre exemple, une garantie équivalente à deux mois de loyer représenterait 900 €.
+
+| Dépense initiale | Montant |
+|---|---:|
+| Garantie locative | 900 € |
+| Premier mois de loyer et charges | 525 € |
+| Équipements d'installation | 200 € |
+| Autres dépenses du premier mois | 500 € |
+| **Trésorerie initiale nécessaire** | **2 125 €** |
+
+La garantie locative ne constitue pas automatiquement une dépense définitive : elle peut être récupérée à la fin du bail selon les conditions applicables. Mais cet argent doit être disponible au départ.
+
+Il faut également ajouter les éventuels frais d'inscription et autres dépenses spécifiques à la formation.
+
+## 4. Calculez le coût du logement sur toute l'année
+
+Un bail étudiant ne couvre pas nécessairement uniquement les mois durant lesquels vous assistez aux cours. Certains contrats prévoient dix mois, d'autres douze mois, selon leurs dispositions. Reprenons un loyer mensuel de 450 € et des charges de 75 €.
+
+| Durée du paiement | Coût logement et charges |
+|---|---:|
+| 10 mois | 5 250 € |
+| 12 mois | 6 300 € |
+
+La différence représente 1 050 €. Avant de comparer deux logements, vérifiez donc le coût total sur la durée du contrat. Il faut également prévoir les éventuelles périodes de stage, de seconde session et les besoins financiers pendant les vacances.
+
+## 5. Identifiez les aides et revenus disponibles
+
+Le financement des études peut reposer sur plusieurs sources :
+
+- Une contribution des parents.
+- Les allocations familiales, lorsque les droits sont maintenus.
+- Une allocation d'études éventuellement accordée.
+- Les revenus d'un job étudiant.
+- Une épargne déjà constituée.
+- Les aides proposées par certains établissements.
+
+La Fédération Wallonie-Bruxelles prévoit des allocations d'études sous conditions. Les universités et hautes écoles disposent également de services sociaux susceptibles d'informer les étudiants sur les possibilités d'accompagnement.
+
+Ne considérez toutefois pas une allocation demandée comme acquise avant sa confirmation. Pour les jobs étudiants, les règles relatives aux cotisations sociales, aux allocations familiales et à la fiscalité doivent être vérifiées séparément.
+
+Respecter les conditions relatives au travail étudiant ne garantit pas automatiquement le maintien de tous les autres avantages dans chaque situation.
+
+## 6. Déterminez les responsabilités financières
+
+Lorsqu'une famille participe au financement d'un kot, il est préférable de définir clairement les dépenses prises en charge. Les parents paieront-ils directement le loyer ? L'étudiant recevra-t-il une enveloppe pour l'alimentation ? Devra-t-il financer certains loisirs grâce à son job étudiant ?
+
+Imaginons un budget mensuel de 1 025 €. Les parents pourraient, selon leurs possibilités, prendre en charge le logement et les charges, soit 525 €, et verser une enveloppe complémentaire de 350 €. L'étudiant devrait alors financer les 150 € restants grâce à ses ressources disponibles.
+
+Ce modèle n'est qu'un exemple. Il est important que les engagements restent compatibles avec les possibilités de la famille et que l'étudiant ne doive pas compromettre ses études pour boucler son budget.
+
+## 7. Apprenez à préparer vos premiers mois
+
+Si vous commencez à gérer votre propre argent, ne cherchez pas immédiatement à construire un budget parfait. Pendant les premières semaines, notez simplement vos dépenses. Vous découvrirez probablement des frais que vous aviez sous-estimés.
+
+Prévoyez un montant pour vos loisirs, organisez vos achats et conservez une petite réserve lorsque cela est possible. Le but est d'apprendre à financer vos besoins, à faire des choix et à anticiper les prochaines échéances.
+
+Ces réflexes vous seront également utiles après vos études, lorsque vous recevrez votre premier salaire.
+
+## Le défi Aurya de la semaine
+
+Avant de signer un bail étudiant :
+
+1. Calculez le coût mensuel complet du logement.
+2. Vérifiez la durée du contrat.
+3. Préparez le montant nécessaire à l'installation.
+4. Identifiez les revenus et aides confirmés.
+5. Établissez un budget mensuel comprenant aussi les loisirs.
+
+Créez votre premier véritable budget d'étudiant dans Aurya. L'autonomie financière ne s'acquiert pas le jour où l'on quitte le domicile familial. Elle se construit progressivement, en apprenant à comprendre et à gérer ses propres ressources.
+
+## Pour aller plus loin
+
+- [Reste à vivre : comment calculer son budget disponible ?](blog/reste-a-vivre-calcul-budget-disponible.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+- [Argent de poche : combien donner à un enfant en Belgique ?](blog/argent-de-poche-enfants-belgique.html)
+- [Épargner avec un petit salaire : des pistes réalistes](blog/epargner-petit-salaire-belgique.html)
+- [Allocations familiales : comment les intégrer au budget ?](blog/allocations-familiales-budget-belgique.html)
+
+## Sources
+
+- [Service public de Wallonie, Informations relatives au bail étudiant](https://logement.wallonie.be/storage/logement/documents/content/news/decret-bail/faq-bail-etudiant.pdf)
+- [Fédération Wallonie-Bruxelles, Allocations d'études](https://allocations-etudes.cfwb.be/)
+- [Mes Études, portail de l'enseignement supérieur, Coût des études](https://mesetudes.be/commencer-des-etudes/cout-des-etudes)
+- [Student at Work, Quota d'heures et impact du travail étudiant](https://studentatwork.be/fr/quota-heures-et-impact.html)
+
+Sources consultées le 24/12/2026.` },
+{ id: "budget-activites-extrascolaires-enfants", date: "2027-08-22T18:00", theme: 'famille',
+titre: "Activités extrascolaires : combien prévoir par enfant ?",
+titreSeo: "Activités extrascolaires : combien prévoir par enfant ?",
+description: "Quel budget prévoir pour les activités extrascolaires en Belgique ? Calculez le coût annuel par enfant et organisez progressivement vos dépenses.",
+enBref: "Anticipez le coût des activités extrascolaires de vos enfants, de la cotisation au matériel, en prévoyant également les déplacements et les imprévus.",
+motsCles: "budget activités extrascolaires, coût activités enfants Belgique, budget sport enfant, frais inscription club sportif, activités culturelles enfants, loisirs enfants Liège, budget familial rentrée",
+image: "assets/blog/budget-activites-extrascolaires-enfants.webp", imageAlt: "Un entraîneur et de jeunes joueurs sur un terrain de football.",
+contenu: `Le football, la danse, la musique, la natation, l'équitation ou encore les mouvements de jeunesse. Les activités extrascolaires permettent aux enfants de découvrir leurs passions, de développer leurs compétences et de rencontrer d'autres jeunes.
+
+Pour les parents, elles permettent également de découvrir qu'une cotisation annuelle ne représente pas toujours l'intégralité du budget. Une fois l'inscription payée, il reste parfois l'équipement, les déplacements, les compétitions et les stages.
+
+Comment anticiper toutes ces dépenses sans devoir renoncer inutilement aux activités des enfants ?
+
+## 1. Calculez le coût réel de l'activité
+
+Le premier montant annoncé est généralement celui de l'inscription. Pourtant, le coût total d'une activité peut comprendre :
+
+- La cotisation annuelle.
+- L'équipement obligatoire.
+- Les vêtements spécifiques.
+- Le matériel personnel.
+- Les assurances éventuelles.
+- Les déplacements.
+- Les compétitions ou représentations.
+- Les stages supplémentaires.
+- Les frais de renouvellement du matériel.
+
+Avant d'inscrire votre enfant, demandez une estimation des dépenses susceptibles de s'ajouter à la cotisation. Il est préférable de connaître le véritable coût annuel avant de s'engager pour toute une saison.
+
+## 2. Prenons l'exemple d'une activité sportive
+
+Voici un budget fictif pour un enfant pratiquant une activité sportive en club.
+
+| Dépense annuelle | Montant |
+|---|---:|
+| Cotisation | 280 € |
+| Équipement et vêtements | 120 € |
+| Participations et événements | 45 € |
+| Déplacements | 100 € |
+| Réserve pour remplacement ou supplément | 30 € |
+| **Coût annuel total** | **575 €** |
+
+L'inscription représente 280 €, mais le budget annuel atteint 575 €. Cela équivaut à près de 48 € par mois sur douze mois. Si l'enfant pratique une seconde activité dont le coût complet atteint 295 € par an, le budget annuel cumulé s'élève à 870 €.
+
+La provision moyenne nécessaire devient alors de 72,50 € par mois. Encore faut-il que les premières échéances soient correctement anticipées.
+
+## 3. Pourquoi les activités peuvent peser lourdement sur les familles
+
+En 2025, la Ligue des familles a publié une enquête sur les activités extrascolaires réalisée auprès de 823 familles. L'étude mettait notamment en évidence des dépenses annuelles importantes pour les activités sportives et artistiques régulières.
+
+Parmi les résultats, les familles interrogées en province de Liège déclaraient une dépense moyenne annuelle de 1 042 € pour ces activités. Ce montant concerne les familles de l'étude et ne constitue pas un coût obligatoire ou un budget recommandé par enfant.
+
+Il illustre néanmoins le poids que ces activités peuvent représenter dans le budget familial. Lorsque plusieurs enfants pratiquent différentes disciplines, les dépenses peuvent devenir particulièrement importantes.
+
+## 4. Vérifiez les interventions et aides disponibles
+
+Selon l'activité et la situation familiale, certaines aides peuvent exister. Il peut être utile de se renseigner auprès :
+
+- De sa mutualité.
+- De sa commune.
+- Du club ou de l'association.
+- Des services sociaux.
+- De certains organismes locaux.
+
+Les interventions proposées par les mutualités varient selon les services et conditions applicables. Certaines structures proposent également des possibilités d'échelonnement du paiement.
+
+Attention à ne pas confondre les frais de garde d'enfants et les cotisations ordinaires d'activités extrascolaires. Une cotisation à un club sportif ne donne pas automatiquement droit à la réduction fiscale applicable aux frais de garde.
+
+Certains stages peuvent, en revanche, répondre aux conditions de ce régime. Il faut donc vérifier la nature précise de la dépense et les attestations éventuellement disponibles.
+
+## 5. Choisissez les activités avec les enfants
+
+Le fait de disposer d'un budget plus limité ne signifie pas que les enfants doivent nécessairement renoncer à toute activité. Il peut être intéressant de leur proposer de choisir celles qui comptent le plus pour eux.
+
+Un enfant qui adore la musique préférera peut-être consacrer davantage de temps à son instrument et pratiquer librement une autre activité à la maison. Un autre souhaitera privilégier son sport.
+
+Il est également possible de commencer par une activité avant d'en ajouter une seconde, notamment lorsque le coût, la motivation de l'enfant ou l'organisation familiale restent incertains.
+
+Précisons toutefois que cette discussion ne doit pas faire porter à l'enfant la responsabilité des difficultés financières des adultes.
+
+## 6. Prenez en compte les déplacements
+
+Les coûts de transport sont souvent oubliés. Imaginons qu'une activité nécessite deux déplacements aller-retour de 20 kilomètres chaque semaine pendant trente-six semaines. Cela représente :
+
+**2 × 20 × 36 = 1 440 kilomètres par an.**
+
+Pour un véhicule consommant 6,5 litres aux 100 kilomètres, avec un prix fictif de carburant de 1,70 € par litre, cela correspond à environ 159 € de carburant annuel. Ce montant ne comprend pas l'usure du véhicule.
+
+Lorsque plusieurs enfants pratiquent différentes activités, il peut être intéressant d'examiner les possibilités de coordination des trajets ou de covoiturage, lorsque cela est approprié et possible en toute sécurité. Le prix de l'inscription ne doit donc pas être le seul élément comparé.
+
+## 7. Préparez les inscriptions de l'année suivante
+
+La plupart des activités reviennent chaque année. Lorsque vous connaissez le coût total de la saison précédente, utilisez cette information pour préparer la suivante.
+
+Si vous avez dépensé 960 € pour les activités de vos enfants en un an, une provision de 80 € par mois permettrait de constituer un montant comparable sur douze mois. Cette estimation doit être revue si les activités, les prix ou les équipements nécessaires évoluent.
+
+L'avantage est de disposer progressivement de la somme lorsque les inscriptions arrivent, plutôt que de devoir financer plusieurs cotisations en même temps.
+
+## Le défi Aurya de la semaine
+
+Pour chaque activité envisagée, préparez une fiche comprenant :
+
+1. Le coût d'inscription.
+2. Les équipements nécessaires.
+3. Les frais de déplacement.
+4. Les suppléments éventuels.
+5. Le coût total sur l'année.
+
+Intégrez ensuite ces dépenses au budget familial dans Aurya. Les passions de nos enfants méritent une place dans notre organisation financière. Et une bonne anticipation peut nous permettre de les accompagner plus sereinement dans leurs découvertes.
+
+## Pour aller plus loin
+
+- [Budget familial : comment le construire étape par étape ?](blog/budget-familial-construire-etapes.html)
+- [Charges annuelles : comment les mensualiser sans stress ?](blog/mensualiser-charges-annuelles-budget.html)
+- [Stages d'été : comment anticiper le budget des enfants ?](blog/stages-ete-enfants-budget-belgique.html)
+- [Rentrée scolaire en Belgique : quel budget faut-il prévoir ?](blog/budget-rentree-scolaire-belgique-2027.html)
+- [Allocations familiales : comment les intégrer au budget ?](blog/allocations-familiales-budget-belgique.html)
+
+## Sources
+
+- [Ligue des familles, Des passions qui mettent la pression, enquête sur les activités extrascolaires auprès de 823 familles, septembre 2025](https://liguedesfamilles.be/storage/40257/20250909-Enqu%C3%AAte-activit%C3%A9s-extrascolaires.pdf)
+- [ONE, Accueil extrascolaire](https://www.one.be/familles/accueil-temps-libre/accueil-extrascolaire)
+- [SPF Finances, Réduction d'impôt pour frais de garde d'enfants](https://finances.belgium.be/fr/particuliers/famille/garde_enfants/conditions/)
+
+Sources consultées le 24/12/2026.` },
+{ id: "allocations-familiales-budget-belgique", date: "2027-08-29T18:00", theme: 'revenus',
+titre: "Allocations familiales : comment les intégrer au budget ?",
+titreSeo: "Allocations familiales : comment les intégrer au budget ?",
+description: "Comment intégrer les allocations familiales à son budget en Belgique ? Découvrez des exemples concrets et les différences à vérifier selon votre situation.",
+enBref: "Intégrez les allocations familiales dans votre budget en distinguant les versements mensuels, les suppléments et les dépenses réellement liées aux enfants.",
+motsCles: "allocations familiales budget, allocations familiales Wallonie, FAMIWAL, budget enfants Belgique, supplément social, prime scolaire, revenus du ménage, allocations familiales étudiant",
+image: "assets/blog/allocations-familiales-budget-menage-belgique.webp", imageAlt: "Un papa souriant porte ses deux enfants.",
+contenu: `Lorsqu'on établit le budget d'une famille, on pense généralement immédiatement aux salaires. Mais les allocations familiales constituent également une ressource importante pour de nombreux ménages belges.
+
+Certains parents choisissent de les réserver intégralement aux dépenses des enfants. D'autres les intègrent directement aux revenus du foyer. Quelle méthode est la plus appropriée ? Comme souvent en matière de budget, il n'existe pas une seule bonne réponse.
+
+L'essentiel est de comprendre le rôle de ces revenus et de les intégrer de manière cohérente à la situation financière de la famille.
+
+## 1. Les allocations familiales ne fonctionnent pas partout de la même manière
+
+En Belgique, les allocations familiales relèvent des entités fédérées. Les règles et montants applicables peuvent donc différer selon le régime dont dépend l'enfant.
+
+Pour les familles relevant du régime de Wallonie francophone, plusieurs caisses d'allocations familiales assurent le versement des prestations. FAMIWAL constitue la caisse publique wallonne. Il existe également des caisses privées. L'AVIQ exerce un rôle de régulation dans ce domaine.
+
+Le montant perçu dépend notamment :
+
+- Du régime applicable.
+- De la date de naissance de l'enfant.
+- De son âge.
+- De la situation familiale.
+- Des éventuels suppléments.
+- Des conditions particulières liées à sa situation.
+
+En Wallonie francophone, des distinctions existent notamment entre les enfants nés avant le 1er janvier 2020 et ceux nés à partir de cette date. Il est donc inutile de comparer automatiquement le montant perçu par une autre famille avec celui que vous recevez.
+
+Les circonstances peuvent être différentes.
+
+## 2. Intégrez le montant réellement perçu dans les revenus
+
+Prenons l'exemple fictif d'un couple avec enfants.
+
+| Revenus mensuels | Montant |
+|---|---:|
+| Salaire net adulte 1 | 2 100 € |
+| Salaire net adulte 2 | 1 700 € |
+| Allocations familiales | 300 € |
+| **Total disponible** | **4 100 €** |
+
+Les allocations familiales représentent ici environ 7,3 % des ressources mensuelles du foyer. Le montant de 300 € est une hypothèse budgétaire et non un barème officiel. Ces allocations augmentent les ressources disponibles pour prendre en charge les besoins de la famille.
+
+Il ne faut pas les ajouter une seconde fois dans une autre catégorie du budget. Si elles figurent déjà dans les revenus communs, elles sont prises en compte.
+
+## 3. Faut-il réserver intégralement les allocations aux dépenses des enfants ?
+
+Certaines familles préfèrent verser les allocations familiales sur un compte distinct destiné aux dépenses des enfants. D'autres les intègrent au compte commun. Les deux méthodes peuvent être cohérentes selon l'organisation choisie.
+
+Il faut également garder à l'esprit que les dépenses liées aux enfants ne se limitent pas aux frais scolaires, aux vêtements et aux loisirs. Elles comprennent indirectement une partie :
+
+- Du logement.
+- De l'énergie.
+- De l'alimentation.
+- Des déplacements familiaux.
+- Des produits d'entretien et d'hygiène.
+
+Un enfant a également besoin de vivre dans une maison chauffée et de prendre ses repas. Il n'est donc pas nécessaire d'affecter chaque euro d'allocations à un achat exclusivement identifiable à son nom pour construire un budget familial cohérent.
+
+## 4. Exemple d'organisation des allocations familiales
+
+Dans notre famille fictive, les parents souhaitent néanmoins identifier une partie des dépenses spécifiques aux enfants. Ils pourraient décider de répartir les 300 € comme suit :
+
+| Affectation budgétaire | Montant mensuel |
+|---|---:|
+| Dépenses courantes liées aux enfants | 100 € |
+| Provision pour la rentrée et les frais scolaires | 80 € |
+| Activités extrascolaires | 60 € |
+| Santé, vêtements et réserve | 60 € |
+| **Total** | **300 €** |
+
+Cette organisation permet d'anticiper certains frais réguliers et annuels. Elle ne signifie pas que le coût réel des enfants se limite à 300 €. Les autres dépenses du foyer contribuent également à leur prise en charge.
+
+Les parents adapteront naturellement cette répartition selon le nombre d'enfants, leur âge et leurs besoins.
+
+## 5. Attention au calendrier de paiement
+
+Les allocations familiales et les salaires ne sont pas nécessairement versés à la même date. En Wallonie francophone, les dates de paiement sont fixées selon le calendrier applicable aux caisses d'allocations familiales.
+
+La règle générale prévoit un paiement mensuel au plus tard le 8, avec des adaptations lorsque cette date correspond notamment à un week-end ou à un jour férié. Il faut consulter le calendrier officiel de l'année concernée.
+
+Imaginons une famille qui doit payer 900 € de loyer le premier jour du mois, alors que les allocations familiales sont versées quelques jours plus tard. Même si les revenus mensuels sont globalement suffisants, il peut exister un problème temporaire de trésorerie.
+
+L'intégration des dates de paiement dans le budget permet d'anticiper ce décalage.
+
+## 6. Distinguez les allocations mensuelles des suppléments annuels
+
+Certains versements interviennent de manière ponctuelle. Le supplément d'âge annuel, communément appelé prime scolaire, est notamment versé en Wallonie francophone avec les allocations de juillet, généralement payées au début du mois d'août.
+
+Ce montant peut être utile pour financer les dépenses de rentrée. Pour éviter de fausser votre budget mensuel, il est préférable de distinguer les ressources habituelles et les versements ponctuels.
+
+Si une famille reçoit exceptionnellement 100 € supplémentaires, cela ne signifie pas que ses revenus mensuels augmenteront définitivement de 100 €. Elle peut, en revanche, affecter cette somme à un besoin précis ou à une provision.
+
+## 7. Anticipez les changements de situation
+
+Les allocations familiales peuvent évoluer au cours de la vie de l'enfant. Le passage à la majorité, la poursuite des études, le début d'une activité professionnelle ou un changement de situation familiale peuvent modifier les droits.
+
+En particulier, les règles applicables après dix-huit ans doivent être examinées selon le régime compétent, l'âge, la date de naissance et la situation du jeune.
+
+Il ne faut pas supposer que les allocations familiales continueront automatiquement jusqu'à la fin des études, indépendamment de toute condition. Lorsqu'un changement est prévu, contactez votre caisse pour vérifier son impact.
+
+Si le versement doit diminuer ou s'arrêter, adaptez progressivement votre budget. Il est beaucoup plus facile de préparer une baisse de revenus avant qu'elle ne se produise.
+
+## Le défi Aurya de la semaine
+
+Vérifiez les informations relatives aux allocations familiales de votre foyer. Notez :
+
+1. Le montant mensuel effectivement reçu.
+2. La date habituelle de paiement.
+3. Les éventuels suppléments.
+4. Les dépenses annuelles des enfants.
+5. Les changements de situation susceptibles de modifier les droits.
+
+Intégrez ensuite ces informations dans Aurya. Les allocations familiales constituent un soutien aux besoins de la famille. Les intégrer correctement au budget permet de mieux comprendre les ressources disponibles et d'anticiper les dépenses liées aux enfants.
+
+## Pour aller plus loin
+
+- [Budget familial : comment le construire étape par étape ?](blog/budget-familial-construire-etapes.html)
+- [Budget d'une famille en Belgique : un exemple à 3 500 €](blog/budget-famille-belgique-3500-euros.html)
+- [Budget à un seul revenu : exemple concret pour une famille](blog/budget-famille-un-seul-revenu-belgique.html)
+- [Rentrée scolaire en Belgique : quel budget faut-il prévoir ?](blog/budget-rentree-scolaire-belgique-2027.html)
+- [Études supérieures en Belgique : quel budget pour un kot ?](blog/budget-etudiant-kot-belgique.html)
+- [Activités extrascolaires : combien prévoir par enfant ?](blog/budget-activites-extrascolaires-enfants.html)
+
+## Sources
+
+- [FAMIWAL, Allocations familiales de base](https://www.famiwal.be/vos-allocations-familiales/vos-allocations-familiales-de-base)
+- [FAMIWAL, Supplément d'âge annuel, prime scolaire](https://www.famiwal.be/vos-allocations-familiales/votre-supplement-dage-annuel-prime-scolaire)
+- [FAMIWAL, Dates de paiement](https://famiwal.be/montants/vous-cherchez-une-date-de-paiement)
+- [FAMIWAL, Vous suivez des études ?](https://www.famiwal.be/jeunes/vous-suivez-des-etudes)
+- [AVIQ, Caisses d'allocations familiales en Wallonie](https://www.aviq.be/fr/allocations-familiales/caisses-et-affiliation/caisses-dallocation)
 
 Sources consultées le 24/12/2026.` },
 ];
