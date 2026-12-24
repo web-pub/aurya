@@ -4,16 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Aurya — Mon espace</title>
+<meta name="robots" content="noindex, nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/style.css?v=V01-037" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/aurya-shared.js"></script>
+<script src="assets/aurya-shared.js?v=V01-037"></script>
 <link rel="icon" id="favicon-link" href="" />
 </head>
 <body>
@@ -92,14 +93,94 @@ async function loadAll(){
     const data = await loadUserDoc();
     if(data && data.profile){
       profile = data.profile; items = data.items||[]; projects = data.projects||[]; actuals = data.actuals||{};
+      // Une réinitialisation par e-mail compte comme un changement de mot de passe
+      const dateMdp = await dateMdpFirebase(user);
+      if(dateMdp && (!profile.pwdChangedAt || new Date(dateMdp) - new Date(profile.pwdChangedAt) > 60000)){
+        profile.pwdChangedAt = dateMdp; delete profile._pwdPlain;
+        userDocRef().update({ "profile.pwdChangedAt": dateMdp, "profile._pwdPlain": firebase.firestore.FieldValue.delete() }).catch(()=>{});
+      }
+      chargerNouveautes();
       appStage = nextStageAfterProfile(profile);
       // Trace discrète de la dernière connexion, visible par l'admin dans la liste des membres
       userDocRef().update({ "profile.derniereConnexion": new Date().toISOString() }).catch(()=>{});
     } else {
-      appStage = "onboarding";
+      appStage = (compteAvecEmail(user) && !user.emailVerified) ? "verifemail" : "onboarding";
     }
     render();
   });
+}
+
+/* ---------------------------------- Adresse e-mail à confirmer (compte créé par le membre) ---------------------------------- */
+function renderVerifEmail(){
+  return `
+  <div class="center-screen" style="background:radial-gradient(circle at 30% 20%, var(--card-light), var(--bg-deep) 70%);">
+    <div class="onboard-box">
+      <div style="text-align:center;margin-bottom:20px;"><img src="${LOGO_WORDMARK}" alt="Aurya" style="height:56px;" /></div>
+      <div class="card">
+        <h2 class="display" style="font-size:18px;margin-bottom:8px;">Confirmez votre adresse e-mail</h2>
+        <p class="muted" style="font-size:14px;line-height:1.6;">Un lien vient d'être envoyé à <strong>${esc(currentUser.email)}</strong>. Ouvrez-le, puis revenez ici. Pensez à regarder dans les indésirables.</p>
+        <p class="compte-info" id="verif-info" role="status" hidden></p>
+        <div style="height:12px;"></div>
+        <button class="btn btn-primary" id="verif-ok" style="width:100%;">J'ai confirmé mon adresse</button>
+        <button class="btn btn-ghost" id="verif-renvoi" style="width:100%;margin-top:8px;">Renvoyer l'e-mail</button>
+        <button class="btn btn-ghost" id="verif-sortir" style="width:100%;margin-top:8px;">Se déconnecter</button>
+      </div>
+    </div>
+  </div>`;
+}
+function attachVerifEmailListeners(){
+  const info = (t, ok)=>{ const el = document.getElementById("verif-info"); el.textContent = t; el.className = "compte-info " + (ok?"ok":"erreur"); el.hidden = false; };
+  document.getElementById("verif-sortir").addEventListener("click", logout);
+  document.getElementById("verif-ok").addEventListener("click", async ()=>{
+    try{
+      await currentUser.reload(); currentUser = fbAuth.currentUser;
+      if(!currentUser.emailVerified){ info("Votre adresse n'est pas encore confirmée. Ouvrez le lien reçu par e-mail."); return; }
+      await currentUser.getIdToken(true); // le nouveau jeton porte l'adresse confirmée
+      appStage = "onboarding"; render();
+    }catch(e){ info(translateAuthError(e.code)); }
+  });
+  document.getElementById("verif-renvoi").addEventListener("click", async ()=>{
+    fbAuth.languageCode = "fr";
+    try{ await currentUser.sendEmailVerification(); info("E-mail renvoyé.", true); }catch(e){ info(translateAuthError(e.code)); }
+  });
+}
+
+/* ---------------------------------- Blog et infos membres (point rouge si du neuf) ---------------------------------- */
+let nouveautes = { articles: [], infos: [] };
+async function chargerNouveautes(){
+  const [a, i] = await Promise.all([
+    fetch("blog/articles.json", { cache:"no-cache" }).then(r=> r.ok ? r.json() : []).catch(()=>[]),
+    fbDb.collection("infos_membres").where("date","<=",new Date()).orderBy("date","desc").limit(30).get()
+      .then(s=>{ const l=[]; s.forEach(d=>{ const x=d.data(); l.push({ titre:x.titre, texte:x.texte, date:x.date.toDate().toISOString() }); }); return l; }).catch(()=>[]),
+  ]);
+  nouveautes = { articles:a, infos:i };
+  // Ne redessine que l'onglet : une saisie en cours n'est jamais effacée
+  const btn = document.querySelector('[data-tab="blog"]');
+  if(btn && blogNonLu() && !btn.querySelector(".point-rouge")) btn.insertAdjacentHTML("beforeend", POINT_ROUGE);
+}
+const POINT_ROUGE = '<span class="point-rouge" role="img" aria-label="À lire"></span>';
+function blogNonLu(){
+  const vu = profile && profile.blogVuLe || "";
+  return [...nouveautes.articles, ...nouveautes.infos].some(x=> x.date > vu);
+}
+function renderBlogMembre(){
+  const jour = d => new Date(d).toLocaleDateString("fr-BE", { day:"numeric", month:"long", year:"numeric" });
+  return `
+    <h2 class="display" style="font-size:20px;margin-bottom:12px;">Infos membres</h2>
+    ${nouveautes.infos.length ? nouveautes.infos.map(x=>`
+      <div class="card"><p class="article-serie">${jour(x.date)}</p><h3 class="display" style="font-size:16px;margin:6px 0;">${esc(x.titre)}</h3>
+      <p class="muted" style="font-size:14px;line-height:1.7;white-space:pre-line;margin:0;">${esc(x.texte)}</p></div>`).join("")
+      : `<div class="card"><p class="muted" style="margin:0;">Aucune info pour le moment.</p></div>`}
+    <h2 class="display" style="font-size:20px;margin:24px 0 12px;">Blog</h2>
+    ${nouveautes.articles.length ? nouveautes.articles.map(x=>`
+      <a class="card article-carte" href="blog/${esc(x.id)}.html"><p class="article-serie">${jour(x.date)}</p><h3 class="display">${esc(x.titre)}</h3></a>`).join("")
+      : `<div class="card"><p class="muted" style="margin:0;">Le premier article paraît bientôt.</p></div>`}`;
+}
+function marquerBlogLu(){
+  if(!blogNonLu()) return;
+  const vu = new Date().toISOString();
+  profile = { ...profile, blogVuLe: vu };
+  userDocRef().update({ "profile.blogVuLe": vu }).catch(()=>{});
 }
 
 function logout(){
@@ -190,12 +271,12 @@ function renderPwdExpired(){
       </div>
       <div class="card">
         <h2 class="display" style="font-size:18px;margin-bottom:8px;">Mot de passe à renouveler</h2>
-        <p class="muted" style="font-size:14px;margin-bottom:16px;">Pour la sécurité de tes données financières, ton mot de passe doit être changé tous les 3 mois. Choisis-en un nouveau pour continuer.</p>
+        <p class="muted" style="font-size:14px;margin-bottom:16px;">Pour la sécurité de vos données, le mot de passe change chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Choisissez-en un nouveau pour continuer.</p>
         <div class="field"><span>Mot de passe actuel</span>
           <div class="pwd-field"><input id="pwd-current" type="password" autocomplete="current-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-current"></button></div>
         </div>
         <div style="height:10px;"></div>
-        <div class="field"><span>Nouveau mot de passe (8 caractères minimum)</span>
+        <div class="field"><span>Nouveau mot de passe (12 caractères minimum)</span>
           <div class="pwd-field"><input id="pwd-new" type="password" autocomplete="new-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-new"></button></div>
         </div>
         <p id="pwd-feedback" style="display:none;font-size:13px;margin-top:8px;"></p>
@@ -220,8 +301,8 @@ function attachPwdExpiredListeners(){
     const newPwd = document.getElementById("pwd-new").value;
     const feedback = document.getElementById("pwd-feedback");
     feedback.style.display = "none";
-    if(!oldPwd || newPwd.length < 8){
-      feedback.textContent = "Indique ton mot de passe actuel et un nouveau mot de passe d'au moins 8 caractères.";
+    if(!oldPwd || newPwd.length < PWD_MIN){
+      feedback.textContent = "Indiquez votre mot de passe actuel et un nouveau mot de passe d'au moins 12 caractères.";
       feedback.style.color = "var(--coral)"; feedback.style.display = "block";
       return;
     }
@@ -241,6 +322,11 @@ function render(){
   const app = document.getElementById("app");
   if(appStage === "loading"){
     app.innerHTML = `<div class="center-screen"><p class="muted">Aurya s'éclaire pour toi...</p></div>`;
+    return;
+  }
+  if(appStage === "verifemail"){
+    app.innerHTML = renderVerifEmail();
+    attachVerifEmailListeners();
     return;
   }
   if(appStage === "onboarding"){
@@ -375,6 +461,7 @@ function attachOnboardingListeners(){
       aEnfants: obState.aEnfants,
       enfants: obState.aEnfants ? obState.enfants : [],
       email: currentUser? currentUser.email : "",
+      pwdChangedAt: (await dateMdpFirebase(currentUser)) || new Date().toISOString(),
     };
     items = []; projects = []; actuals = {};
     saveProfile();
@@ -573,7 +660,7 @@ function renderAlertesManquantes(){
       </div>
       <div style="display:flex;gap:8px;margin-top:10px;">
         <button class="btn btn-ghost" data-goto-postes="1">Ajouter le poste</button>
-        <button class="btn btn-ghost" data-dismiss-alerte="${a.id}">C'est normal, pas d'oubli</button>
+        <button class="btn btn-ghost" data-dismiss-alerte="${esc(a.id)}">C'est normal, pas d'oubli</button>
       </div>
     </div>`).join("");
 }
@@ -776,13 +863,13 @@ function renderReelTab(){
                 <div style="border-left:2px solid var(--card-lighter);padding:12px 0 12px 14px;margin-top:12px;">
                   <p style="margin:0 0 4px;font-size:13px;font-weight:500;">${esc(i.nom)} <span class="muted-dark">(annuel — ${fmt(i.montant)}/an)</span></p>
                   <p class="muted-dark" style="font-size:12px;margin:0 0 8px;">Provisionné depuis janvier : ${fmtPrecise(provisionne)} · Payé réellement cette année : ${fmtPrecise(paye)}</p>
-                  <div class="field" style="max-width:180px;"><span>Payé en ${MONTHS_FR[reelMonth]} (0 si rien payé ce mois)</span><input type="number" data-reel-input="${i.id}" value="${v!==null? v : ''}" placeholder="€" /></div>
+                  <div class="field" style="max-width:180px;"><span>Payé en ${MONTHS_FR[reelMonth]} (0 si rien payé ce mois)</span><input type="number" data-reel-input="${esc(i.id)}" value="${v!==null? v : ''}" placeholder="€" /></div>
                 </div>`;
               }
               return `
                 <div style="border-left:2px solid var(--card-lighter);padding:10px 0 10px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                   <span style="font-size:13px;">${esc(i.nom)} <span class="muted-dark">(budget ${fmtPrecise(monthlyEquivalent(i))})</span></span>
-                  <input type="number" data-reel-input="${i.id}" value="${v!==null? v : ''}" placeholder="€" style="max-width:120px;" />
+                  <input type="number" data-reel-input="${esc(i.id)}" value="${v!==null? v : ''}" placeholder="€" style="max-width:120px;" />
                 </div>`;
             }).join("")}
           </div>` : ""}
@@ -986,8 +1073,8 @@ function renderPostes(){
             <p class="muted-dark" style="font-size:12px;margin:2px 0 0;">${esc(i.categorie)} · ${i.frequence==='annuel'? `${fmt(i.montant)}/an` : `${fmt(i.montant)}/mois`}${i.frequence==='annuel'? ` · soit ${fmtPrecise(monthlyEquivalent(i))}/mois en moyenne` : ""}${(actif && totalRev>0)? ` · ${formatPct(monthlyEquivalent(i)/totalRev)} des revenus` : ""}${i.dateFin? ` · ${actif? `jusqu'au` : 'terminé le'} ${esc(i.dateFin)}` : ""}</p>
           </div>
           <div style="display:flex;gap:4px;">
-            <button class="icon-btn" data-edit="${i.id}">${ICONS.edit}</button>
-            <button class="icon-btn" data-remove="${i.id}">${ICONS.trash}</button>
+            <button class="icon-btn" data-edit="${esc(i.id)}">${ICONS.edit}</button>
+            <button class="icon-btn" data-remove="${esc(i.id)}">${ICONS.trash}</button>
           </div>
         </div>`;}).join("")}
     </div>
@@ -1004,8 +1091,8 @@ function renderPostes(){
             <p class="muted-dark" style="font-size:12px;margin:2px 0 0;">${esc(i.categorie)} · ${i.frequence==='annuel'? `${fmt(i.montant)}/an` : `${fmt(i.montant)}/mois`}${i.frequence==='annuel'? ` · ${fmtPrecise(monthlyEquivalent(i))}/mois à provisionner` : ""}${(actif && totalRev>0)? ` · ${formatPct(monthlyEquivalent(i)/totalRev)} des revenus` : ""}${i.dateFin? ` · ${actif? `jusqu'au` : 'terminé le'} ${esc(i.dateFin)}` : ""}</p>
           </div>
           <div style="display:flex;gap:4px;">
-            <button class="icon-btn" data-edit="${i.id}">${ICONS.edit}</button>
-            <button class="icon-btn" data-remove="${i.id}">${ICONS.trash}</button>
+            <button class="icon-btn" data-edit="${esc(i.id)}">${ICONS.edit}</button>
+            <button class="icon-btn" data-remove="${esc(i.id)}">${ICONS.trash}</button>
           </div>
         </div>`;}).join("")}
     </div>
@@ -1024,7 +1111,7 @@ function renderPostesACompleter(){
       ${aCompleter.map(i=>`
         <div class="row" style="justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
           <span style="font-size:13px;">${esc(i.nom)} <span class="muted-dark">(${esc(i.categorie)} · ${i.frequence==='annuel'?'par an':'par mois'})</span></span>
-          <input type="number" data-complete-montant="${i.id}" placeholder="€" style="max-width:120px;" />
+          <input type="number" data-complete-montant="${esc(i.id)}" placeholder="€" style="max-width:120px;" />
         </div>`).join("")}
       <button class="btn btn-primary" id="btn-save-completer" style="margin-top:6px;">Enregistrer ces montants</button>
     </div>`;
@@ -1352,7 +1439,7 @@ function renderProjectCard(p){
         <h3 class="display" style="font-size:17px;">${esc(p.nom)}</h3>
         <p class="muted-dark" style="font-size:12px;margin:2px 0 0;">Objectif : ${fmt(p.objectif)}${p.dateCible? ` · pour le ${new Date(p.dateCible+"T00:00:00").toLocaleDateString("fr-BE")}` : ""}</p>
       </div>
-      <button class="icon-btn" data-remove-projet="${p.id}">${ICONS.trash}</button>
+      <button class="icon-btn" data-remove-projet="${esc(p.id)}">${ICONS.trash}</button>
     </div>
     ${p.termine? `<p style="color:var(--green);font-weight:600;font-size:14px;margin:12px 0;">Objectif atteint, bravo !</p>` : `
     <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
@@ -1362,8 +1449,8 @@ function renderProjectCard(p){
     <p style="color:var(--gold);font-size:12px;margin-bottom:10px;">Conseil : ${fmt(p.suggestionMensuelle)}/mois${moisPourFinir? ` — à ce rythme, tu y es dans ${moisPourFinir} mois` : ""}</p>
     `}
     <div style="display:flex;gap:8px;align-items:flex-end;">
-      <div class="field" style="flex:1;"><span>Ce mois, j'ai mis de côté</span><input type="number" placeholder="€" id="log-input-${p.id}" /></div>
-      <button class="btn btn-primary" data-log-projet="${p.id}">Ajouter</button>
+      <div class="field" style="flex:1;"><span>Ce mois, j'ai mis de côté</span><input type="number" placeholder="€" id="log-input-${esc(p.id)}" /></div>
+      <button class="btn btn-primary" data-log-projet="${esc(p.id)}">Ajouter</button>
     </div>
   </div>`;
 }
@@ -1510,10 +1597,21 @@ function renderProfil(){
 
     <div class="card card-narrow">
       <h3 class="display" style="font-size:16px;margin-bottom:6px;">Ton compte</h3>
-      <p class="muted" style="font-size:13px;margin-bottom:4px;">Identifiant : <strong style="color:var(--royal);">${esc(currentUser? currentUser.email.split('@')[0] : "")}</strong></p>
+      <p class="muted" style="font-size:13px;margin-bottom:4px;">Identifiant : <strong style="color:var(--royal);">${esc(currentUser? (compteAvecEmail(currentUser) ? currentUser.email : currentUser.email.split('@')[0]) : "")}</strong></p>
       <p class="muted-dark" style="font-size:12px;margin-bottom:14px;">Tes données sont privées, protégées par ton mot de passe, et te suivent automatiquement sur tous tes appareils.</p>
       <button class="btn btn-ghost" id="btn-switch-profile">Se déconnecter</button>
     </div>
+    ${compteAvecEmail(currentUser)? "" : `
+    <div class="card card-narrow">
+      <h3 class="display" style="font-size:16px;margin-bottom:6px;">Me connecter avec mon e-mail</h3>
+      <p class="muted" style="font-size:13px;margin-bottom:14px;">Avec votre adresse e-mail, vous pourrez réinitialiser vous-même votre mot de passe. Elle remplacera votre identifiant dès que vous aurez ouvert le lien reçu.</p>
+      <div class="field"><label for="lier-email">Adresse e-mail</label><input id="lier-email" type="email" autocomplete="email" /></div>
+      <div style="height:10px;"></div>
+      <div class="field"><label for="lier-mdp">Mot de passe actuel</label><input id="lier-mdp" type="password" autocomplete="current-password" /></div>
+      <p class="compte-info" id="lier-info" role="status" hidden></p>
+      <div style="height:12px;"></div>
+      <button class="btn btn-ghost" id="lier-envoyer">Recevoir le lien</button>
+    </div>`}
 
     <div class="card card-narrow">
       <h3 class="display" style="font-size:16px;margin-bottom:6px;">Changer mon mot de passe</h3>
@@ -1522,7 +1620,7 @@ function renderProfil(){
         <div class="pwd-field"><input id="pwd-current" type="password" autocomplete="current-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-current"></button></div>
       </div>
       <div style="height:10px;"></div>
-      <div class="field"><span>Nouveau mot de passe (8 caractères minimum)</span>
+      <div class="field"><span>Nouveau mot de passe (12 caractères minimum)</span>
         <div class="pwd-field"><input id="pwd-new" type="password" autocomplete="new-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-new"></button></div>
       </div>
       <p id="pwd-feedback" style="display:none;font-size:13px;margin-top:8px;"></p>
@@ -1609,6 +1707,7 @@ function attachProfilListeners(){
     const prenom = document.getElementById("profil-prenom").value.trim();
     if(profilState.aEnfants) syncEnfantsFromInputs();
     profile = {
+      ...profile, // garde les autres champs (règlement accepté, date du mot de passe...)
       prenom: prenom || profile.prenom,
       naissance: document.getElementById("profil-naissance").value,
       situation: profilState.situation,
@@ -1623,6 +1722,21 @@ function attachProfilListeners(){
 
   document.getElementById("btn-switch-profile").addEventListener("click", ()=>{
     logout();
+  });
+
+  const btnLier = document.getElementById("lier-envoyer");
+  if(btnLier) btnLier.addEventListener("click", async ()=>{
+    const info = (t, ok)=>{ const el = document.getElementById("lier-info"); el.textContent = t; el.className = "compte-info " + (ok?"ok":"erreur"); el.hidden = false; };
+    const email = document.getElementById("lier-email").value.trim().toLowerCase(), mdp = document.getElementById("lier-mdp").value;
+    if(!email.includes("@") || !mdp){ info("Indiquez votre adresse e-mail et votre mot de passe actuel."); return; }
+    btnLier.disabled = true;
+    try{
+      fbAuth.languageCode = "fr";
+      await currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(currentUser.email, mdp));
+      await currentUser.verifyBeforeUpdateEmail(email);
+      info("Un lien vient d'être envoyé à " + email + ". Une fois ouvert, reconnectez-vous avec cette adresse.", true);
+    }catch(e){ info(translateAuthError(e.code)); }
+    btnLier.disabled = false;
   });
 
   const btnDemander = document.getElementById("btn-demander-suppression");
@@ -1651,8 +1765,8 @@ function attachProfilListeners(){
     const newPwd = document.getElementById("pwd-new").value;
     const feedback = document.getElementById("pwd-feedback");
     feedback.style.display = "none";
-    if(!oldPwd || newPwd.length < 8){
-      feedback.textContent = "Indique ton mot de passe actuel et un nouveau mot de passe d'au moins 8 caractères.";
+    if(!oldPwd || newPwd.length < PWD_MIN){
+      feedback.textContent = "Indiquez votre mot de passe actuel et un nouveau mot de passe d'au moins 12 caractères.";
       feedback.style.color = "var(--coral)"; feedback.style.display = "block";
       return;
     }
@@ -1784,6 +1898,7 @@ function renderShell(){
     {id:"reel", label:"Réel vs Budget", icon:ICONS.chart},
     {id:"projets", label:"Projets", icon:ICONS.target},
     {id:"chat", label:"Discuter", icon:ICONS.chat},
+    {id:"blog", label:"Blog", icon:ICONS.edit},
     {id:"profil", label:"Profil", icon:ICONS.user},
     {id:"reglement", label:"Règlement", icon:ICONS.shield},
   ];
@@ -1793,6 +1908,7 @@ function renderShell(){
   else if(activeTab==="reel") content = renderReelTab();
   else if(activeTab==="projets") content = renderProjets();
   else if(activeTab==="chat") content = renderChat();
+  else if(activeTab==="blog"){ content = renderBlogMembre(); marquerBlogLu(); }
   else if(activeTab==="profil") content = renderProfil();
   else if(activeTab==="reglement") content = renderReglementTab();
 
@@ -1806,7 +1922,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${situation}</span>
-          <span class="version-tag">V01-036</span>
+          <span class="version-tag">V01-037</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -1816,7 +1932,7 @@ function renderShell(){
     </div>
 
     <div class="admin-tabs" style="margin-top:16px;">
-      ${tabs.map(t=>`<button class="admin-tab-btn ${activeTab===t.id?'active':''}" data-tab="${t.id}">${t.icon}<span style="margin-left:6px;">${t.label}</span></button>`).join("")}
+      ${tabs.map(t=>`<button class="admin-tab-btn ${activeTab===t.id?'active':''}" data-tab="${t.id}">${t.icon}<span style="margin-left:6px;">${t.label}</span>${t.id==="blog" && blogNonLu()? POINT_ROUGE : ""}</button>`).join("")}
     </div>
 
     ${content}

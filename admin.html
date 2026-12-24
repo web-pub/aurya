@@ -4,15 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Aurya — Espace conseil</title>
+<meta name="robots" content="noindex, nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/style.css?v=V01-037" />
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/aurya-shared.js"></script>
+<script src="assets/aurya-shared.js?v=V01-037"></script>
+<script type="module" src="assets/admin-blog.js?v=V01-037"></script>
 <link rel="icon" id="favicon-link" href="" />
 </head>
 <body>
@@ -96,6 +98,7 @@ function renderShell(){
     {id:"reservations", label:"Réservations"},
     {id:"messages", label:"Messages"},
     {id:"livreor", label:"Livre d'or"},
+    {id:"blog", label:"Blog"},
     {id:"conseils", label:"Conseils"},
     {id:"motsdepasse", label:"Mots de passe"},
     {id:"ajouter", label:"Ajouter un membre"},
@@ -107,6 +110,7 @@ function renderShell(){
   else if(adminTab==="reservations") content = renderReservations();
   else if(adminTab==="messages") content = renderMessages();
   else if(adminTab==="livreor") content = renderLivreOr();
+  else if(adminTab==="blog") content = `<div id="blog-admin"></div>`;
   else if(adminTab==="conseils") content = renderConseilsAdmin();
   else if(adminTab==="motsdepasse") content = renderMotsDePasse();
   else if(adminTab==="ajouter") content = renderAjouterMembre();
@@ -120,7 +124,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">Admin</span>
-          <span class="version-tag">V01-036</span>
+          <span class="version-tag">V01-037</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -160,6 +164,7 @@ function attachShellListeners(){
   if(adminTab==="reservations") attachReservationsListeners();
   if(adminTab==="messages") attachMessagesListeners();
   if(adminTab==="livreor") attachLivreOrListeners();
+  if(adminTab==="blog") window.auryaBlogAdmin(document.getElementById("blog-admin"), fbDb);
   if(adminTab==="conseils") attachConseilsAdminListeners();
   if(adminTab==="motsdepasse") attachMotsDePasseListeners();
   if(adminTab==="ajouter") attachAjouterMembreListeners();
@@ -174,7 +179,8 @@ async function loadMembers(){
     const list = [];
     snap.forEach(doc=>{
       const d = doc.data();
-      list.push({ uid: doc.id, profile:d.profile||{}, items:d.items||[], projects:d.projects||[], actuals:d.actuals||{}, archived: !!d.archived });
+      const objets = x => Array.isArray(x) ? x.filter(o=> o && typeof o==="object") : []; // fiche écrite par le membre : jamais de confiance
+      list.push({ uid: doc.id, profile:(d.profile && typeof d.profile==="object")? d.profile : {}, items:objets(d.items), projects:objets(d.projects), actuals:d.actuals||{}, archived: !!d.archived });
     });
     membersList = list;
   }catch(e){ console.error(e); membersList = []; }
@@ -323,7 +329,7 @@ function renderMemberDetail(m){
           <div><p style="margin:0;font-weight:500;">${esc(i.nom)} <span class="muted-dark" style="font-weight:400;">· ${esc(i.categorie)}</span></p></div>
           <div class="row">
             <span style="color:${i.type==='revenu'?'var(--green)':'var(--coral-soft)'};font-weight:600;">${fmtPrecise(monthlyEquivalent(i))}/mois</span>
-            ${canEdit? `<button class="icon-btn" data-delete-item="${i.id}">${ICONS.trash}</button>` : ""}
+            ${canEdit? `<button class="icon-btn" data-delete-item="${esc(i.id)}">${ICONS.trash}</button>` : ""}
           </div>
         </div>`).join("")}
     </div>
@@ -364,7 +370,7 @@ function renderMemberDetail(m){
 }
 
 async function loadMemberChat(uid){
-  chatMessages = null; render();
+  // Pas de render() ici : il rappelait cette fonction sans fin
   try{
     const snap = await fbDb.collection("chats").doc(uid).collection("messages").orderBy("ts","asc").get();
     chatMessages = [];

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://web-pub.github.io/aurya/sitemap.xml

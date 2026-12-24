@@ -1,0 +1,116 @@
+// ==========================================================================
+// Projet : Aurya — Version V01-037
+// Mise en forme des articles du blog. Module partagé : navigateur (onglet Blog
+// de l'administration) et script GitHub qui fabrique les pages (scripts/).
+// Tout texte venant de la base est échappé. Seuls les liens internes écrits
+// [texte](page.html) ou [texte](blog/slug.html) deviennent des liens.
+// Pour changer de domaine : modifier SITE ici, puis relancer la publication.
+// ==========================================================================
+export const SITE = 'https://web-pub.github.io/aurya/';
+
+export const THEMES = {
+  monde: 'Le budget dans le monde',
+  conseils: 'Conseils pratiques',
+  epargne: 'Épargne et projets',
+  aurya: 'Utiliser Aurya'
+};
+
+export function esc(t) {
+  return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Identifiant d'article = nom de la page : minuscules, chiffres, tirets.
+export function slugValide(s) {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(s || '')) && String(s).length <= 80;
+}
+
+export function dateFr(d) {
+  if (!(d instanceof Date) || isNaN(d)) return '';
+  return new Intl.DateTimeFormat('fr-BE', { timeZone: 'Europe/Brussels', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+}
+
+function liens(t) {
+  return t.replace(/ ([:?!»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/\*\*([^*\n]{1,200})\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]\n]{1,120})\]\(((?:blog\/)?[a-z0-9-]+\.html(?:#[a-z0-9-]+)?)\)/g, '<a href="$2">$1</a>')
+    .replace(/(\d) (\d{3})(?!\d)/g, '$1&#8239;$2').replace(/(\d) €/g, '$1&nbsp;€');
+}
+const ligne = t => liens(esc(t));
+
+// RÈGLES FIXES D'HÉLÈNE (en dur) : titre de page de 60 caractères au plus,
+// méta-description de 155 au plus. Au-delà, coupure au dernier mot entier.
+export const META_MAX = 155;
+export const TITRE_MAX = 60;
+function couper(t, max) {
+  if (t.length <= max) return t;
+  const c = t.slice(0, max - 1), d = c.lastIndexOf(' ');
+  return (d > max / 2 ? c.slice(0, d) : c).replace(/[\s,;:.!?…-]+$/, '') + '…';
+}
+const net = t => String(t || '').replace(/\s+/g, ' ').trim();
+export const metaDescription = t => couper(net(t), META_MAX);
+export function titrePage(a) {
+  const t = net(a.titreSeo || a.titre);
+  return t.length + 8 <= TITRE_MAX ? t + ' | Aurya' : couper(t, TITRE_MAX);
+}
+
+// Texte : paragraphes séparés par une ligne vide. « ## » intertitre, « - » liste,
+// « 1. » liste numérotée, **gras**.
+export function corpsHtml(contenu) {
+  return String(contenu || '').replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {
+    if (b.startsWith('## ')) return `<h2>${ligne(b.slice(3).trim())}</h2>`;
+    const l = b.split('\n').map(x => x.trim());
+    if (l.every(x => x.startsWith('- '))) return `<ul>${l.map(x => `<li>${ligne(x.slice(2))}</li>`).join('')}</ul>`;
+    if (l.every(x => /^\d+\. /.test(x))) return `<ol>${l.map(x => `<li>${ligne(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
+    return `<p>${l.map(ligne).join('<br>')}</p>`;
+  }).join('\n');
+}
+
+export function nbMots(c) { return String(c || '').split(/\s+/).filter(Boolean).length; }
+
+export function voisins(a, tous) {
+  return tous.filter(o => o.id !== a.id)
+    .sort((x, y) => (y.theme === a.theme) - (x.theme === a.theme) || Math.abs(x.date - a.date) - Math.abs(y.date - a.date)).slice(0, 3);
+}
+
+export function articleHtml(a, autres = []) {
+  const minutes = Math.max(2, Math.round(nbMots(a.contenu) / 220));
+  return `<article class="card article">
+  <p class="article-serie">${esc(THEMES[a.theme] || 'Blog')}</p>
+  <h1 class="display">${ligne(a.titre)}</h1>
+  <p class="article-meta">Par <a href="histoire.html">Hélène Laruelle</a> · <time datetime="${a.date.toISOString()}">${esc(dateFr(a.date))}</time> · ${minutes} min de lecture</p>
+  <p class="article-chapo">${ligne(a.enBref)}</p>
+${corpsHtml(a.contenu)}
+  <p class="article-avert">Article à visée informative. Il ne remplace pas l'avis d'un professionnel agréé (comptable, conseiller financier, avocat).</p>
+</article>
+<div class="card article-appel">
+  <p>Envie de faire le point sur votre budget ?</p>
+  <a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte</a>
+  <a href="reservation.html" class="btn btn-ghost">Réserver un rendez-vous</a>
+</div>${autres.length ? `
+<section aria-labelledby="titre-suite"><h2 class="display article-suite-titre" id="titre-suite">À lire aussi</h2>
+${autres.map(o => `<a class="card article-carte" href="blog/${o.id}.html"><h3 class="display">${ligne(o.titre)}</h3></a>`).join('\n')}
+</section>` : ''}`;
+}
+
+export function carteHtml(a) {
+  return `<a class="card article-carte" href="blog/${a.id}.html">
+  <p class="article-serie">${esc(THEMES[a.theme] || 'Blog')} · <time datetime="${a.date.toISOString()}">${esc(dateFr(a.date))}</time></p>
+  <h2 class="display">${ligne(a.titre)}</h2>
+  <p>${ligne(a.enBref)}</p>
+</a>`;
+}
+
+export function ldArticle(a) {
+  const url = SITE + 'blog/' + a.id + '.html';
+  return {
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.titre,
+    description: metaDescription(a.description || a.enBref),
+    datePublished: a.date.toISOString(), dateModified: a.date.toISOString(), inLanguage: 'fr-BE',
+    mainEntityOfPage: url, url, image: SITE + 'assets/og-aurya.png',
+    author: { '@type': 'Person', name: 'Hélène Laruelle', url: SITE + 'histoire.html' },
+    publisher: { '@type': 'Organization', name: 'Aurya', logo: { '@type': 'ImageObject', url: SITE + 'assets/logo-wordmark.png' } }
+  };
+}
+
+export function texteGoogleBusiness(a) {
+  return `${a.titre}\n\n${a.enBref || a.description || ''}\n\nÀ lire sur le blog d'Aurya : ${SITE}blog/${a.id}.html`.slice(0, 1500);
+}

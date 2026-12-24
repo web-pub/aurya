@@ -41,7 +41,7 @@ const HL_LOGO_DATA = "assets/hl-logo.png";
    fondu dans le décor via une légère ombre douce plutôt qu'un cadre. Cliquable -> Hexelya. */
 const LOGO_HL_BADGE = `
 <a href="${HEXELYA_URL}" target="_blank" rel="noopener" title="Un site d'Hélène Laruelle — Hexelya" style="display:inline-block;line-height:0;">
-  <img src="${HL_LOGO_DATA}" alt="HL" style="width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.35));opacity:0.92;transition:opacity .2s, transform .2s;" onmouseover="this.style.opacity=1;this.style.transform='scale(1.06)';" onmouseout="this.style.opacity=0.92;this.style.transform='scale(1)';" />
+  <img class="hl-logo" src="${HL_LOGO_DATA}" alt="HL" width="50" height="50" />
 </a>`;
 
 /* Favicon Aurya, injecté automatiquement sur toutes les pages qui chargent ce fichier.
@@ -67,6 +67,7 @@ const SITE_NAV_PAGES = [
   {id:"index", href:"index.html", label:"Accueil"},
   {id:"histoire", href:"histoire.html", label:"Notre histoire"},
   {id:"conseils", href:"conseils.html", label:"Conseils"},
+  {id:"blog", href:"blog.html", label:"Blog"},
   {id:"reservation", href:"reservation.html", label:"Réserver un RDV"},
   {id:"contact", href:"contact.html", label:"Contact"},
   {id:"livre-or", href:"livre-or.html", label:"Livre d'or"},
@@ -99,12 +100,12 @@ function renderSiteTopbar(activeId){
       <img src="${LOGO_WORDMARK}" alt="Aurya" />
       <span class="topbar-slogan">Chaque euro trouve sa place.</span>
     </a>
-    <button type="button" class="topbar-burger" onclick="toggleTopbarMenu()" aria-label="Menu">☰</button>
+    <button type="button" class="topbar-burger" data-burger aria-label="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="topbar-menu">
       <nav>${links}</nav>
       <div class="topbar-auth">
         <a href="connexion.html" class="btn btn-primary">Se connecter</a>
-        <a href="connexion.html#devenir-membre" class="btn btn-ghost">Devenir membre</a>
+        <a href="connexion.html#creer-compte" class="btn btn-ghost">Créer un compte</a>
       </div>
     </div>
   </div>
@@ -114,6 +115,7 @@ function toggleTopbarMenu(){
   const bar = document.getElementById("site-topbar");
   if(bar) bar.classList.toggle("menu-open");
 }
+document.addEventListener("click", (e)=>{ if(e.target.closest && e.target.closest("[data-burger]")) toggleTopbarMenu(); });
 
 function genererIdentifiant(prenom, nom){
   const p = slugifyId(prenom).replace(/\./g,"");
@@ -131,20 +133,34 @@ function genererMotDePasse(prenom, nom, naissance){
   return p3+n3+jjmm;
 }
 
-/* Politique de mot de passe : renouvellement obligatoire tous les 3 mois */
-const PWD_MAX_AGE_DAYS = 90;
-function joursDepuisChangementMdp(profile){
-  if(!profile || !profile.pwdChangedAt) return Infinity; // jamais changé/tracé = considéré comme expiré
-  const then = new Date(profile.pwdChangedAt);
-  if(isNaN(then)) return Infinity;
-  return Math.floor((Date.now() - then.getTime()) / 86400000);
-}
+/* Mot de passe : 12 caractères au moins, à changer chaque trimestre
+   (1er janvier, 1er avril, 1er juillet, 1er octobre), comme sur le site des Cabots. */
+const PWD_MIN = 12;
+function debutTrimestre(d = new Date()){ return new Date(d.getFullYear(), Math.floor(d.getMonth()/3)*3, 1); }
 function motDePasseExpire(profile){
-  return joursDepuisChangementMdp(profile) >= PWD_MAX_AGE_DAYS;
+  const d = new Date((profile && profile.pwdChangedAt) || NaN);
+  return isNaN(d) || d < debutTrimestre();
 }
 function joursAvantExpirationMdp(profile){
-  return Math.max(0, PWD_MAX_AGE_DAYS - joursDepuisChangementMdp(profile));
+  if(motDePasseExpire(profile)) return 0;
+  const t = debutTrimestre();
+  return Math.ceil((new Date(t.getFullYear(), t.getMonth()+3, 1) - Date.now()) / 86400000);
 }
+/* Date du dernier changement connue de Firebase : tient compte d'une réinitialisation
+   faite par e-mail, que la fiche du membre ne voit pas. null si illisible. */
+async function dateMdpFirebase(user){
+  try{
+    const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_CONFIG.apiKey, {
+      method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ idToken: await user.getIdToken() })
+    });
+    const ms = Number((await r.json()).users[0].passwordUpdatedAt);
+    return ms ? new Date(ms).toISOString() : null;
+  }catch(e){ return null; }
+}
+/* Compte créé avec une vraie adresse e-mail (et non un identifiant attribué) */
+function compteAvecEmail(user){ return !!(user && user.email && !user.email.endsWith("@"+AURYA_AUTH_DOMAIN)); }
+/* Connexion : une adresse e-mail est prise telle quelle, un identifiant est converti */
+function loginToEmail(v){ v = (v||"").trim(); return v.includes("@") ? v.toLowerCase() : identifiantToEmail(v); }
 
 function initFirebaseApp(){
   if(!FIREBASE_READY) return false;
@@ -164,16 +180,18 @@ function getSecondaryFirebaseApp(){
 
 function translateAuthError(code){
   const map = {
-    "auth/email-already-in-use": "Cet identifiant a déjà un compte.",
-    "auth/invalid-email": "Identifiant invalide.",
-    "auth/weak-password": "Le mot de passe doit faire au moins 6 caractères.",
-    "auth/wrong-password": "Mot de passe incorrect.",
-    "auth/user-not-found": "Aucun compte ne correspond à cet identifiant.",
+    "auth/email-already-in-use": "Cette adresse ou cet identifiant a déjà un compte. Connectez-vous, ou utilisez « Mot de passe oublié ».",
+    "auth/invalid-email": "Adresse e-mail ou identifiant invalide.",
+    "auth/weak-password": "Mot de passe trop court : 12 caractères au minimum.",
+    "auth/password-does-not-meet-requirements": "Mot de passe trop faible : 12 caractères au minimum.",
+    "auth/wrong-password": "Identifiant ou mot de passe incorrect.",
+    "auth/user-not-found": "Identifiant ou mot de passe incorrect.",
     "auth/invalid-credential": "Identifiant ou mot de passe incorrect.",
-    "auth/too-many-requests": "Trop de tentatives, réessaie dans quelques minutes.",
-    "auth/missing-password": "Indique un mot de passe.",
+    "auth/too-many-requests": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "auth/missing-password": "Indiquez un mot de passe.",
+    "auth/network-request-failed": "Connexion internet interrompue. Réessayez.",
   };
-  return map[code] || "Une erreur est survenue, réessaie.";
+  return map[code] || "Une erreur est survenue. Réessayez.";
 }
 
 /* Liste éditable des enfants (date de naissance + niveau d'étude), réutilisée à
@@ -350,7 +368,7 @@ function itemEstActif(item){
   const fin = new Date(item.dateFin+"T00:00:00");
   return fin >= today;
 }
-function esc(s){ return (s||"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function getGreeting(prenom){
   const h = new Date().getHours();

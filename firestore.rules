@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-036
+// Projet : Aurya — Version V01-037
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -11,14 +11,23 @@ service cloud.firestore {
             || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
     }
 
+    function estAdmin() {
+      return authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
     // Documents des membres : profil, postes, projets, réels encodés
     match /auryaUsers/{userId} {
       // Lecture : le membre lui-même, ou l'admin (aperçu global pour le conseil)
       allow get: if authOK() && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
       allow list: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
 
-      // Création : le membre lui-même (onboarding), ou l'admin (création de compte depuis l'espace conseil)
-      allow create: if authOK() && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      // Création : l'admin (depuis l'espace conseil), ou le membre lui-même si son
+      // adresse e-mail est confirmée (compte créé sans l'aide de l'admin).
+      allow create: if estAdmin()
+        || (authOK() && request.auth.uid == userId
+            && request.auth.token.email_verified == true
+            && request.resource.data.keys().hasOnly(['profile','items','projects','actuals'])
+            && request.resource.data.profile is map);
 
       // Modification : le membre lui-même à tout moment,
       // ou l'admin si le membre a coché la case d'autorisation,
@@ -69,21 +78,10 @@ service cloud.firestore {
       allow write: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
-    // Demandes "Devenez membre" (formulaire public sur la page de connexion, non authentifié)
+    // Anciennes demandes "Devenez membre". Le formulaire est remplacé par la création de
+    // compte (V01-037) : plus aucun ajout, l'admin garde la lecture et la suppression.
     match /demandes/{demandeId} {
-      allow create: if request.resource.data.keys().hasOnly(['nom','prenom','naissance','motivation','email','gsm','identifiantSouhaite','mdpSouhaite','statut','creeLe'])
-        && request.resource.data.statut == "nouvelle"
-        && request.resource.data.nom is string && request.resource.data.nom.size() > 0 && request.resource.data.nom.size() <= 100
-        && request.resource.data.prenom is string && request.resource.data.prenom.size() > 0 && request.resource.data.prenom.size() <= 100
-        && request.resource.data.naissance is string && request.resource.data.naissance.size() <= 20
-        && request.resource.data.motivation is string && request.resource.data.motivation.size() <= 1000
-        && request.resource.data.email is string && request.resource.data.email.size() > 0 && request.resource.data.email.size() <= 200
-        && request.resource.data.gsm is string && request.resource.data.gsm.size() > 0 && request.resource.data.gsm.size() <= 50
-        && request.resource.data.identifiantSouhaite is string && request.resource.data.identifiantSouhaite.size() <= 50
-        && request.resource.data.mdpSouhaite is string
-        && (request.resource.data.mdpSouhaite.size() == 0 || request.resource.data.mdpSouhaite.size() >= 6)
-        && request.resource.data.mdpSouhaite.size() <= 100
-        && request.resource.data.creeLe is string && request.resource.data.creeLe.size() <= 40;
+      allow create: if false;
       allow read, update, delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
@@ -127,6 +125,39 @@ service cloud.firestore {
     match /conseils/{conseilId} {
       allow read: if resource.data.statut == "publie" || (authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
       allow create, update, delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Blog public (V01-037) : un article est lisible par tous une fois paru.
+    // Jamais de liste publique : elle montrerait les articles à venir.
+    match /articles_blog/{id} {
+      allow get: if estAdmin()
+        || (resource.data.datePublication <= request.time && resource.data.brouillon == false);
+      allow list, delete: if estAdmin();
+      allow create, update: if estAdmin()
+        && request.resource.data.keys().hasOnly(['titre','titreSeo','description','enBref','theme','contenu','datePublication','brouillon'])
+        && request.resource.data.datePublication is timestamp
+        && request.resource.data.brouillon is bool
+        && request.resource.data.titre is string && request.resource.data.titre.size() <= 200
+        && request.resource.data.titreSeo is string && request.resource.data.titreSeo.size() <= 60
+        && request.resource.data.description is string && request.resource.data.description.size() <= 155
+        && request.resource.data.contenu is string && request.resource.data.contenu.size() <= 50000;
+    }
+    // Identifiants des articles (sans contenu), lus par la publication automatique
+    match /articles_blog_index/{docId} {
+      allow get: if docId == 'ids';
+      allow write: if estAdmin() && docId == 'ids'
+        && request.resource.data.keys().hasOnly(['ids','maj'])
+        && request.resource.data.ids is list && request.resource.data.ids.size() <= 1000;
+    }
+    // Infos réservées aux membres connectés
+    match /infos_membres/{id} {
+      allow read: if estAdmin() || (authOK() && exists(/databases/$(database)/documents/auryaUsers/$(request.auth.uid)));
+      allow delete: if estAdmin();
+      allow create, update: if estAdmin()
+        && request.resource.data.keys().hasOnly(['titre','texte','date'])
+        && request.resource.data.titre is string && request.resource.data.titre.size() <= 200
+        && request.resource.data.texte is string && request.resource.data.texte.size() <= 20000
+        && request.resource.data.date is timestamp;
     }
   }
 }
