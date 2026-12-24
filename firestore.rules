@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-045
+// Projet : Aurya — Version V01-046
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -47,7 +47,7 @@ service cloud.firestore {
         || get(/databases/$(database)/documents/membres_fiches/$(userId)).data.vuLe < request.time - duration.value(365, 'd'))));
     }
 
-    // Fiche du membre vue par l'admin : aucun montant (V01-045)
+    // Fiche du membre vue par l'admin : aucun montant (V01-046)
     function ficheValide() {
       let d = request.resource.data;
       return d.prenom is string && d.prenom.size() <= 100 && d.email is string && d.email.size() <= 200

@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-045
+// Projet : Aurya — Version V01-046
 // Articles préparés, ajoutés depuis l'onglet Blog de l'administration.
 export const ARTICLES_DEPART = [
 // Conseils déjà publiés sur le site depuis septembre 2026, relus et complétés.
@@ -3482,6 +3482,7 @@ C'est lui donner les outils qui lui permettront, plus tard, de faire ses propres
 - [Budget familial : comment le construire étape par étape ?](blog/budget-familial-construire-etapes.html)
 - [La méthode des enveloppes pour mieux gérer son budget](blog/methode-enveloppes-budget.html)
 - [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
 
 ## Sources
 
@@ -7056,6 +7057,826 @@ Je vous souhaite une excellente année 2028, de beaux projets et, surtout, un pe
 - [Wikifin (FSMA), Qu'est-ce qu'une réserve d'épargne ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/quest-ce-quune-reserve-depargne)
 - [Office national des vacances annuelles (ONVA)](https://www.onva.be/)
 - [Service public de Wallonie, Services de médiation de dettes](https://actionsociale.wallonie.be/home/thematiques/mediation-de-dettes/service-de-mediation-de-dettes.html)
+
+Sources consultées le 24/12/2026.` },
+// « Mes premiers euros », articles jeunesse 01 à 06 d'Hélène, reçus le 24/12/2026 : vouvoiement, relecture, montants recalculés.
+{ id: "argent-de-poche-gerer-premiers-euros", date: "2027-01-06T17:30", theme: 'enfants',
+titre: "Argent de poche : comment bien gérer vos premiers euros ?",
+titreSeo: "Argent de poche : comment bien gérer vos premiers euros ?",
+description: "Comment gérer son argent de poche quand on est jeune ? Découvrez une méthode simple, des exemples et des conseils pour apprendre à choisir vos dépenses.",
+enBref: "Vous recevez de l'argent de poche ou des cadeaux en espèces ? Apprenez à répartir vos premiers euros entre dépenses, projets et petites réserves.",
+motsCles: "gérer son argent de poche, argent de poche adolescent, budget jeune Belgique, éducation financière adolescent, apprendre à gérer son argent, économies adolescent, premières dépenses",
+image: "assets/blog/argent-de-poche-adolescent-premiers-euros.webp", imageAlt: "Cinq jeunes assis côte à côte sur un muret.",
+contenu: `Vous recevez 5 € chaque semaine ? Un peu d'argent à votre anniversaire ? Une enveloppe à Noël ou à la Saint-Nicolas ? Peut-être que vous attendez déjà avec impatience la prochaine occasion de recevoir quelques euros.
+
+Et peut-être aussi que votre argent a une étrange tendance à disparaître beaucoup plus rapidement que prévu. Rassurez-vous, les adultes rencontrent parfois exactement le même problème.
+
+Il n'est pas nécessaire de gagner un salaire pour apprendre à gérer son argent. Au contraire, c'est souvent plus facile de découvrir les mécanismes d'un budget lorsqu'on dispose encore de petites sommes.
+
+## 1. Votre argent de poche est votre premier vrai budget
+
+Un budget, ce n'est pas forcément un immense tableau rempli de chiffres incompréhensibles. C'est simplement une manière d'organiser l'argent dont vous disposez.
+
+Si vous recevez 20 € par mois, vous pouvez choisir de les dépenser immédiatement, de les conserver ou de les répartir entre plusieurs envies. Dans tous les cas, vous prenez une décision financière. Le montant n'a finalement que peu d'importance.
+
+Savoir gérer 20 € aujourd'hui vous aidera à comprendre comment gérer des sommes plus importantes lorsque vous commencerez à travailler. C'est un peu comme apprendre à conduire : on commence par comprendre les bases avant de prendre la route seul.
+
+## 2. Déterminez ce que vous devez payer vous-même
+
+Tous les jeunes ne disposent pas du même argent de poche. Certains reçoivent 10 € par mois. D'autres 50 €. Certains n'en reçoivent pas régulièrement. Mais comparer uniquement les montants n'a pas beaucoup de sens. Imaginons deux adolescents :
+
+| Situation | Camille | Alex |
+|---|---:|---:|
+| Argent de poche mensuel | 20 € | 50 € |
+| Dépenses personnelles convenues | 0 € | 35 € |
+| Montant encore disponible | 20 € | 15 € |
+
+Alex reçoit davantage d'argent, mais dispose finalement de moins de liberté pour financer ses envies personnelles. Il est donc important de discuter avec vos parents ou les adultes qui s'occupent de vous.
+
+Qui paie les sorties ? Les vêtements ? Les cadeaux d'anniversaire pour vos amis ? Votre abonnement téléphonique ? Il ne s'agit pas de faire supporter aux jeunes l'ensemble des dépenses essentielles. Il s'agit de définir clairement celles qu'ils apprennent progressivement à gérer.
+
+## 3. Essayez la méthode des trois enveloppes
+
+Pour commencer, je vous propose une méthode très simple. Répartissez votre argent entre trois destinations :
+
+- Les dépenses que vous souhaitez faire maintenant.
+- Les économies pour un projet.
+- Une petite réserve pour plus tard.
+
+Si vous recevez 20 €, voici un exemple possible.
+
+| Enveloppe | Montant |
+|---|---:|
+| Petits plaisirs et sorties | 10 € |
+| Économies pour un projet | 6 € |
+| Réserve disponible | 4 € |
+| Total | 20 € |
+
+Vous n'êtes évidemment pas obligé de respecter cette répartition. Vous pouvez davantage épargner si vous préparez un achat important ou consacrer un peu plus à une sortie que vous attendez depuis longtemps. L'objectif est de choisir avant de dépenser.
+
+Les enveloppes peuvent être physiques, représentées dans un carnet ou simplement suivies dans un tableau.
+
+## 4. Apprenez à attendre avant de tout dépenser
+
+Imaginez que vous receviez 20 € le samedi matin. L'après-midi, vous dépensez 12 € au magasin et 6 € lors d'une sortie. Il vous reste 2 €. Si une activité avec vos amis est prévue le mercredi suivant, vous risquez de devoir y renoncer ou demander de l'argent supplémentaire.
+
+Cela ne signifie pas que vos achats du samedi étaient forcément inutiles. Mais vous auriez peut-être choisi autrement si vous aviez pensé à la suite. Avant un achat, posez-vous trois questions :
+
+- Est-ce que j'en ai vraiment envie ?
+- Est-ce que j'ai prévu autre chose prochainement ?
+- Est-ce que je préfère acheter ceci aujourd'hui ou conserver mon argent pour un autre projet ?
+
+Ces questions ne doivent pas vous empêcher de vous faire plaisir. Elles doivent simplement vous permettre de choisir le plaisir que vous préférez.
+
+## 5. Votre budget n'est pas celui de vos amis
+
+Vos amis n'ont pas nécessairement les mêmes moyens que vous. Certains peuvent acheter régulièrement de nouveaux vêtements, participer à toutes les sorties ou dépenser davantage dans les jeux vidéo. D'autres doivent réfléchir plus longtemps avant chaque achat.
+
+Vous n'avez pas à suivre le budget des autres pour trouver votre place dans un groupe. Si une sortie coûte trop cher, vous pouvez proposer une autre activité.
+
+Une promenade, un après-midi chez un ami, une activité sportive ou une partie de jeux de société peuvent également permettre de passer un excellent moment. Vous pouvez aussi simplement expliquer que vous préférez conserver votre argent pour un autre projet. Il n'y a rien de honteux à cela.
+
+La situation financière de votre famille ne définit ni votre valeur ni la qualité de vos amitiés.
+
+## 6. Et si vous ne recevez pas d'argent de poche ?
+
+Vous pouvez apprendre à gérer un budget même si vous ne recevez pas d'argent chaque semaine ou chaque mois. Commencez par noter les sommes que vous recevez occasionnellement. Vous pouvez aussi vous entraîner avec des budgets fictifs ou participer à la préparation d'une petite dépense familiale.
+
+Par exemple, imaginez que vous disposez de 15 € pour organiser une après-midi avec un ami. Recherchez les différentes possibilités, comparez les prix et préparez votre programme. C'est déjà un exercice de gestion budgétaire. Il n'est pas nécessaire d'avoir beaucoup d'argent pour apprendre à le gérer.
+
+## 7. Ne considérez pas vos erreurs comme des échecs
+
+Vous avez dépensé tout votre argent trop rapidement ? Vous avez acheté quelque chose qui ne vous plaît finalement plus ? Vous avez oublié une dépense prévue ? Bienvenue dans le monde de la gestion financière. L'important est de comprendre ce qui s'est passé et d'adapter votre manière de fonctionner.
+
+Mieux vaut parfois apprendre à réfléchir à un achat de 10 € aujourd'hui que découvrir les conséquences d'un engagement beaucoup plus important dans quelques années.
+
+## Le défi Aurya du mois
+
+Pendant les quatre prochaines semaines :
+
+1. Notez chaque somme que vous recevez.
+2. Notez chaque petite dépense.
+3. Choisissez au moins un projet pour lequel vous souhaitez économiser.
+4. Définissez la part que vous pouvez mettre de côté, même si elle est très petite.
+5. Faites le point à la fin du mois.
+
+Vous pouvez utiliser un carnet, un tableau ou Aurya (à partir de 16 ans, ou avec un adulte). Ne partagez jamais vos identifiants bancaires dans un outil de budget. Le but n'est pas de devenir riche avant vos 18 ans. Le but est d'apprendre à décider vous-même de ce que vous faites avec votre argent.
+
+## Pour aller plus loin
+
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Argent de poche : combien donner à un enfant en Belgique ?](blog/argent-de-poche-enfants-belgique.html)
+
+## Sources
+
+- [Wikifin (FSMA), Faut-il donner de l'argent de poche ?](https://www.wikifin.be/fr/famille/education-financiere/faut-il-donner-de-largent-de-poche)
+- [Wikifin (FSMA), Quelle éducation financière à quel âge ?](https://www.wikifin.be/fr/famille/education-financiere/quelle-education-financiere-quel-age)
+
+Sources consultées le 24/12/2026.` },
+{ id: "premier-budget-jeune-40-euros-par-mois", date: "2027-02-03T17:30", theme: 'enfants',
+titre: "Votre premier budget : comment répartir 40 € par mois ?",
+titreSeo: "Votre premier budget : comment répartir 40 € par mois ?",
+description: "Comment faire un budget avec 40 € par mois ? Apprenez à répartir votre argent, anticiper vos dépenses et garder une marge pour vos projets.",
+enBref: "Avec 40 € par mois, vous pouvez déjà apprendre à faire un budget, à suivre vos dépenses et à préparer vos sorties sans tout dépenser la première semaine.",
+motsCles: "premier budget jeune, budget adolescent, budget 40 euros par mois, gérer son argent de poche, tableau budget jeune, dépenses personnelles adolescent, apprendre à économiser",
+image: "assets/blog/premier-budget-adolescent-40-euros.webp", imageAlt: "Du matériel de bricolage coloré sur un bureau bleu.",
+contenu: `Vous venez de recevoir votre argent de poche. Vous regardez votre compte bancaire ou votre portefeuille : 40 €. Pendant quelques instants, les possibilités semblent nombreuses. Une sortie avec vos amis, un petit achat dans un magasin, un cadeau, quelques dépenses dans votre jeu vidéo préféré…
+
+Puis, deux semaines plus tard, il ne reste presque rien. Mais le mois, lui, n'est pas terminé. Comment faire pour que ces 40 € puissent financer plusieurs choses sans disparaître dès les premiers jours ?
+
+## 1. Un budget, c'est une prévision
+
+Construire un budget consiste à réfléchir à vos dépenses avant de les effectuer. Cela ne veut pas dire que vous devez prévoir chaque centime avec une précision absolue. Vous devez simplement savoir :
+
+- Combien d'argent vous possédez.
+- Quelles dépenses sont prévues.
+- Quelles sommes vous souhaitez conserver.
+- Quand vous recevrez éventuellement de l'argent supplémentaire.
+
+Prenons l'exemple d'un adolescent qui reçoit 40 € par mois et dont les parents prennent en charge les besoins essentiels. Il utilise son argent de poche pour certaines sorties, de petits achats personnels et ses projets. Voici comment il pourrait organiser son mois.
+
+| Affectation | Montant |
+|---|---:|
+| Sorties avec les amis | 12 € |
+| Petits achats personnels | 8 € |
+| Achats numériques | 5 € |
+| Épargne pour un projet | 10 € |
+| Réserve pour les dépenses oubliées | 5 € |
+| Total | 40 € |
+
+Chaque euro a maintenant une destination. Le montant total n'a pas augmenté, mais l'adolescent sait ce qu'il peut en faire.
+
+## 2. Pensez à votre budget en pourcentage
+
+Les pourcentages permettent de comprendre la part que chaque dépense représente dans votre budget. Cela peut sembler un peu scolaire, mais le calcul est très utile dans la vie quotidienne. Si vous dépensez 10 € alors que vous disposez de 40 €, vous avez utilisé :
+
+**10 ÷ 40 × 100 = 25 % de votre budget.**
+
+Voici quelques exemples.
+
+| Dépense | Part d'un budget de 40 € |
+|---|---:|
+| 2 € | 5 % |
+| 5 € | 12,5 % |
+| 10 € | 25 % |
+| 20 € | 50 % |
+| 30 € | 75 % |
+| 40 € | 100 % |
+
+Pour une personne disposant de 40 €, une dépense de 10 € représente un quart de ses ressources mensuelles. Pour une personne disposant de 200 €, cette même dépense ne représente que 5 %.
+
+Voilà pourquoi il est plus intéressant de réfléchir à l'impact d'une dépense sur votre propre budget que de regarder uniquement son prix. Un montant qui semble insignifiant pour quelqu'un d'autre peut représenter beaucoup pour vous.
+
+## 3. Répartissez vos dépenses dans le temps
+
+Vous n'êtes pas obligé d'attendre la fin du mois pour savoir combien vous avez dépensé. Vous pouvez organiser votre budget en plusieurs périodes. Dans notre exemple, 10 € sont réservés au projet d'épargne et 5 € aux dépenses oubliées. Il reste donc 25 € pour les loisirs et achats courants.
+
+Une possibilité serait de les répartir comme ceci :
+
+| Période | Budget disponible |
+|---|---:|
+| Première semaine | 6 € |
+| Deuxième semaine | 6 € |
+| Troisième semaine | 6 € |
+| Quatrième semaine | 6 € |
+| Derniers jours éventuels du mois | 1 € |
+| Total | 25 € |
+
+Cette méthode ne convient pas à tous les mois. Si une sortie importante est prévue pendant la deuxième semaine, vous pouvez lui consacrer davantage en réduisant les autres enveloppes. Le budget est un outil flexible, pas un règlement de prison.
+
+## 4. Notez les petites dépenses
+
+Une boisson à 2 €, un accessoire numérique à 3 €, une petite dépense à 1,50 €… Pris séparément, ces montants semblent peu importants. Additionnés, ils peuvent représenter une part considérable de votre argent de poche. Imaginons une semaine pendant laquelle vous effectuez les achats suivants :
+
+| Achat | Montant |
+|---|---:|
+| Boisson lors d'une sortie | 2 € |
+| Accessoire dans un jeu | 3 € |
+| Petit accessoire personnel | 4 € |
+| Participation à une activité | 2 € |
+| Autre achat | 1,50 € |
+| Total | 12,50 € |
+
+Vous avez dépensé plus de 31 % de votre budget mensuel de 40 €. Ces achats ne sont pas forcément problématiques. Mais il est intéressant de connaître leur coût total pour pouvoir décider s'ils correspondent réellement à vos envies.
+
+## 5. Apprenez à modifier votre budget
+
+Supposons que vous ayez prévu 12 € pour une sortie. Finalement, celle-ci coûte 16 €. Il vous manque 4 € dans cette enveloppe. Vous pouvez alors examiner plusieurs possibilités.
+
+- Choisir une formule moins coûteuse.
+- Reporter un autre achat que vous aviez prévu.
+- Réduire volontairement une autre enveloppe de loisirs.
+- Utiliser une partie de votre réserve, si cela correspond à sa destination.
+
+Vous ne devez pas automatiquement abandonner votre projet d'épargne ou toucher à de l'argent réservé à une dépense importante. L'idée est de comprendre qu'une modification dans une catégorie peut nécessiter un ajustement dans une autre. C'est exactement le principe d'un budget adulte.
+
+## 6. Que faire lorsqu'il ne reste plus d'argent ?
+
+Il peut arriver que votre budget soit épuisé avant la fin du mois. Si les dépenses envisagées ne sont pas essentielles, vous pouvez attendre votre prochaine rentrée d'argent. Vous pouvez également chercher des activités gratuites ou modifier vos projets.
+
+Si vous devez financer une dépense importante ou nécessaire que vous ne pouvez plus payer, parlez-en à vos parents ou à un adulte de confiance. Il ne faut pas cacher la situation ni chercher systématiquement à emprunter de l'argent à vos amis.
+
+Un petit problème financier est généralement plus facile à traiter lorsqu'on en parle rapidement. Et si votre budget est régulièrement insuffisant pour les dépenses que vous êtes censé financer, c'est peut-être sa construction qu'il faut revoir avec vos parents.
+
+## 7. Faites un petit bilan à la fin du mois
+
+À la fin de chaque mois, prenez cinq minutes pour comparer votre budget prévu et vos dépenses réelles.
+
+| Catégorie | Prévu | Réel |
+|---|---:|---:|
+| Sorties | 12 € | 15 € |
+| Achats personnels | 8 € | 6 € |
+| Achats numériques | 5 € | 4 € |
+| Épargne | 10 € | 10 € |
+| Réserve utilisée | 0 € | 2 € |
+| Total dépensé ou affecté | 35 € | 37 € |
+| Marge non affectée restante | 5 € | 3 € |
+
+L'objectif n'est pas d'obtenir des chiffres parfaitement identiques. Il est de comprendre vos habitudes et de préparer un budget plus réaliste pour le mois suivant. Vous remarquerez peut-être que vous accordez davantage d'importance aux sorties qu'aux petits achats numériques.
+
+C'est une information utile.
+
+## Le défi Aurya du mois
+
+Construisez votre propre premier budget.
+
+1. Notez le montant disponible.
+2. Identifiez les dépenses déjà prévues.
+3. Répartissez l'argent entre vos différentes envies.
+4. Prévoyez une réserve si vos moyens le permettent.
+5. Suivez vos dépenses pendant un mois.
+6. Comparez le résultat à vos prévisions.
+
+Utilisez un simple carnet, ou Aurya à partir de 16 ans. Vous pouvez commencer avec 5 €, 20 €, 40 € ou davantage. Le montant importe moins que la méthode.
+
+Si vous apprenez aujourd'hui à organiser quelques dizaines d'euros, vous disposerez déjà de bonnes bases lorsque vous recevrez votre premier salaire.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Dépenses fixes et variables : comment faire le tri ?](blog/depenses-fixes-variables-budget.html)
+- [La méthode des enveloppes pour mieux gérer son budget](blog/methode-enveloppes-budget.html)
+
+## Sources
+
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "epargner-jeune-financer-projet", date: "2027-03-03T17:30", theme: 'enfants',
+titre: "Épargner quand on est jeune : comment financer un projet ?",
+titreSeo: "Épargner quand on est jeune : comment financer un projet ?",
+description: "Comment épargner quand on est jeune et qu'on a peu d'argent ? Une méthode pour financer vos projets, suivre vos progrès et adapter votre objectif.",
+enBref: "Vous rêvez d'un casque, d'une sortie ou d'un vélo ? Apprenez à fixer un objectif d'épargne réaliste et à avancer à votre rythme, même avec quelques euros.",
+motsCles: "épargner quand on est jeune, épargne adolescent, économiser argent de poche, objectif épargne jeune, financer un achat adolescent, apprendre à économiser, éducation financière Belgique",
+image: "assets/blog/epargne-adolescent-financer-premier-projet.webp", imageAlt: "Un casque audio noir sur un fond jaune.",
+contenu: `Il y a quelque chose que vous aimeriez vraiment acheter. Un nouveau casque audio, un vélo, une paire de chaussures, une place de concert ou une journée dans un parc d'attractions. Vous regardez le prix. Puis vous regardez votre argent disponible.
+
+Et vous constatez que ces deux chiffres ne sont pas tout à fait amis. Cela signifie-t-il que vous devez renoncer à votre projet ? Pas nécessairement. Vous pouvez peut-être apprendre à le financer progressivement.
+
+## 1. Épargner, ce n'est pas simplement conserver de l'argent
+
+Lorsque vous mettez de l'argent de côté, vous décidez de ne pas l'utiliser immédiatement afin de pouvoir en faire autre chose plus tard. C'est ce qu'on appelle épargner. Vous échangez une possibilité de dépense aujourd'hui contre une possibilité future.
+
+Par exemple, si vous disposez de 10 €, vous pouvez acheter plusieurs petites choses immédiatement. Mais vous pouvez aussi décider d'en conserver une partie pour financer un projet auquel vous accordez davantage d'importance. L'épargne n'est donc pas nécessairement une privation.
+
+Elle peut être une manière de préparer un plaisir plus important.
+
+## 2. Donnez un prix précis à votre projet
+
+Imaginons que vous souhaitiez acheter un casque audio. Son prix est de 90 €. Vous disposez déjà de 18 € réservés à cet achat.
+
+| Informations | Montant |
+|---|---:|
+| Prix du casque | 90 € |
+| Économies déjà constituées | 18 € |
+| Montant restant à économiser | 72 € |
+
+Vous connaissez maintenant votre objectif réel. Il ne vous manque pas 90 €, mais 72 €. Avant de commencer, vérifiez également si d'autres frais sont nécessaires.
+
+Un achat en ligne peut comprendre des frais de livraison. Un vélo peut nécessiter un équipement supplémentaire. Une sortie peut entraîner des frais de déplacement. Un objectif d'épargne doit idéalement couvrir le coût complet du projet. Discutez de l'achat avec un adulte si nécessaire.
+
+## 3. Calculez le temps nécessaire
+
+Reprenons notre objectif de 72 €. Voici le temps nécessaire selon le montant que vous pourriez mettre de côté chaque mois.
+
+| Épargne mensuelle | Temps nécessaire |
+|---|---:|
+| 3 € | 24 mois |
+| 6 € | 12 mois |
+| 8 € | 9 mois |
+| 12 € | 6 mois |
+| 18 € | 4 mois |
+
+Ces calculs supposent que le prix reste stable et que vous conservez les sommes déjà épargnées. Cela permet de visualiser concrètement le délai. Si vous recevez seulement 10 € par mois, économiser 18 € ne sera évidemment pas possible sans autre rentrée d'argent.
+
+Choisissez donc un montant adapté à votre situation. Mieux vaut économiser progressivement 5 € que prévoir 20 € et devoir abandonner votre objectif après deux semaines.
+
+## 4. Transformez votre objectif en petites étapes
+
+Un projet de 90 € peut sembler difficile à atteindre lorsque vous ne recevez que quelques euros à la fois. Vous pouvez le diviser en étapes intermédiaires.
+
+| Somme épargnée | Progression |
+|---|---:|
+| 18 € | 20 % |
+| 36 € | 40 % |
+| 54 € | 60 % |
+| 72 € | 80 % |
+| 90 € | 100 % |
+
+Chaque étape représente une petite réussite. Vous pouvez dessiner une échelle dans votre carnet, colorier une barre de progression ou suivre le montant dans votre tableau budgétaire. Cela rend l'objectif plus concret.
+
+Vous ne vous contentez plus de regarder un prix inaccessible : vous voyez progressivement la distance qui vous sépare de votre achat.
+
+## 5. Attention à l'argent reçu occasionnellement
+
+Il peut arriver que vous receviez une somme supplémentaire à votre anniversaire, pendant les fêtes ou à une autre occasion. Imaginons que vous receviez 40 €. Vous pouvez décider de les répartir :
+
+| Destination | Montant |
+|---|---:|
+| Projet principal | 20 € |
+| Petits plaisirs | 15 € |
+| Réserve | 5 € |
+| Total | 40 € |
+
+Les 20 € destinés au projet permettront de réduire le montant qu'il vous reste à économiser. Mais vous n'êtes pas obligé de tout consacrer à votre objectif. Vous pouvez également profiter d'une partie de cet argent. Épargner ne signifie pas renoncer à toutes les petites choses agréables du quotidien.
+
+En revanche, évitez de calculer votre projet en supposant que vous recevrez nécessairement une somme supplémentaire à une date précise. Un cadeau éventuel reste un cadeau éventuel.
+
+## 6. Et si votre projet change entre-temps ?
+
+Vous aviez prévu d'acheter un casque. Trois mois plus tard, vous préférez finalement utiliser cet argent pour participer à une activité avec vos amis. Avez-vous échoué ? Non. Vous avez simplement changé de priorité.
+
+L'argent que vous avez économisé reste disponible, pour autant que vous ne l'ayez pas déjà engagé. Vous pouvez modifier votre objectif.
+
+Avant de prendre cette décision, demandez-vous toutefois si la nouvelle envie est durable ou si elle résulte simplement d'une publicité, d'une promotion ou d'une influence extérieure. Vous pouvez attendre quelques jours avant de choisir.
+
+Il serait dommage de renoncer à un projet préparé depuis plusieurs mois pour un achat auquel vous n'accorderez plus beaucoup d'importance la semaine prochaine.
+
+## 7. Ne confondez pas projet et réserve
+
+Il est utile de distinguer l'argent destiné à un achat précis de celui que vous conservez pour les dépenses imprévues. Imaginons que vous ayez économisé 100 €. Si 90 € sont réservés à votre projet, vous ne disposez réellement que de 10 € pour les autres dépenses éventuelles.
+
+Cette distinction permet de ne pas surestimer l'argent disponible. Lorsque vos ressources sont limitées, il est possible que vous ne puissez pas constituer les deux enveloppes immédiatement. Ce n'est pas grave.
+
+Le but est d'apprendre progressivement à identifier les différentes destinations de votre argent. Cette compétence vous sera particulièrement utile lorsque vous devrez financer seul votre logement, vos déplacements ou d'autres dépenses importantes.
+
+## Le défi Aurya du mois
+
+Choisissez un projet que vous aimeriez financer.
+
+1. Recherchez son prix complet.
+2. Vérifiez le montant dont vous disposez déjà.
+3. Calculez ce qu'il vous reste à économiser.
+4. Déterminez une somme réaliste à mettre de côté.
+5. Calculez approximativement la date à laquelle votre objectif pourrait être atteint.
+6. Suivez votre progression chaque mois.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour visualiser votre objectif. Et si celui-ci évolue en cours de route, adaptez simplement votre plan. L'épargne demande parfois de la patience.
+
+Mais le jour où vous pourrez financer vous-même un projet que vous avez préparé, vous comprendrez probablement pourquoi l'attente en valait la peine.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Job étudiant en Belgique : bien gérer ses premiers revenus](blog/job-etudiant-belgique-gerer-premiers-revenus.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+
+## Sources
+
+- [Wikifin (FSMA), Conseils pour apprendre aux plus jeunes à épargner](https://www.wikifin.be/fr/famille/conseils-pour-apprendre-aux-plus-jeunes-epargner)
+- [Wikifin (FSMA), Qu'est-ce qu'une réserve d'épargne ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/quest-ce-quune-reserve-depargne)
+
+Sources consultées le 24/12/2026.` },
+{ id: "achats-impulsifs-jeunes-eviter-depenses", date: "2027-04-07T17:30", theme: 'enfants',
+titre: "Achats impulsifs : comment résister aux envies de dépenser ?",
+titreSeo: "Achats impulsifs : comment résister aux envies de dépenser ?",
+description: "Comment éviter les achats impulsifs quand on est jeune ? Apprenez à décoder les promotions, à repérer les petites dépenses et à garder le choix.",
+enBref: "Promotions, réseaux sociaux, achats dans les jeux : apprenez à reconnaître les tentations, à calculer leur coût et à choisir ce que vous voulez vraiment.",
+motsCles: "éviter les achats impulsifs, achats impulsifs adolescents, influence réseaux sociaux achats, microtransactions jeux vidéo, dépenses numériques, budget adolescent, promotions en ligne, consommation responsable jeune",
+image: "assets/blog/achats-impulsifs-adolescent-reseaux-sociaux.webp", imageAlt: "Une salle de jeux vidéo éclairée en bleu et rose.",
+contenu: `Vous consultez tranquillement votre téléphone. Quelques minutes plus tard, vous découvrez un produit dont vous ignoriez totalement l'existence avant de prendre votre téléphone. Et maintenant, vous êtes presque convaincu d'en avoir absolument besoin. Étrange, non ?
+
+Les publicités, les réseaux sociaux, les promotions et les jeux vidéo peuvent multiplier les occasions de dépenser. Apprendre à reconnaître ces mécanismes constitue une compétence financière particulièrement utile.
+
+## 1. Qu'est-ce qu'un achat impulsif ?
+
+Un achat impulsif est une décision d'achat prise rapidement, souvent sans l'avoir prévue ni avoir réellement réfléchi à ses conséquences. Il peut s'agir d'un vêtement, d'un accessoire, d'un achat numérique ou de quelque chose aperçu dans une vitrine.
+
+Tous les achats spontanés ne sont pas nécessairement mauvais. Vous pouvez découvrir un objet qui vous plaît réellement et décider de l'acheter. La difficulté apparaît lorsque vous multipliez ces décisions sans tenir compte de votre budget ou de vos priorités.
+
+Imaginez que vous disposez de 25 € pour les prochaines semaines. Vous dépensez 15 € dans un achat imprévu. Il vous reste 10 €. L'objet acheté vous plaît peut-être beaucoup, mais vous venez également d'utiliser 60 % de votre budget disponible. C'est cette conséquence qu'il faut apprendre à mesurer.
+
+## 2. Une promotion ne signifie pas toujours que vous économisez
+
+Imaginons qu'un article affiché initialement à 30 € soit proposé à 21 €. La réduction annoncée est de 30 %.
+
+| Situation | Montant |
+|---|---:|
+| Prix initial | 30 € |
+| Prix en promotion | 21 € |
+| Réduction | 9 € |
+| Argent réellement dépensé | 21 € |
+
+Si vous aviez prévu d'acheter cet article, la promotion peut être intéressante. Mais si vous n'aviez aucune intention de l'acheter, vous venez potentiellement de créer une nouvelle dépense de 21 €. Vous n'avez pas nécessairement économisé 9 €.
+
+Les messages indiquant qu'il ne reste que quelques exemplaires ou qu'une offre se termine bientôt peuvent également vous pousser à décider rapidement. Avant de vous précipiter, demandez-vous si vous seriez toujours intéressé par le produit en l'absence de promotion.
+
+## 3. Apprenez à reconnaître l'influence commerciale
+
+Les personnes que vous suivez sur les réseaux sociaux peuvent présenter des produits, partager des codes promotionnels ou recommander certains services. Ces recommandations peuvent faire partie d'une collaboration commerciale.
+
+En Belgique, la publicité doit être identifiable comme telle, notamment lorsqu'un créateur de contenu reçoit un avantage en échange de la promotion d'un produit ou d'un service. Cela ne signifie pas que le produit est forcément mauvais.
+
+Cela signifie simplement que vous devez tenir compte du contexte dans lequel il vous est présenté. Posez-vous quelques questions :
+
+- La personne reçoit-elle une rémunération ou un autre avantage ?
+- Ai-je réellement besoin de ce produit ?
+- Existe-t-il d'autres possibilités ?
+- Est-ce que je serais intéressé sans cette recommandation ?
+
+Un code promotionnel n'est pas une obligation d'achat. Même si votre influenceur préféré semble particulièrement enthousiaste.
+
+## 4. Faites attention aux achats dans les jeux vidéo
+
+Certains jeux permettent d'acheter des accessoires, des améliorations ou des monnaies virtuelles. Ces dépenses peuvent paraître moins concrètes que l'achat d'un objet physique. Imaginons qu'un jeu propose 500 unités de monnaie virtuelle pour 4,99 €.
+
+Vous souhaitez obtenir un accessoire qui coûte 200 unités. Cela représente environ 2 € de valeur proportionnelle. Mais si vous ne possédez aucune monnaie virtuelle et que le plus petit lot disponible coûte 4,99 €, vous devrez réellement dépenser 4,99 € pour obtenir ce lot.
+
+Il est donc important de distinguer :
+
+- Le prix affiché en monnaie virtuelle.
+- Sa valeur approximative en euros.
+- Le montant réellement débité du compte bancaire.
+
+Voici également ce que plusieurs petits achats peuvent représenter.
+
+| Nombre d'achats à 4,99 € | Dépense totale |
+|---|---:|
+| 1 achat | 4,99 € |
+| 3 achats | 14,97 € |
+| 5 achats | 24,95 € |
+| 10 achats | 49,90 € |
+
+Avant de payer, vérifiez toujours le coût en euros. Méfiez-vous également des mécanismes qui vous incitent à payer pour obtenir une récompense aléatoire. Vous n'avez aucune garantie de recevoir ce que vous souhaitez.
+
+Si vous êtes mineur, respectez les autorisations parentales et les restrictions d'âge des plateformes.
+
+## 5. Essayez la règle des 48 heures
+
+Vous venez de découvrir quelque chose qui vous plaît ? Pour un achat non indispensable, vous pouvez attendre deux jours avant de décider. Pendant ce temps :
+
+- Note son prix.
+- Vérifiez votre budget.
+- Comparez avec vos autres projets.
+- Réfléchissez à l'utilisation que vous en ferez réellement.
+
+Si, après quarante-huit heures, vous souhaitez toujours effectuer cet achat et que votre budget le permet, votre décision sera probablement plus réfléchie. Cette méthode n'est pas une règle obligatoire. C'est un petit exercice qui permet de prendre du recul avant de dépenser.
+
+Vous découvrirez peut-être que certaines envies disparaissent aussi rapidement qu'elles sont apparues.
+
+## 6. Ne dépense pas uniquement pour ressembler aux autres
+
+Il peut être difficile de résister lorsqu'un groupe d'amis possède tous le même article ou parle régulièrement d'un nouveau produit. Vous pouvez avoir le sentiment de manquer quelque chose.
+
+Mais vous n'avez pas besoin de posséder les mêmes objets que les autres pour être intéressant, apprécié ou accepté. Votre argent peut servir à financer vos propres envies.
+
+Si vous préférez économiser pour un concert plutôt que d'acheter régulièrement des accessoires à la mode, c'est un choix parfaitement valable. Apprendre à différencier vos propres priorités des attentes extérieures fait partie de votre autonomie financière.
+
+## 7. Rendez les achats un peu moins automatiques
+
+La facilité de paiement peut encourager les décisions rapides. Lorsque toutes les coordonnées de paiement sont enregistrées, il suffit parfois de quelques secondes pour effectuer un achat. Vous pouvez prendre certaines habitudes :
+
+- Désactiver les achats automatiques lorsque cela est possible.
+- Éviter d'enregistrer inutilement des moyens de paiement.
+- Activer les confirmations ou autorisations avant achat.
+- Vérifier régulièrement votre historique.
+- Fixer une enveloppe maximale pour vos dépenses numériques.
+
+Si vous êtes mineur, organisez ces réglages avec vos parents ou votre représentant légal. L'objectif n'est pas de supprimer les loisirs numériques. Il s'agit de rester maître de vos dépenses.
+
+## Le défi Aurya du mois
+
+Pendant une semaine, note toutes les envies d'achat qui se présentent. Pour chaque envie, indique :
+
+1. Le prix.
+2. L'origine de l'envie : publicité, ami, jeu, magasin ou autre.
+3. La raison pour laquelle vous souhaitez acheter.
+4. Si vous pouvez financer cet achat.
+5. Si vous en avez toujours envie deux jours plus tard.
+
+Comparez ensuite les résultats. Vous pourrez peut-être identifier certaines dépenses qui ne correspondent pas réellement à vos priorités. À partir de 16 ans, Aurya peut vous aider à visualiser l'impact de ces choix sur votre budget. Se faire plaisir n'est pas un problème.
+
+Mais le plaisir est encore meilleur lorsqu'on a choisi soi-même de l'acheter.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Carte bancaire et paiements : les bons réflexes à adopter](blog/premiere-carte-bancaire-jeune-paiements-securite.html)
+- [Black Friday : comment repérer les vraies bonnes affaires ?](blog/black-friday-vraies-promotions-belgique.html)
+
+## Sources
+
+- [SPF Économie, Créateurs de contenu et influenceurs : obligations en matière de publicité](https://economie.fgov.be/fr/themes/ventes/publicite/vous-etes-createur-de-contenu)
+- [Wikifin (FSMA), Éducation financière et nouvelles tentations de consommation](https://www.wikifin.be/sites/default/files/documents/les-nouvelles-tentations-241121.pdf)
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "premiere-carte-bancaire-jeune-paiements-securite", date: "2027-05-05T17:30", theme: 'enfants',
+titre: "Carte bancaire et paiements : les bons réflexes à adopter",
+titreSeo: "Carte bancaire et paiements : les bons réflexes à adopter",
+description: "Comment utiliser sa première carte bancaire en Belgique ? Les bons réflexes pour suivre vos paiements, protéger votre argent et éviter les arnaques.",
+enBref: "Votre première carte bancaire vous donne de l'autonomie. Apprenez à vérifier votre solde, protéger vos codes et reconnaître les demandes de paiement suspectes.",
+motsCles: "première carte bancaire jeune, carte bancaire adolescent Belgique, compte bancaire jeune, sécurité paiement en ligne, arnaque bancaire adolescent, gérer son compte bancaire, paiement sans contact",
+image: "assets/blog/premiere-carte-bancaire-adolescent-belgique.webp", imageAlt: "Une main tape un code sur le clavier d'un distributeur.",
+contenu: `Recevoir sa première carte bancaire constitue souvent une étape importante. Plus besoin de transporter systématiquement des pièces ou des billets.
+
+Vous pouvez payer certains achats, consulter votre compte et, selon les possibilités offertes par votre banque, effectuer diverses opérations depuis votre téléphone. C'est pratique. C'est aussi une nouvelle responsabilité. Car même lorsque l'argent devient invisible, il continue à être bien réel.
+
+## 1. Comprenez la différence entre un compte et une carte bancaire
+
+Votre compte à vue est un compte bancaire qui permet notamment de recevoir et d'effectuer des paiements. Votre carte bancaire est l'un des moyens qui vous permettent d'utiliser l'argent de ce compte. La carte ne contient pas une réserve mystérieuse d'argent supplémentaire.
+
+Elle vous donne accès à certaines opérations autorisées. En Belgique, les conditions d'ouverture d'un compte bancaire pour un jeune mineur dépendent notamment de la banque et nécessitent l'intervention de son représentant légal. Les possibilités de paiement et les plafonds peuvent également varier.
+
+Avant d'utiliser votre carte, renseignez-vous avec vos parents sur les différentes opérations auxquelles vous avez accès. Notamment :
+
+- Les paiements en magasin.
+- Les retraits d'argent.
+- Les paiements en ligne.
+- Les limites de dépenses.
+- Les éventuels frais.
+- Les paramètres de sécurité.
+
+Une carte de débit et une carte de crédit ne fonctionnent pas de la même manière. Il est donc important de savoir précisément quel moyen de paiement vous utilisez.
+
+## 2. Le paiement sans contact n'est pas gratuit
+
+Cela paraît évident. Pourtant, lorsqu'on paie régulièrement de petits montants avec sa carte ou son téléphone, il est parfois plus difficile de visualiser l'argent dépensé. Imaginons que vous disposiez de 35 € sur votre compte.
+
+| Opération | Montant | Solde théorique restant |
+|---|---|---:|
+| Solde de départ |  | 35 € |
+| Premier achat | −4 € | 31 € |
+| Deuxième achat | −6 € | 25 € |
+| Troisième achat | −3,50 € | 21,50 € |
+| Quatrième achat | −8 € | 13,50 € |
+
+En quelques paiements, vous avez dépensé 21,50 €. Vous n'avez pourtant sorti aucun billet de votre portefeuille. Il est donc intéressant de consulter régulièrement vos opérations. Certaines transactions peuvent aussi être en attente et ne pas apparaître immédiatement dans votre solde définitif.
+
+Avant un nouvel achat, tiens compte des paiements déjà effectués ou engagés.
+
+## 3. Votre solde bancaire n'est pas forcément votre budget disponible
+
+Imaginons que votre compte affiche 60 €. Vous avez prévu une sortie à 15 € ce week-end et un cadeau de 20 € pour l'anniversaire d'un ami. Vous conservez également 10 € pour un projet personnel.
+
+| Élément | Montant |
+|---|---:|
+| Montant présent sur le compte | 60 € |
+| Sortie prévue | −15 € |
+| Cadeau prévu | −20 € |
+| Argent réservé au projet | −10 € |
+| Montant encore libre | 15 € |
+
+Votre compte contient 60 €, mais vous ne disposez réellement que de 15 € pour de nouveaux achats sans modifier vos projets. Cette différence entre le solde bancaire et le budget disponible est essentielle. Même les adultes peuvent parfois les confondre.
+
+Et c'est précisément ce qui peut provoquer des difficultés lorsqu'une facture arrive après plusieurs dépenses non prévues.
+
+## 4. Protégez vos codes et vos identifiants
+
+Vos codes bancaires sont personnels. Ils ne doivent pas être communiqués à un ami, à un vendeur en ligne ou à une personne qui vous contacte par téléphone. Quelques réflexes importants :
+
+- Ne communiquez jamais votre code PIN à un interlocuteur qui vous le demande.
+- Ne partagez pas vos mots de passe ou vos codes de validation.
+- Ne prêtez pas votre carte bancaire.
+- Ne photographiez pas inutilement votre carte.
+- Protégez l'accès à votre téléphone.
+- Vérifiez le montant et le destinataire avant de valider un paiement.
+
+Une personne qui vous demande un code en prétendant vouloir vous aider à débloquer votre compte peut tenter de vous escroquer. Si vous avez un doute, interrompez l'échange et contactez votre banque par un canal officiel que vous connaissez déjà.
+
+Ne validez jamais une opération que vous ne comprenez pas.
+
+## 5. Apprenez à reconnaître les messages suspects
+
+Vous pourriez recevoir un message indiquant :
+
+- Qu'un colis est bloqué et nécessite un petit paiement.
+- Que votre compte bancaire risque d'être fermé.
+- Qu'un paiement doit être confirmé immédiatement.
+- Qu'une personne souhaite vous acheter un objet, mais exige une validation bancaire particulière.
+- Que vous avez gagné un cadeau nécessitant certains frais.
+
+Ces messages peuvent faire partie d'une tentative de fraude. Le montant demandé peut sembler insignifiant. Mais le véritable objectif peut être d'obtenir vos données bancaires ou de vous faire autoriser une opération frauduleuse. Avant de cliquer sur un lien, vérifiez l'origine du message.
+
+Si une banque semble vous contacter, ouvrez directement son application officielle ou contactez-la par les coordonnées habituelles. Ne vous fiez pas uniquement au nom affiché comme expéditeur.
+
+## 6. Ne laissez personne utiliser votre compte pour transférer de l'argent
+
+Il peut arriver qu'une personne propose à un jeune de recevoir de l'argent sur son compte bancaire puis de le transférer ailleurs, parfois contre une petite rémunération. Cela peut sembler être une manière de gagner facilement quelques euros.
+
+Mais votre compte pourrait alors être utilisé dans le cadre d'activités frauduleuses. Ne mettez pas votre compte à la disposition d'autres personnes pour des opérations dont vous ignorez l'origine ou la destination réelle.
+
+Méfiez-vous particulièrement des offres d'argent facile proposées sur les réseaux sociaux ou par messagerie. Si quelqu'un vous présente ce type de proposition, parlez-en immédiatement à un adulte de confiance.
+
+Un compte bancaire est un outil personnel, pas un service de transfert d'argent pour des inconnus.
+
+## 7. Que faire si vous avez commis une erreur ?
+
+Vous avez transmis des informations bancaires ? Vous avez validé un paiement que vous ne reconnaissez pas ? Vous avez perdu votre carte ? Ne reste pas seul avec le problème. Si vous soupçonnez une fraude :
+
+1. Prévenez immédiatement un parent ou un adulte de confiance si vous êtes mineur.
+2. Contactez votre banque par ses coordonnées officielles.
+3. Contactez Card Stop si nécessaire pour bloquer votre carte.
+4. Conservez les messages et éléments utiles.
+5. Signalez la fraude à la police lorsque la situation le nécessite.
+
+En Belgique, le numéro de Card Stop est le 078 170 170 à la date de rédaction. Il est important d'agir rapidement. N'aie pas peur d'expliquer ce qui s'est passé. Les escroqueries peuvent également toucher des adultes expérimentés. L'essentiel est de réagir et de demander de l'aide.
+
+## Le défi Aurya du mois
+
+Pendant deux semaines :
+
+1. Consultez régulièrement les opérations de votre compte.
+2. Notez vos dépenses, même les plus petites.
+3. Vérifiez les limites de votre carte avec un adulte si nécessaire.
+4. Identifiez les sommes déjà réservées à vos projets.
+5. Retenez les démarches à suivre en cas de perte ou de fraude.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour suivre les montants de votre budget, sans jamais y renseigner vos codes bancaires ou vos identifiants personnels. Votre première carte bancaire peut vous apporter une belle autonomie.
+
+À condition de comprendre qu'un paiement reste une dépense, même lorsqu'il ne prend que deux secondes.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Job étudiant en Belgique : bien gérer ses premiers revenus](blog/job-etudiant-belgique-gerer-premiers-revenus.html)
+
+## Sources
+
+- [Wikifin (FSMA), À partir de quel âge votre enfant peut-il ouvrir un compte à vue ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/compte-vue/partir-de-quel-age-votre-enfant-peut-il-ouvrir-un)
+- [Wikifin (FSMA), Quelles opérations faire avec un compte à vue ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/compte-vue/quelles-operations-faire-avec-un-compte-vue)
+- [Safeonweb, Centre pour la cybersécurité Belgique](https://safeonweb.be/fr)
+- [Safeonweb, Procédure et contacts bancaires en cas de fraude](https://safeonweb.be/sites/default/files/2025-02/flyer_fraude%20banques_fr.pdf)
+
+Sources consultées le 24/12/2026.` },
+{ id: "job-etudiant-belgique-gerer-premiers-revenus", date: "2027-06-02T17:30", theme: 'enfants',
+titre: "Job étudiant en Belgique : bien gérer ses premiers revenus",
+titreSeo: "Job étudiant en Belgique : bien gérer ses premiers revenus",
+description: "Comment gérer l'argent de son job étudiant en Belgique ? Découvrez la différence entre brut et net, les vérifications à faire et un exemple de budget.",
+enBref: "Vous préparez votre premier job étudiant ? Apprenez à comprendre votre salaire, vérifier vos heures et répartir vos revenus entre dépenses, plaisir et projets.",
+motsCles: "gérer son salaire de job étudiant, job étudiant Belgique 2027, premier salaire étudiant, budget jobiste, Student at Work, salaire brut net étudiant, jobs étudiants Liège, économies étudiant, allocations familiales Wallonie",
+image: "assets/blog/job-etudiant-belgique-premier-salaire-budget.webp", imageAlt: "Une jeune vendeuse souriante au comptoir.",
+contenu: `Les grandes vacances approchent. Pour certains, elles seront principalement consacrées au repos, aux amis et aux activités estivales. Pour d'autres, elles seront également l'occasion de découvrir le monde du travail grâce à un job étudiant.
+
+Peut-être avez-vous prévu de travailler dans un commerce, dans un restaurant, dans une entreprise ou ailleurs en province de Liège. Recevoir de l'argent que vous avez gagné vous-même procure généralement une satisfaction particulière.
+
+Mais avant de décider comment dépenser votre premier salaire, il est intéressant de comprendre comment celui-ci fonctionne.
+
+## 1. Vérifiez les conditions de votre job étudiant
+
+En Belgique, le travail étudiant est encadré par des règles spécifiques. Il faut notamment remplir les conditions relatives à l'âge, au statut d'étudiant et à la nature de l'occupation. Le contrat d'occupation d'étudiant permet d'organiser la relation entre le jeune et son employeur.
+
+Avant de commencer à travailler, vérifie notamment :
+
+- Les dates de votre contrat.
+- Les horaires prévus.
+- Le salaire convenu.
+- Les conditions de rémunération.
+- Les frais de déplacement éventuellement pris en charge.
+- Les modalités de paiement.
+
+Conservez votre contrat et les documents reçus. Si certaines informations vous paraissent peu claires, posez vos questions avant de commencer. Demander une explication sur son salaire ou ses conditions de travail n'est pas un manque d'expérience. C'est au contraire une bonne habitude professionnelle.
+
+## 2. Comprenez le fonctionnement de Student at Work
+
+Student at Work est un service officiel belge qui permet notamment aux étudiants de consulter leur quota d'heures de travail bénéficiant de cotisations sociales réduites. À la date de rédaction, ce quota est de 650 heures par année civile, depuis le 1er janvier 2025.
+
+Cela ne signifie pas que vous êtes obligé de travailler 650 heures. Il s'agit d'un dispositif permettant, sous certaines conditions, de travailler en bénéficiant de cotisations sociales spécifiques.
+
+Dépasser ce quota ne signifie pas nécessairement qu'il devient interdit de travailler, mais les conditions de cotisations sociales et d'autres conséquences doivent être examinées. Vous pouvez utiliser le service officiel pour vérifier les heures enregistrées et consulter les informations applicables.
+
+Attention également aux distinctions entre :
+
+- Les cotisations sociales.
+- Le maintien éventuel des allocations familiales.
+- Le fait de rester fiscalement à charge de vos parents.
+- Votre propre situation fiscale.
+
+Ces éléments ne répondent pas tous aux mêmes règles. Les dispositions relatives aux allocations familiales peuvent notamment varier selon la région et votre âge. Si vous habitez en Wallonie, renseignez-vous auprès de Student at Work et de votre caisse d'allocations familiales.
+
+Vérifiez toujours les règles en vigueur au moment de votre job étudiant.
+
+## 3. Quelle est la différence entre le salaire brut et le salaire net ?
+
+Votre contrat de travail indique généralement une rémunération brute. Le salaire brut est la rémunération avant certaines retenues. Le salaire net correspond au montant qui vous est versé après les retenues applicables. Prenons un exemple fictif.
+
+Vous effectuez 40 heures de travail avec un salaire horaire brut de 12 €. Votre salaire brut est donc :
+
+**40 × 12 € = 480 € brut.**
+
+Le montant net dépendra des conditions applicables à votre contrat et des retenues éventuelles. Les 480 € brut ne représentent donc pas nécessairement le montant qui arrivera sur votre compte. Cet exemple ne constitue pas un barème salarial ni une indication du salaire minimum applicable en 2027.
+
+Pour votre budget, utilisez toujours le montant net réellement disponible. Lorsque vous recevrez votre fiche de paie, prenez le temps de vérifier les heures rémunérées, les montants et les différentes retenues. Si quelque chose semble incorrect, demandez une explication à votre employeur.
+
+## 4. Calculez ce que votre travail vous coûte
+
+Travailler peut également entraîner certaines dépenses. Vous devez peut-être financer :
+
+- Des déplacements.
+- Un abonnement de transport.
+- Certaines dépenses liées aux journées de travail.
+- D'autres frais personnels directement liés à votre activité.
+
+Imaginons que vous receviez un salaire net de 500 €.
+
+| Revenus et dépenses liées au travail | Montant |
+|---|---:|
+| Salaire net reçu | 500 € |
+| Déplacements non remboursés | −40 € |
+| Autres frais personnels liés au travail | −20 € |
+| Montant réellement disponible | 440 € |
+
+Votre contrat et votre secteur peuvent prévoir certaines interventions de l'employeur ou certains avantages. Il faut donc examiner votre situation réelle avant d'établir vos dépenses. L'objectif est de connaître ce que votre travail vous permet effectivement de financer.
+
+## 5. Répartissez votre premier salaire selon vos priorités
+
+Reprenons notre exemple avec 440 € réellement disponibles. Une répartition possible serait :
+
+| Affectation | Montant | Pourcentage |
+|---|---:|---:|
+| Épargne pour un projet | 176 € | 40 % |
+| Loisirs et sorties | 132 € | 30 % |
+| Dépenses personnelles prévues | 88 € | 20 % |
+| Réserve pour plus tard | 44 € | 10 % |
+| Total | 440 € | 100 % |
+
+Cette répartition n'est pas une règle obligatoire. Si vous devez financer une partie de vos études ou participer à certaines dépenses familiales, vos priorités seront probablement différentes. L'idée est surtout de réfléchir en pourcentage.
+
+Lorsque votre revenu change, vous pouvez adapter les montants tout en conservant une logique de répartition qui vous convient.
+
+## 6. Attention à ne pas augmenter trop rapidement vos dépenses habituelles
+
+Imaginez que vous disposez normalement de 40 € d'argent de poche par mois. En juillet, grâce à votre job étudiant, vous recevez 500 € supplémentaires. Votre budget évolue considérablement.
+
+Vous pourriez être tenté de souscrire plusieurs abonnements, d'acheter régulièrement de nouveaux articles ou de prendre des habitudes de dépenses plus importantes. Mais que se passera-t-il en septembre si vous retrouvez votre budget habituel ?
+
+Un revenu exceptionnel ne doit pas automatiquement entraîner des dépenses permanentes. Par exemple, un abonnement à 15 € par mois représente 180 € sur une année complète. Il faudra continuer à le financer même après la fin de votre job étudiant.
+
+Avant de prendre un engagement récurrent, vérifiez sa durée, ses modalités et les autorisations nécessaires si vous êtes mineur.
+
+## 7. Profitez aussi de l'argent que vous avez gagné
+
+Vous avez passé du temps à travailler. Vous avez découvert de nouvelles responsabilités. Vous avez peut-être dû vous lever tôt pendant que vos amis profitaient de leurs vacances. Il est tout à fait normal de vouloir utiliser une partie de cet argent pour vous faire plaisir.
+
+Mais plutôt que de devoir retrouver quelques semaines plus tard ce qu'est devenu votre salaire, choisissez à l'avance ce que vous souhaitez en faire. Peut-être voulez-vous financer votre permis de conduire, acheter du matériel pour vos études, préparer un voyage ou constituer une première réserve.
+
+Vous n'êtes pas obligé d'économiser la totalité de votre salaire. Vous n'êtes pas non plus obligé de tout dépenser pour profiter du résultat de votre travail. À vous de trouver un équilibre adapté à vos objectifs.
+
+## Le défi Aurya du mois
+
+Avant de commencer votre job étudiant :
+
+1. Vérifiez les conditions de votre contrat.
+2. Consultez les informations officielles concernant votre quota d'heures.
+3. Estimez vos frais personnels liés au travail.
+4. Identifiez les projets que vous souhaitez financer.
+5. Préparez une répartition de votre futur salaire.
+6. Ajustez votre budget lorsque le montant net réel sera connu.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour organiser ces premières rentrées d'argent. Si vous n'êtes pas encore en âge de travailler ou si vous n'avez pas trouvé de job étudiant, vous pouvez tout de même réaliser cet exercice avec un salaire fictif.
+
+Après vingt ans d'expérience dans le domaine administratif et financier, je reste convaincue que la compréhension de ses premiers revenus constitue l'une des meilleures préparations à la vie adulte. Il ne s'agit pas seulement d'apprendre à gagner de l'argent.
+
+Il s'agit également d'apprendre à décider ce que vous souhaitez en faire.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Carte bancaire et paiements : les bons réflexes à adopter](blog/premiere-carte-bancaire-jeune-paiements-securite.html)
+- [Revenus irréguliers : comment gérer son budget mensuel ?](blog/budget-mensuel-revenus-irreguliers.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+
+## Sources
+
+- [Student at Work, Portail officiel du travail étudiant](https://www.studentatwork.be/fr/)
+- [Student at Work, Job étudiant et jobiste](https://studentatwork.be/fr/job-etudiant-et-jobiste.html)
+- [Student at Work, Quota d'heures et impact](https://www.studentatwork.be/fr/quota-heures-et-impact.html)
+- [Student at Work, Ton salaire et tes avantages](https://www.studentatwork.be/fr/ton-salaire-et-tes-avantages.html)
+- [SPF Finances](https://finances.belgium.be/fr)
 
 Sources consultées le 24/12/2026.` },
 ];

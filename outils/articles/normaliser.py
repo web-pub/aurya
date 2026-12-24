@@ -2,6 +2,9 @@
 import re,sys
 def normaliser(s):
     s=s.replace('\r','')
+    # Série « Mes premiers euros » : jeunesse 01 à 12 = numéros 61 à 72
+    s=re.sub(r'(?m)^ARTICLE JEUNESSE (\d\d) ',lambda m:f'ARTICLE {60+int(m[1])} ',s)
+    s=re.sub(r'(?m)^- Jeunesse (\d\d) : ',lambda m:f'- Article {60+int(m[1])} : ',s); s=re.sub(r'(?m)^- Généraliste (\d\d) : ',r'- Article \1 : ',s)
     if re.search(r'(?m)^# ARTICLE ',s): return s
     out=[]
     for p in re.split(r'(?m)^(?=ARTICLE \d\d )',s)[1:]:
@@ -19,7 +22,7 @@ def normaliser(s):
             m=re.match(r'(\d)\. (.+)',l)
             prec=L[i-1].strip() if i else ''; suiv=L[i+1].strip() if i+1<len(L) else ''
             if m and prec=='' and suiv=='' and not l.endswith(('.',';')): l='### '+l
-            elif l=='Le défi Aurya de la semaine' or l.startswith('Sources ') and 'belges' in l or l in('Maillage interne','Avertissement'): l='### '+l
+            elif re.match(r'Le défi Aurya (de la semaine|du mois)$',l) or l.startswith('Sources ') and 'belges' in l or l in('Maillage interne','Avertissement'): l='### '+l
             elif l=='Hélène — Aurya': l='**Hélène — Aurya**'
             elif re.match(r'  https?://',l): l=l.strip()
             elif l.startswith('Contrôle éditorial'): l='**'+l

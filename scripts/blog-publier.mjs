@@ -1,5 +1,5 @@
 // ===================================================================
-// Projet : Aurya — Version V01-045
+// Projet : Aurya — Version V01-046
 // Publication du blog, lancée par .github/workflows/blog-publier.yml.
 // 1. Lit dans Firestore les articles parus (lecture publique, sans clé secrète :
 //    la règle refuse un brouillon ou un article à venir).

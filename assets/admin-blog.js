@@ -1,5 +1,5 @@
 // ===================================================================
-// Projet : Aurya — Version V01-045
+// Projet : Aurya — Version V01-046
 // Onglet « Blog » de l'administration (règle fixe d'Hélène, ne pas retirer).
 // Deux sous-onglets : « Blog public » (visible sans connexion) et « Infos
 // membres » (réservé aux membres connectés). Les pages publiques sont refaites
