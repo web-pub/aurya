@@ -13,10 +13,10 @@ TU = dict(aies='ayez', es='êtes', paies='payez', possèdes='possédez', suis='s
 TU['as'] = 'avez'
 IMP = dict(Apprends='Apprenez', Construis='Construisez', Prends='Prenez', Prévois='Prévoyez', Fais='Faites', Lis='Lisez', Choisis='Choisissez',
   Comprends='Comprenez', Répartis='Répartissez', Reproduis='Reproduisez', Attends='Attendez', Confonds='Confondez', Mets='Mettez', Réduis='Réduisez',
-  Définis='Définissez', Suis='Suivez', Établis='Établissez', Gère='Gérez', Intègre='Intégrez', Sépare='Séparez', Considère='Considérez', Préserve='Préservez', Découvre='Découvrez')
+  Définis='Définissez', Suis='Suivez', Établis='Établissez', Gère='Gérez', Intègre='Intégrez', Sépare='Séparez', Considère='Considérez', Préserve='Préservez', Découvre='Découvrez', Déduis='Déduisez', Recherche='Recherchez')
 for v in ('Accepte Adapte Additionne Ajoute Ajuste Calcule Cherche Commence Compare Connecte Consulte Distingue Divise Donne Détermine Examine Identifie '
           'Installe Note Organise Prépare Rassemble Recense Renseigne Teste Transforme Utilise Vérifie Évite Essaye Essaie Recommence Oublie Valide Suppose Regarde Indique '
-          'Contacte Demande Repars Anticipe Profite Méfie Garde Conserve Commence Revois Reporte Classe Crée Imagine Relève Fixe Mesure').split():
+          'Limite Pose Paie Conserve Ouvre Discute Explique Laisse Bloque Propose Contacte Demande Repars Anticipe Profite Méfie Garde Conserve Commence Revois Reporte Classe Crée Imagine Relève Fixe Mesure').split():
     IMP.setdefault(v, v + 'z')
 IMP.update(Repars='Repartez', Revois='Revoyez')
 NOMS = 'Réserve Liste Estime Contrôle Analyse Compte Mesure Note Classe Demande Garde'.split()   # aussi des noms communs
@@ -46,6 +46,7 @@ def vous(t, ou=''):
     t = re.sub(r"\b([Tt])u ((?:ne |n'|te |t'|en |y |l'|les |le |la |lui |leur )*)([\wéèêàçûîôœ]+)", sujet, t)
     t = re.sub(r"\bAs-tu\b", 'Avez-vous', t); t = re.sub(r"\bas-tu\b", 'avez-vous', t)
     t = re.sub(r"\bEs-tu\b", 'Êtes-vous', t); t = re.sub(r"\b(\w+)x-tu\b", lambda m: {'peu': 'pouvez', 'veu': 'voulez', 'Peu': 'Pouvez', 'Veu': 'Voulez'}.get(m[1], m[1] + 'x') + '-vous', t)
+    t = re.sub(r"\b(\w+)es-tu\b", r"\1ez-vous", t)
     t = re.sub(r"\b([Tt])oi-même\b", lambda m: 'Vous-même' if m[1] == 'T' else 'vous-même', t)
     t = re.sub(r"-toi\b", '-vous', t); t = re.sub(r"\btoi\b", 'vous', t)
     t = re.sub(r"\bTes\b", 'Vos', t); t = re.sub(r"\btes\b", 'vos', t)
@@ -69,7 +70,7 @@ def vous(t, ou=''):
     t = re.sub(r"\b([a-zA-Zéè]+)ezz\b", r"\1ez", t)
     return t
 
-THEMES = [('premiers', 'premiers'), ('famille', 'famille'), ('profiter', 'plaisir'), ('épargne', 'epargne'), ('mobilité', 'mobilite'), ('salaires et', 'revenus'), ('fiscalité', 'fiscalite'), ("pouvoir d'achat", 'achat'), ('enfant', 'enfants')]
+THEMES = [('premiers', 'premiers'), ('famille', 'famille'), ('profiter', 'plaisir'), ('loisirs', 'plaisir'), ('optimisation', 'achat'), ('éducation financière', 'famille'), ('épargne', 'epargne'), ('mobilité', 'mobilite'), ('salaires et', 'revenus'), ('fiscalité', 'fiscalite'), ("pouvoir d'achat", 'achat'), ('enfant', 'enfants')]
 MOIS = dict(janvier=1, février=2, mars=3, avril=4, mai=5, juin=6, juillet=7, août=8, septembre=9, octobre=10, novembre=11, décembre=12)
 
 def lire(dossier):
@@ -91,7 +92,7 @@ def article(n, p, A, slugs, titres):
     src = re.search(r"\n(?:\*\*Sources :\*\*|### Sources[^\n]*)\n(.*?)(?=\n\*\*Maillage|\n### |\n\*\*Contrôle|$)", p, re.S)
     liens = re.findall(r"(?m)^- ([^\n]+?)(?: : |\s*\n)(https?://\S+)", src[1]) if src else []
     corps = vous(c, n)
-    voir = [k for k in map(int, re.findall(r"\b(\d\d)\b", (re.search(r"(?:\*\*Maillage interne :\*\*|### Maillage interne)(.*?)(?=\n\*\*|\n### |$)", p, re.S) or [0, ''])[1])) if k in slugs and k != n]
+    voir = [k for k in map(int, re.findall(r"(?:Articles? |, | et )(\d\d)(?=[ ,.]|$)", (re.search(r"(?:\*\*Maillage interne :\*\*|### Maillage interne)(.*?)(?=\n\*\*|\n### |$)", p, re.S) or [0, ''])[1])) if k in slugs and k != n]
     if voir: corps += "\n\n## Pour aller plus loin\n\n" + "\n".join(f"- [{titres[k]}](blog/{slugs[k]}.html)" for k in dict.fromkeys(voir))
     if liens: corps += "\n\n## Sources\n\n" + "\n".join(f"- [{re.sub(r' — ', ', ', l.strip())}]({u})" for l, u in liens) + "\n\nSources consultées le 24/12/2026."
     rub = ch('Rubrique').lower()

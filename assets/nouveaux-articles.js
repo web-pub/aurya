@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-039
+// Projet : Aurya — Version V01-040
 // Articles préparés, ajoutés depuis l'onglet Blog de l'administration.
 export const ARTICLES_DEPART = [
 // Conseils déjà publiés sur le site depuis septembre 2026, relus et complétés.
@@ -1352,7 +1352,6 @@ Vous pouvez intégrer ces informations dans Aurya afin de visualiser votre budge
 
 - [Dépenses fixes et variables : comment faire le tri ?](blog/depenses-fixes-variables-budget.html)
 - [La règle 50/30/20 est-elle réaliste pour tous les budgets ?](blog/regle-50-30-20-budget-belgique.html)
-- [Déclaration fiscale belge : quels documents préparer ?](blog/declaration-fiscale-belge-documents-2027.html)
 - [Épargne de précaution : combien mettre de côté en Belgique ?](blog/epargne-precaution-belgique.html)
 
 ## Sources
@@ -2804,6 +2803,650 @@ Le but n'est pas de devenir fiscaliste du jour au lendemain. C'est de comprendre
 - [MyMinfin, Portail fiscal officiel](https://www.myminfin.be/)
 - [SPF Finances, Proposition de déclaration simplifiée](https://finances.belgium.be/fr/particuliers/declaration_impot/declaration/proposition-de-declaration-simplifiee)
 - [SPF Finances, Réception de l'avertissement-extrait de rôle](https://finances.belgium.be/fr/reception-avertissement-extrait-de-role)
+
+Sources consultées le 24/12/2026.` },
+// Lot 05 d'Hélène (articles 21 à 25), reçu le 24/12/2026 : vouvoiement, relecture, montants recalculés.
+{ id: "abonnements-7-verifications-economies", date: "2027-05-23T18:00", theme: 'achat',
+titre: "Abonnements : 7 vérifications pour ne pas payer trop cher",
+titreSeo: "Abonnements : 7 vérifications pour ne pas payer trop cher",
+description: "Découvrez 7 vérifications pour réduire le coût de vos abonnements en Belgique, comparer les offres et éviter les frais ou renouvellements inutiles.",
+enBref: "Faites le point sur vos abonnements, vérifiez leur coût annuel et leur utilité, puis réduisez les charges récurrentes qui n'apportent plus de valeur.",
+motsCles: "réduire ses abonnements, dépenses récurrentes, économies mensuelles, résiliation abonnement Belgique, abonnements inutilisés, comparaison télécom Belgique, charges fixes",
+image: "assets/blog/abonnements-economies-budget-belgique.webp", imageAlt: "Un smartphone affiche de nombreuses applications.",
+contenu: `Autrefois, nous avions principalement un abonnement téléphonique, éventuellement un journal et quelques cotisations.
+
+Aujourd'hui, nous pouvons être abonnés à des plateformes vidéo, à de la musique, à des applications, à des logiciels, à une salle de sport et même à la livraison régulière de produits du quotidien. Pris individuellement, ces abonnements semblent rarement représenter une dépense importante.
+
+Le problème, c'est qu'ils ont une excellente mémoire : ils se souviennent chaque mois de prélever notre argent, même lorsque nous avons complètement oublié leur existence. Voici sept vérifications simples pour reprendre le contrôle de ces dépenses récurrentes.
+
+## 1. Faites l'inventaire de tous vos abonnements
+
+Commencez par consulter vos extraits de compte des douze derniers mois. Ne vous limitez pas aux domiciliations bancaires. Certains abonnements sont payés :
+
+- Par carte bancaire.
+- Via PayPal.
+- Par l'intermédiaire d'un magasin d'applications.
+- Directement sur une facture de télécommunication.
+- Par prélèvement annuel.
+
+Notez chaque service, son prix, sa fréquence de paiement et son mode de facturation. Si plusieurs personnes composent votre ménage, vérifiez également si certains abonnements sont souscrits séparément alors qu'ils pourraient éventuellement être partagés dans le respect des conditions d'utilisation.
+
+Cette première étape réserve souvent quelques surprises.
+
+## 2. Transformez chaque montant mensuel en coût annuel
+
+Un abonnement à 9,99 € paraît relativement accessible. Sur une année, il représente pourtant 119,88 €. Voici un exemple fictif :
+
+| Abonnement | Coût mensuel | Coût annuel |
+|---|---:|---:|
+| Téléphonie et internet | 75 € | 900 € |
+| Plateformes vidéo | 28 € | 336 € |
+| Musique | 12 € | 144 € |
+| Salle de sport | 35 € | 420 € |
+| Applications | 18 € | 216 € |
+| Stockage numérique | 5 € | 60 € |
+| Services divers | 15 € | 180 € |
+| **Total** | **188 €** | **2 256 €** |
+
+Les montants mensuels peuvent sembler raisonnables. Le total annuel change parfois notre perception. Cela ne signifie pas que ces abonnements doivent être supprimés. Certains apportent une réelle valeur au quotidien. Mais ils méritent tous d'être choisis consciemment.
+
+## 3. Vérifiez votre utilisation réelle
+
+Posez-vous trois questions :
+
+- Quand ai-je utilisé ce service pour la dernière fois ?
+- À quelle fréquence est-ce que je l'utilise ?
+- Est-ce que son prix correspond encore à son utilité ?
+
+Un abonnement sportif de 35 € utilisé douze fois par mois revient à environ 2,92 € par séance. Le même abonnement utilisé une fois tous les trois mois revient à 105 € par séance. Le prix est identique. L'intérêt est très différent.
+
+Il ne faut pas uniquement analyser le montant d'une dépense, mais aussi ce qu'elle apporte réellement.
+
+## 4. Comparez les offres et les services inclus
+
+Les offres commerciales évoluent régulièrement. Un contrat intéressant au moment de sa souscription peut devenir moins compétitif quelques années plus tard. C'est particulièrement vrai pour la téléphonie, internet et la télévision.
+
+L'Institut belge des services postaux et des télécommunications (IBPT) met à disposition un comparateur tarifaire pour les consommateurs. Avant de comparer, identifiez vos besoins réels :
+
+- Le volume de données mobiles utilisé.
+- La vitesse internet nécessaire.
+- Les services de télévision effectivement regardés.
+- Les options supplémentaires.
+- Le nombre de personnes utilisant le service.
+
+Ne payez pas pour des fonctionnalités que vous n'utilisez pas uniquement parce qu'elles sont comprises dans une formule présentée comme avantageuse. Vérifiez également le tarif applicable après la période promotionnelle.
+
+## 5. Contrôlez les dates de renouvellement
+
+Un abonnement annuel peut être oublié pendant onze mois, puis réapparaître soudainement sur votre compte bancaire. Ajoutez les dates importantes à votre calendrier :
+
+- Fin de période d'essai.
+- Échéance contractuelle.
+- Date de renouvellement.
+- Fin d'une promotion.
+- Éventuel délai de préavis.
+
+Les possibilités de résiliation dépendent du type de contrat et de la réglementation belge applicable. Les contrats de télécommunication font notamment l'objet de règles spécifiques.
+
+Avant de mettre fin à un abonnement, vérifiez les modalités, les éventuelles indemnités et les conditions liées à un appareil obtenu avec le contrat. Bloquer un prélèvement bancaire ne signifie pas nécessairement que le contrat a été résilié.
+
+Conservez toujours une confirmation de votre demande de résiliation.
+
+## 6. Évitez de remplacer immédiatement un abonnement supprimé
+
+Vous venez de résilier une plateforme qui coûtait 15 € par mois ? Félicitations. Vous venez potentiellement de libérer 180 € sur une année complète. Mais si vous souscrivez immédiatement un autre service à 16 €, l'amélioration budgétaire n'est pas vraiment au rendez-vous.
+
+Il est parfois préférable d'attendre avant de remplacer un abonnement. Pour les loisirs numériques, vous pouvez aussi envisager d'alterner les services plutôt que de conserver simultanément plusieurs abonnements, lorsque leurs conditions le permettent.
+
+## 7. Donnez une nouvelle destination à vos économies
+
+Imaginons que votre analyse vous permette de supprimer ou de réduire trois dépenses :
+
+- Un abonnement inutilisé : 12 € par mois.
+- Une option téléphonique superflue : 8 € par mois.
+- Une application payante : 10 € par mois.
+
+Cela représente 30 € par mois, soit 360 € sur une année complète. Vous pouvez choisir de consacrer cette somme :
+
+- À une réserve financière.
+- À un projet de vacances.
+- Au financement de dépenses annuelles.
+- À un loisir que vous appréciez réellement.
+
+L'économie n'est utile que si elle améliore concrètement votre budget ou votre qualité de vie.
+
+## Le défi Aurya de la semaine
+
+Prenez trente minutes pour réaliser votre inventaire. Classez ensuite chaque abonnement dans l'une de ces trois catégories :
+
+1. Je l'utilise et je le conserve.
+2. Je l'utilise, mais je vérifie le prix.
+3. Je ne l'utilise plus et j'examine les possibilités de résiliation.
+
+Intégrez les montants actualisés dans Aurya. Fixez-vous ensuite un nouveau rendez-vous dans six mois. Vos abonnements doivent travailler pour vous. Pas l'inverse.
+
+## Pour aller plus loin
+
+- [Dépenses fixes et variables : comment faire le tri ?](blog/depenses-fixes-variables-budget.html)
+- [Reste à vivre : comment calculer son budget disponible ?](blog/reste-a-vivre-calcul-budget-disponible.html)
+- [Charges annuelles : comment les mensualiser sans stress ?](blog/mensualiser-charges-annuelles-budget.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+
+## Sources
+
+- [IBPT, Comparer les offres avec un outil](https://ibpt.be/utilisateurs/telephonie-internet-tv/comparer-les-operateurs/comparer-les-offres/comparateur)
+- [IBPT, Résilier le contrat](https://ibpt.be/utilisateurs/telephonie-internet-tv/changer/resilier-le-contrat)
+- [SPF Économie, Information et protection des consommateurs](https://economie.fgov.be/fr)
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "budget-famille-un-seul-revenu-belgique", date: "2027-05-30T18:00", theme: 'famille',
+titre: "Budget à un seul revenu : exemple concret pour une famille",
+titreSeo: "Budget à un seul revenu : exemple concret pour une famille",
+description: "Comment organiser le budget d'une famille avec un seul salaire en Belgique ? Un exemple chiffré, des conseils pratiques et des pistes d'accompagnement.",
+enBref: "Vivre avec un seul revenu demande parfois des choix difficiles. Découvrez un budget familial concret et des pistes pour mieux gérer vos dépenses.",
+motsCles: "budget à un seul revenu, famille un seul salaire, budget famille monoparentale, petit budget familial, gestion salaire unique, budget serré Belgique, difficultés financières",
+image: "assets/blog/budget-famille-un-seul-revenu.webp", imageAlt: "Une maman et ses deux enfants dans un canapé.",
+contenu: `Il est facile de conseiller à quelqu'un de mettre 20 % de son salaire de côté lorsque l'on ne connaît ni son salaire ni ses obligations financières. Pour une famille disposant d'un seul revenu professionnel, la réalité est parfois beaucoup plus compliquée.
+
+Cela peut concerner un parent solo, un couple dont l'un des membres ne travaille pas, une famille confrontée à une maladie, une perte d'emploi ou une décision de vie temporaire ou durable.
+
+Dans tous les cas, la question reste la même : comment faire fonctionner le budget du foyer avec les ressources disponibles ?
+
+## 1. Faites le point sur l'ensemble des revenus
+
+Prenons une famille fictive disposant d'un seul salaire net de 2 150 € et de 300 € d'allocations familiales mensuelles. Les revenus totaux s'élèvent à 2 450 €.
+
+| Revenus mensuels | Montant |
+|---|---:|
+| Salaire net | 2 150 € |
+| Allocations familiales | 300 € |
+| **Total disponible** | **2 450 €** |
+
+Le montant des allocations familiales est une hypothèse utilisée uniquement pour cet exemple. Les droits et montants réels dépendent de la situation familiale et du régime compétent. N'intégrez dans votre budget que les ressources effectivement disponibles.
+
+Si vous attendez une pension alimentaire, une aide ou un remboursement qui n'a pas encore été confirmé ou payé, ne construisez pas l'équilibre de votre budget sur cette somme.
+
+## 2. Construisons un budget mensuel réaliste
+
+Voici une proposition de répartition des 2 450 €.
+
+| Poste de dépense | Montant |
+|---|---:|
+| Logement | 850 € |
+| Énergie, eau et télécommunications | 220 € |
+| Alimentation et produits ménagers | 490 € |
+| Transport | 230 € |
+| Frais liés aux enfants | 160 € |
+| Assurances | 80 € |
+| Santé | 60 € |
+| Provisions annuelles | 170 € |
+| Loisirs et plaisirs | 70 € |
+| Épargne de précaution | 70 € |
+| Marge disponible | 50 € |
+| **Total** | **2 450 €** |
+
+Cet exemple suppose notamment un logement accessible à ce prix et l'absence de crédits supplémentaires importants. Il ne sera pas transposable à toutes les familles. La marge de sécurité reste relativement faible.
+
+Il suffit qu'une dépense imprévue dépasse 50 € pour devoir adapter le budget ou mobiliser une réserve déjà constituée.
+
+## 3. Que se passe-t-il lorsque les dépenses augmentent ?
+
+Imaginons que les dépenses mensuelles augmentent de 180 €, en raison d'une modification du loyer, des charges d'énergie ou des frais de déplacement. La marge disponible de 50 € est absorbée. Il manque encore 130 € pour équilibrer le budget tel qu'il a été prévu. Quelles sont les solutions ?
+
+Il faut d'abord identifier la nature de cette augmentation. Une dépense unique ne se traite pas de la même manière qu'une augmentation permanente des charges mensuelles.
+
+On peut éventuellement adapter certains loisirs, différer un projet, revoir des contrats ou réduire temporairement une épargne prévue. Mais ces ajustements ont leurs limites.
+
+Supprimer un abonnement ou renoncer à quelques sorties ne permet pas toujours de compenser une augmentation importante du coût du logement. Lorsque les revenus ne suffisent plus à couvrir les besoins essentiels, il faut rechercher d'autres solutions.
+
+## 4. Vérifiez les droits et aides accessibles
+
+En Belgique, différentes formes d'accompagnement existent pour les ménages rencontrant des difficultés. Selon la situation, il peut être pertinent de se renseigner auprès :
+
+- Du CPAS de sa commune.
+- De sa caisse d'allocations familiales.
+- De sa mutualité.
+- Des services sociaux compétents.
+- Des services agréés de médiation de dettes.
+
+Certaines aides peuvent concerner le logement, l'énergie, l'eau, les besoins des enfants ou d'autres dépenses essentielles. Leur accès dépend de conditions spécifiques et, dans certains cas, d'une analyse individuelle.
+
+Ne considérez donc pas une aide comme acquise avant confirmation de l'organisme concerné. En Wallonie, le portail consacré aux familles monoparentales rassemble également des informations utiles. Demander un accompagnement lorsqu'on rencontre une difficulté n'est pas un manque d'autonomie.
+
+C'est une manière de chercher des solutions avant que la situation ne s'aggrave.
+
+## 5. Faire des économies sans rendre la vie impossible
+
+Un budget familial serré doit permettre de tenir dans la durée. Supprimer systématiquement tout ce qui apporte du plaisir risque de créer énormément de frustration, notamment pour les enfants. Il existe heureusement des activités qui ne nécessitent pas forcément un budget important.
+
+En province de Liège, selon la saison et le lieu de résidence, une famille peut notamment envisager des promenades, des activités proposées par les communes, des bibliothèques ou des événements accessibles gratuitement.
+
+Lorsque les moyens le permettent, même une petite enveloppe consacrée aux loisirs peut faire une différence. Il ne faut pas oublier pourquoi nous gérons notre argent. Pour vivre, pas simplement pour payer des factures.
+
+## 6. Lorsque le couple dépend d'un seul salaire
+
+Dans un couple disposant d'un seul revenu professionnel, la répartition des responsabilités financières mérite une discussion spécifique.
+
+La personne qui ne perçoit pas de salaire peut néanmoins contribuer énormément à la vie familiale, notamment par la garde des enfants, l'organisation du foyer ou l'accompagnement de proches. L'absence de revenu professionnel ne signifie pas l'absence de contribution.
+
+Je recommande de définir ensemble le fonctionnement des comptes et, lorsque les moyens du ménage le permettent, de préserver une certaine autonomie financière pour les deux adultes. L'information sur les comptes, les charges et les engagements pris doit être suffisamment transparente.
+
+Il est également important de réfléchir aux conséquences à long terme d'une interruption professionnelle sur sa propre sécurité financière.
+
+## 7. Ne laissez pas les dettes s'installer
+
+Si plusieurs factures deviennent difficiles à payer, n'attendez pas que les rappels s'accumulent. Ouvrez vos courriers, identifiez les créanciers et établissez une vision complète des montants dus. Contactez rapidement les interlocuteurs concernés ou sollicitez un accompagnement spécialisé.
+
+En Wallonie, les services agréés de médiation de dettes peuvent accompagner gratuitement les personnes endettées dans la recherche de solutions. Lorsque l'endettement s'est construit sur plusieurs mois ou plusieurs années, il faut accepter que son remboursement puisse également prendre du temps.
+
+L'objectif est de reprendre progressivement le contrôle, et non de résoudre en quelques jours une situation qui s'est installée durablement.
+
+## Le défi Aurya de la semaine
+
+Construisez un budget basé uniquement sur les revenus réellement disponibles. Identifiez ensuite :
+
+1. Vos dépenses essentielles.
+2. Vos engagements financiers.
+3. Vos factures à venir.
+4. Les dépenses éventuellement ajustables.
+5. Les organismes auprès desquels vous pourriez vérifier vos droits.
+
+Aurya peut vous aider à visualiser l'ensemble de la situation. Un petit revenu n'est pas nécessairement synonyme de mauvaise gestion. Et un budget équilibré ne dépend pas uniquement de notre volonté. Il dépend aussi des moyens dont nous disposons.
+
+## Pour aller plus loin
+
+- [Budget familial : comment le construire étape par étape ?](blog/budget-familial-construire-etapes.html)
+- [La règle 50/30/20 est-elle réaliste pour tous les budgets ?](blog/regle-50-30-20-budget-belgique.html)
+- [Budget d'une famille en Belgique : un exemple à 3 500 €](blog/budget-famille-belgique-3500-euros.html)
+
+## Sources
+
+- [Service public de Wallonie, Mon budget, portail des familles monoparentales](https://famillemonoparentale.wallonie.be/home/droits-et-soutiens-aux-familles/mon-budget.html)
+- [Service public de Wallonie, Services de médiation de dettes](https://actionsociale.wallonie.be/home/thematiques/mediation-de-dettes/service-de-mediation-de-dettes.html)
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "stages-ete-enfants-budget-belgique", date: "2027-06-06T18:00", theme: 'famille',
+titre: "Stages d'été : comment anticiper le budget des enfants ?",
+titreSeo: "Stages d'été : comment anticiper le budget des enfants ?",
+description: "Comment financer les stages d'été des enfants en Belgique ? Anticipez les inscriptions, les frais annexes et les éventuels avantages fiscaux et aides.",
+enBref: "Préparez les stages d'été de vos enfants en calculant leur coût complet, en anticipant les inscriptions et en vérifiant les aides dont vous pouvez bénéficier.",
+motsCles: "budget stages été enfants, stages vacances Belgique, stages enfants Liège, plaines de vacances, frais de garde enfants, activités vacances scolaires, budget vacances famille",
+image: "assets/blog/budget-stages-ete-enfants-belgique.webp", imageAlt: "Des enfants sautent dans une prairie.",
+contenu: `Lorsque les vacances scolaires approchent, les enfants commencent à se réjouir. Les parents, eux, commencent généralement à sortir leur calendrier, à comparer les stages et à se demander comment faire coïncider leurs congés professionnels avec ceux de leurs enfants.
+
+À cela s'ajoute une autre question : combien tout cela va-t-il coûter ? Les stages de vacances peuvent représenter une dépense importante, particulièrement lorsque plusieurs enfants doivent être occupés pendant plusieurs semaines.
+
+Avec un peu d'anticipation, il est possible de mieux organiser ce budget sans devoir tout décider dans l'urgence.
+
+## 1. Commencez par construire le calendrier familial
+
+Avant de réserver un stage, identifiez les semaines pendant lesquelles vous avez réellement besoin d'une solution d'accueil. Prenez en compte :
+
+- Les vacances scolaires.
+- Vos congés professionnels.
+- Ceux de votre partenaire, si vous vivez en couple.
+- Les éventuelles fermetures collectives de votre entreprise.
+- Les possibilités de garde familiale librement convenues.
+- Les périodes pendant lesquelles vos enfants souhaitent participer à des activités.
+
+Ce calendrier permet de distinguer les semaines où un accueil est nécessaire de celles où un stage constitue avant tout un choix de loisir. Les deux sont parfaitement légitimes. Mais elles ne répondent pas au même besoin budgétaire.
+
+## 2. Comparez le coût complet des stages
+
+Le prix affiché lors de l'inscription n'est pas toujours le coût final. Certains stages comprennent les repas, le matériel et l'accueil avant ou après les activités. D'autres facturent ces prestations séparément. Avant de réserver, vérifie notamment :
+
+- Les heures de début et de fin.
+- Les frais de garderie complémentaire.
+- Les repas et collations à prévoir.
+- Le matériel spécifique.
+- Les déplacements.
+- Les conditions d'annulation et de remboursement.
+- Les conditions relatives aux attestations fiscales.
+
+Un stage à 110 € peut finalement coûter davantage qu'un stage à 140 € si les services nécessaires ne sont pas compris.
+
+## 3. Construisons le budget d'une famille avec deux enfants
+
+Dans cet exemple fictif, deux enfants participent chacun à deux semaines de stage.
+
+| Dépense | Montant |
+|---|---:|
+| Stage 1, enfant A | 135 € |
+| Stage 2, enfant A | 110 € |
+| Stage 1, enfant B | 150 € |
+| Stage 2, enfant B | 100 € |
+| Repas et collations supplémentaires | 60 € |
+| Déplacements | 55 € |
+| Matériel spécifique | 40 € |
+| Garderie complémentaire | 50 € |
+| Marge pour imprévus | 50 € |
+| **Budget total** | **750 €** |
+
+Les inscriptions représentent à elles seules 495 €. Le budget complet atteint cependant 750 €. Pour anticiper ce montant sur six mois, la famille devrait prévoir une moyenne de 125 € par mois.
+
+Si elle commence seulement à organiser les stages en juin, cette méthode ne suffira évidemment pas à financer les prochaines semaines. Il faudra tenir compte des sommes déjà payées, de la réserve existante et des dates des prochains paiements.
+
+## 4. Recherchez les solutions accessibles près de chez vous
+
+Il n'est pas toujours nécessaire d'opter pour les stages les plus coûteux. En Fédération Wallonie-Bruxelles, différentes formules existent : plaines de vacances, stages, séjours ou camps. L'ONE met notamment à disposition des informations relatives aux centres de vacances agréés.
+
+Vous pouvez également consulter :
+
+- Les informations de votre commune.
+- Les programmes des associations locales.
+- Les clubs sportifs.
+- Les organismes culturels.
+- Les structures de jeunesse.
+- Les mutualités.
+
+En province de Liège, les offres peuvent différer considérablement d'une commune à l'autre. Comparez également les déplacements nécessaires. Un stage moins coûteux mais situé très loin du domicile peut réduire l'économie réalisée.
+
+Le prix reste un critère, mais la qualité de l'accueil, la sécurité, les horaires et les besoins de l'enfant doivent rester prioritaires.
+
+## 5. Vérifiez les avantages fiscaux et les interventions éventuelles
+
+En Belgique, certains frais de garde d'enfants, dont certains stages de vacances, peuvent donner droit à une réduction d'impôt sous conditions.
+
+Le SPF Finances prévoit notamment des règles relatives à l'âge de l'enfant lors de l'accueil, à la nature de la garde, à l'organisme concerné et aux documents justificatifs.
+
+Dans le régime général applicable à la date de rédaction, l'enfant doit avoir moins de quatorze ans au moment de la garde, ou moins de vingt et un ans en cas de handicap lourd, sous réserve des autres conditions. Il faut notamment vérifier que l'organisateur pourra délivrer une attestation conforme.
+
+Certaines mutualités proposent aussi des interventions, selon leurs propres services et conditions. Attention toutefois à la trésorerie familiale : un avantage fiscal obtenu ultérieurement n'est pas une réduction immédiate du montant à payer.
+
+Pour construire votre budget, prévoyez d'abord le coût réellement exigé à l'inscription. Ne déduis une intervention qu'une fois son obtention suffisamment certaine et tiens compte de son délai de paiement.
+
+Les frais payés et les activités concernées en 2027 peuvent relever de la déclaration fiscale de 2028. Vérifiez les règles applicables lorsque les dates de paiement et d'accueil sont différentes.
+
+## 6. Les enfants n'ont pas besoin de stages extraordinaires chaque semaine
+
+Il peut être tentant de vouloir proposer à ses enfants un été rempli d'activités exceptionnelles. Mais le prix d'une activité n'est pas nécessairement proportionnel à la qualité du souvenir qu'elle laissera.
+
+Une semaine à la plaine communale, une promenade en forêt, une journée chez les grands-parents ou une activité créative à la maison peuvent également constituer de très bons moments. Il est possible de discuter avec les enfants des activités qui leur font réellement envie.
+
+Cette démarche permet aussi de commencer à leur transmettre la notion de choix budgétaire. Sans leur faire porter les préoccupations financières des adultes.
+
+## 7. Préparez déjà les prochaines vacances
+
+Une fois les stages terminés, conservez le montant total dépensé. Ce chiffre vous permettra de mieux préparer l'année suivante. Si vos frais s'élèvent finalement à 840 €, une provision moyenne de 70 € par mois pendant douze mois permettrait de constituer un budget comparable.
+
+Il faudra néanmoins adapter cette estimation à la prochaine période de vacances, à l'évolution des prix et au nombre de semaines nécessaires. Ce travail est bien plus simple lorsqu'il est réalisé progressivement.
+
+## Le défi Aurya de la semaine
+
+Préparez votre calendrier de vacances et notez, pour chaque enfant :
+
+1. Les semaines nécessitant un accueil.
+2. Les activités souhaitées.
+3. Les coûts d'inscription.
+4. Les frais complémentaires.
+5. Les dates de paiement.
+
+Utilisez Aurya pour créer une catégorie spécifique consacrée aux stages et activités des enfants. Les vacances scolaires reviennent chaque année. Ce n'est donc pas une dépense imprévisible. C'est une dépense que l'on peut progressivement apprendre à anticiper.
+
+## Pour aller plus loin
+
+- [Budget familial : comment le construire étape par étape ?](blog/budget-familial-construire-etapes.html)
+- [Charges annuelles : comment les mensualiser sans stress ?](blog/mensualiser-charges-annuelles-budget.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+- [Déclaration fiscale belge : quels documents préparer ?](blog/declaration-fiscale-belge-documents-2027.html)
+- [Budget à un seul revenu : exemple concret pour une famille](blog/budget-famille-un-seul-revenu-belgique.html)
+
+## Sources
+
+- [ONE, Activités de vacances](https://www.one.be/familles/apd-6/activites-de-vacances/)
+- [ONE, Portail des familles](https://my.one.be/)
+- [SPF Finances, Réduction d'impôt pour frais de garde d'enfants](https://finances.belgium.be/fr/particuliers/famille/garde_enfants/conditions/)
+- [SPF Finances, Comment déclarer des frais de garde d'enfants ?](https://finances.belgium.be/fr/particuliers/famille/garde_enfants/declaration)
+
+Sources consultées le 24/12/2026.` },
+{ id: "budget-restaurant-plaisir-sans-trop-depenser", date: "2027-06-13T18:00", theme: 'plaisir',
+titre: "Budget restaurant : se faire plaisir sans tout dépenser",
+titreSeo: "Budget restaurant : se faire plaisir sans tout dépenser",
+description: "Comment prévoir un budget restaurant adapté à vos revenus ? Découvrez des conseils simples pour profiter de vos sorties en Belgique sans mauvaise surprise.",
+enBref: "Profitez des sorties au restaurant sans déséquilibrer votre budget. Prévoyez une enveloppe plaisir réaliste et choisissez les occasions qui comptent pour vous.",
+motsCles: "budget restaurant, budget loisirs, sorties restaurant Belgique, gérer ses dépenses plaisir, économiser sans se priver, budget sorties couple, dépenses horeca",
+image: "assets/blog/budget-restaurant-plaisir-belgique.webp", imageAlt: "Une assiette servie dans un restaurant.",
+contenu: `J'aime aller au restaurant. Et je suis également convaincue de l'importance d'une bonne gestion budgétaire. Contrairement à ce que l'on pourrait penser, ces deux affirmations ne sont pas incompatibles.
+
+Gérer son argent ne signifie pas passer sa vie à refuser des invitations, à supprimer les sorties ou à expliquer à ses proches que le restaurant sera envisageable lorsque le crédit hypothécaire sera terminé. Le plaisir fait partie de la vie.
+
+Il doit donc, lorsque les moyens le permettent, faire partie du budget.
+
+## 1. Déterminez une enveloppe consacrée aux loisirs
+
+Avant de consacrer un montant aux restaurants, calculez votre marge financière réelle. Vos revenus doivent d'abord permettre de couvrir vos besoins essentiels, vos engagements et les dépenses que vous devez anticiper. Si une marge subsiste, vous pouvez décider d'en consacrer une partie aux loisirs.
+
+Imaginons une personne disposant de 250 € après avoir couvert ses besoins et les autres éléments prévus dans son budget. Elle pourrait décider de répartir cette somme comme suit :
+
+| Affectation | Montant |
+|---|---:|
+| Restaurants et sorties | 100 € |
+| Projet personnel | 70 € |
+| Autres loisirs | 40 € |
+| Marge complémentaire | 40 € |
+| **Total** | **250 €** |
+
+Cette répartition dépend des priorités personnelles. Si le restaurant représente un véritable plaisir pour vous, il peut parfaitement bénéficier d'une place plus importante que d'autres loisirs. Il n'existe pas de hiérarchie universelle des plaisirs.
+
+## 2. Anticipez le montant total de l'addition
+
+Lorsque vous consultez le menu d'un restaurant, évitez de vous limiter au prix du plat principal. Il faut également tenir compte, selon vos envies, des boissons, desserts, entrées et autres dépenses liées à la sortie. Voici une estimation fictive pour deux personnes.
+
+| Dépense | Montant |
+|---|---:|
+| Deux plats | 46 € |
+| Boissons | 12 € |
+| Desserts | 14 € |
+| Autres frais liés à la sortie | 8 € |
+| **Budget total** | **80 €** |
+
+Si vous prévoyiez initialement une enveloppe de 50 €, la différence peut rapidement devenir significative. Consulter la carte et les tarifs avant de réserver permet de choisir un établissement adapté à ses moyens.
+
+Il est beaucoup plus agréable de profiter de son repas lorsque l'on ne découvre pas une mauvaise surprise au moment de demander l'addition.
+
+## 3. Faites la différence entre les dépenses choisies et les dépenses automatiques
+
+Un repas organisé pour célébrer un anniversaire n'a pas nécessairement la même importance qu'une commande effectuée machinalement après une journée de travail. Les deux peuvent apporter du plaisir. Mais il est intéressant d'observer ce que vous appréciez réellement.
+
+Prenons l'exemple d'une personne qui dépense chaque mois :
+
+- 60 € en livraisons de repas.
+- 40 € en achats alimentaires à emporter.
+- 70 € au restaurant.
+
+Le total atteint 170 €. Si cette personne apprécie particulièrement les sorties au restaurant, elle pourrait réorganiser ses dépenses en conservant davantage de budget pour celles-ci et en réduisant certaines commandes qui lui apportent moins de satisfaction.
+
+L'objectif n'est pas de juger les dépenses. Il est de choisir celles qui correspondent le mieux aux envies et aux possibilités financières.
+
+## 4. Adaptez les sorties à votre budget, pas à celui des autres
+
+Les repas entre amis ou en famille peuvent parfois représenter une pression financière. Le restaurant choisi par un groupe n'est pas nécessairement accessible à tous ses membres. Il est parfaitement légitime de proposer une autre adresse ou une formule plus adaptée à votre budget.
+
+Vous n'avez pas à justifier l'ensemble de votre situation financière. Vous pouvez également convenir à l'avance de la manière dont l'addition sera répartie.
+
+Partager équitablement ne signifie pas toujours diviser mécaniquement le total par le nombre de personnes présentes, notamment lorsque les commandes sont très différentes. Mieux vaut une discussion simple avant le repas qu'une frustration silencieuse après.
+
+## 5. Prévoyez des sorties adaptées aux moments de l'année
+
+Certaines périodes sont naturellement plus propices aux dépenses de loisirs :
+
+- Les beaux jours.
+- Les vacances.
+- Les anniversaires.
+- Les fêtes de famille.
+- Les week-ends prolongés.
+- Les moments passés entre amis.
+
+Si vous souhaitez prévoir davantage de sorties pendant l'été, vous pouvez organiser votre budget en conséquence. Imaginons une enveloppe annuelle de 720 € pour les restaurants. Cela équivaut à une moyenne de 60 € par mois. Vous n'êtes cependant pas obligé de dépenser exactement 60 € chaque mois.
+
+Vous pouvez répartir cette enveloppe autrement. Par exemple, conserver davantage de budget pour juillet, août et décembre et prévoir moins de sorties pendant les périodes plus calmes. Le budget annuel permet cette souplesse, à condition de disposer des sommes nécessaires au moment des sorties.
+
+## 6. Acceptez de revoir temporairement vos dépenses plaisir
+
+Lorsque vos revenus diminuent ou qu'une facture importante apparaît, il peut être nécessaire d'adapter votre budget restaurant. Cela ne signifie pas renoncer définitivement à ce plaisir.
+
+Il existe des périodes où une sortie moins coûteuse, un repas partagé à la maison ou un pique-nique constituent des alternatives intéressantes. L'essentiel est de ne pas utiliser systématiquement du crédit coûteux pour financer des loisirs que le budget courant ne permet pas de couvrir.
+
+Il ne s'agit pas de culpabiliser quelqu'un qui a envie de sortir malgré des difficultés financières. Il s'agit de trouver un équilibre qui permette également de profiter des mois suivants.
+
+## Le défi Aurya de la semaine
+
+Analysez vos dépenses de restaurants, livraisons et repas à emporter sur les trois derniers mois. Demandez-vous ensuite :
+
+1. Quels moments vous ont apporté le plus de satisfaction ?
+2. Quelles dépenses sont devenues automatiques ?
+3. Quel montant pouvez-vous réellement consacrer aux sorties ?
+4. Quelles occasions souhaitez-vous privilégier ?
+5. Votre budget permet-il de prévoir davantage de sorties certaines périodes ?
+
+Créez une enveloppe spécifique dans Aurya. Un budget qui vous oblige à renoncer à tout ce que vous appréciez n'est pas nécessairement un bon budget à long terme. Apprendre à gérer son argent, c'est aussi apprendre à le dépenser avec plaisir. Et sans mauvaise conscience.
+
+## Pour aller plus loin
+
+- [Reste à vivre : comment calculer son budget disponible ?](blog/reste-a-vivre-calcul-budget-disponible.html)
+- [La règle 50/30/20 est-elle réaliste pour tous les budgets ?](blog/regle-50-30-20-budget-belgique.html)
+- [La méthode des enveloppes pour mieux gérer son budget](blog/methode-enveloppes-budget.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+
+## Sources
+
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+- [Statbel, Enquête sur le budget des ménages 2024](https://statbel.fgov.be/fr/nouvelles/le-logement-premier-poste-de-depenses-des-belges)
+
+Sources consultées le 24/12/2026.` },
+{ id: "argent-de-poche-enfants-belgique", date: "2027-06-20T18:00", theme: 'famille',
+titre: "Argent de poche : combien donner à un enfant en Belgique ?",
+titreSeo: "Argent de poche : combien donner à un enfant en Belgique ?",
+description: "Combien donner d'argent de poche à un enfant en Belgique ? Découvrez des exemples par âge et des méthodes pour apprendre à gérer un petit budget.",
+enBref: "L'argent de poche aide les enfants à faire leurs premiers choix financiers. Fixez un montant adapté à leur âge, à leurs besoins et au budget familial.",
+motsCles: "argent de poche enfant Belgique, combien argent de poche, éducation financière enfant, argent de poche adolescent, budget jeune, apprendre à épargner, gestion argent enfant",
+image: "assets/blog/argent-de-poche-education-financiere-enfants.webp", imageAlt: "Un petit garçon étonné tient un livre ouvert.",
+contenu: `« Tous les autres reçoivent plus que moi. » Voilà probablement l'un des arguments financiers les plus utilisés par les adolescents. En tant que parent, il n'est pas toujours évident de déterminer combien donner, à partir de quel âge commencer et quelles dépenses l'enfant doit prendre en charge.
+
+Mais avant même de parler du montant, il faut réfléchir à l'objectif. L'argent de poche n'est pas uniquement de l'argent que l'on donne à son enfant. C'est une formidable occasion de lui apprendre à gérer progressivement ses propres ressources.
+
+## 1. À partir de quel âge donner de l'argent de poche ?
+
+Il n'existe pas un âge idéal valable pour tous les enfants. Certains comprennent très tôt qu'une pièce représente une valeur et qu'un achat implique un choix. D'autres ont besoin de davantage de temps pour assimiler ces notions.
+
+Au début de l'école primaire, il est déjà possible d'introduire quelques principes simples :
+
+- L'argent est disponible en quantité limitée.
+- Les objets n'ont pas tous le même prix.
+- Acheter une chose peut nécessiter de renoncer temporairement à une autre.
+- Attendre permet parfois de financer un projet plus important.
+
+Il n'est pas nécessaire de commencer avec de grosses sommes. Quelques euros peuvent suffire à créer une première expérience budgétaire.
+
+## 2. Combien donner selon l'âge ?
+
+Le montant dépend des moyens du foyer, de la maturité de l'enfant et des dépenses qu'il doit financer lui-même. Voici des exemples purement pédagogiques.
+
+| Âge | Exemple de montant mensuel | Objectif pédagogique |
+|---|---:|---|
+| 6 à 8 ans | 5 € | Comprendre les petits achats |
+| 9 à 11 ans | 10 € | Apprendre à choisir et attendre |
+| 12 à 13 ans | 20 € | Organiser plusieurs dépenses |
+| 14 à 15 ans | 35 € | Gérer davantage de loisirs |
+| 16 à 17 ans | 60 € | Développer une autonomie progressive |
+
+Ces montants ne sont ni des recommandations officielles, ni des moyennes nationales, ni des obligations pour les parents. Une famille peut parfaitement décider de donner moins, davantage ou de ne pas verser d'argent de poche régulièrement.
+
+L'essentiel est que le montant soit compatible avec le budget familial. Un enfant recevant 20 € mais réalisant lui-même peu de dépenses peut disposer d'une marge personnelle plus importante qu'un autre recevant 60 € et devant financer plusieurs postes.
+
+## 3. Définissez clairement ce que l'enfant doit payer
+
+Un montant d'argent de poche n'a de sens que si les responsabilités correspondantes sont comprises. Selon son âge, l'enfant pourrait éventuellement utiliser cet argent pour :
+
+- Un magazine.
+- Des accessoires facultatifs.
+- Des sorties avec ses amis.
+- Un petit cadeau.
+- Des achats numériques autorisés.
+- Une partie de ses loisirs.
+
+En grandissant, certaines responsabilités peuvent évoluer. Un adolescent pourrait, par exemple, recevoir une enveloppe distincte destinée à certains frais personnels. Il est important de ne pas confondre argent de poche et argent destiné à couvrir des besoins essentiels.
+
+L'enfant ne doit pas se retrouver privé de ce qui lui est nécessaire parce qu'il a mal géré un budget destiné à apprendre.
+
+## 4. Apprenez-lui à répartir un petit revenu
+
+Prenons l'exemple d'une adolescente de treize ans recevant 20 € par mois. Elle aimerait acheter un casque audio de 60 €, tout en continuant à avoir un peu d'argent disponible pour ses loisirs. Elle décide de répartir son argent comme suit :
+
+| Affectation | Montant mensuel |
+|---|---:|
+| Épargne pour le casque | 10 € |
+| Petits plaisirs | 7 € |
+| Réserve disponible | 3 € |
+| **Total** | **20 €** |
+
+Si elle conserve cette organisation, elle pourra financer son casque après six mois. Cette expérience lui enseignera plusieurs choses :
+
+- Calculer le coût d'un projet.
+- Faire un choix entre plusieurs envies.
+- Anticiper une dépense.
+- Respecter un objectif.
+- Comprendre l'intérêt de l'épargne.
+
+Ces compétences resteront utiles lorsqu'elle recevra son premier salaire. Il ne s'agit pas de lui apprendre à ne jamais dépenser. Il s'agit de lui apprendre à décider comment dépenser.
+
+## 5. Laissez une place aux erreurs
+
+Votre enfant a dépensé tout son argent de poche au début du mois et souhaite réaliser un autre achat quelques jours plus tard ? C'est une occasion d'apprentissage. Discutez avec lui de ce qu'il reste, de ses prochaines envies et de la manière dont il pourrait organiser son argent le mois suivant.
+
+Si vous complétez automatiquement son budget à chaque difficulté, il risque de ne jamais expérimenter la nécessité de faire des choix. À l'inverse, il ne faut pas transformer une erreur budgétaire en humiliation ou en sanction disproportionnée.
+
+Le risque est relativement faible lorsque l'enfant apprend à gérer 10 € ou 20 €. Il sera beaucoup plus important lorsqu'il devra gérer un salaire, un loyer et des engagements financiers. Autant apprendre progressivement, dans un environnement sécurisant.
+
+## 6. Expliquez la différence entre argent disponible et argent réservé
+
+Cette distinction devient particulièrement importante lorsque les adolescents commencent à utiliser des moyens de paiement électroniques. Le solde visible sur un compte ne représente pas nécessairement de l'argent librement disponible.
+
+Si un jeune dispose de 80 € mais a déjà prévu 60 € pour un projet, il ne lui reste réellement que 20 € à utiliser pour d'autres dépenses. Il peut apprendre à noter :
+
+- Le montant reçu.
+- Les achats effectués.
+- Les sommes réservées.
+- Le montant disponible.
+
+Un carnet, des enveloppes ou un outil budgétaire simple peuvent être utilisés. Lorsqu'un compte bancaire est envisagé, vérifie les conditions applicables aux mineurs, les moyens de paiement autorisés et les possibilités d'accompagnement parental proposées par la banque.
+
+## 7. Et si les parents n'ont pas les moyens de donner de l'argent de poche ?
+
+L'éducation financière n'est pas réservée aux familles disposant d'une marge budgétaire importante. On peut apprendre à comprendre les prix, comparer des produits, organiser une petite somme reçue à un anniversaire ou participer à la préparation d'un budget fictif.
+
+Il est également possible d'expliquer qu'une famille dispose de ressources limitées et qu'elle doit faire certains choix. Il faut cependant adapter ces discussions à l'âge de l'enfant et éviter de lui transmettre la responsabilité des difficultés financières du foyer.
+
+Donner peu ne signifie pas transmettre moins. L'important reste l'apprentissage, et non le montant.
+
+## Le défi Aurya de la semaine
+
+Si vous êtes parent, organisez un petit rendez-vous financier avec votre enfant. Définissez ensemble :
+
+1. Le montant éventuel de son argent de poche.
+2. Sa fréquence de versement.
+3. Les dépenses qu'il pourra financer.
+4. Un premier objectif d'épargne.
+5. Un moment régulier pour faire le point.
+
+Si votre enfant est déjà adolescent, proposez-lui de construire un premier budget avec vous, par exemple sur papier. Il pourra créer son propre compte Aurya à partir de 16 ans. Apprendre à un enfant à gérer son argent, ce n'est pas lui donner les moyens d'acheter tout ce qu'il souhaite.
+
+C'est lui donner les outils qui lui permettront, plus tard, de faire ses propres choix. Je préfère apprendre à quelqu'un à pêcher plutôt que lui donner un poisson. Avec l'argent aussi.
+
+## Pour aller plus loin
+
+- [Budget familial : comment le construire étape par étape ?](blog/budget-familial-construire-etapes.html)
+- [La méthode des enveloppes pour mieux gérer son budget](blog/methode-enveloppes-budget.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+
+## Sources
+
+- [Wikifin (FSMA), Faut-il donner de l'argent de poche ?](https://www.wikifin.be/fr/famille/education-financiere/faut-il-donner-de-largent-de-poche)
+- [Wikifin (FSMA), Quelle éducation financière à quel âge ?](https://www.wikifin.be/fr/famille/education-financiere/quelle-education-financiere-quel-age)
+- [Wikifin (FSMA), Conseils pour apprendre aux plus jeunes à épargner](https://www.wikifin.be/fr/famille/conseils-pour-apprendre-aux-plus-jeunes-epargner)
 
 Sources consultées le 24/12/2026.` },
 ];
