@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-046
+// Projet : Aurya — Version V01-047
 // Articles préparés, ajoutés depuis l'onglet Blog de l'administration.
 export const ARTICLES_DEPART = [
 // Conseils déjà publiés sur le site depuis septembre 2026, relus et complétés.
@@ -7877,6 +7877,857 @@ Il s'agit également d'apprendre à décider ce que vous souhaitez en faire.
 - [Student at Work, Quota d'heures et impact](https://www.studentatwork.be/fr/quota-heures-et-impact.html)
 - [Student at Work, Ton salaire et tes avantages](https://www.studentatwork.be/fr/ton-salaire-et-tes-avantages.html)
 - [SPF Finances](https://finances.belgium.be/fr)
+
+Sources consultées le 24/12/2026.` },
+// « Mes premiers euros », articles jeunesse 07 à 12 d'Hélène, reçus le 24/12/2026 : vouvoiement, relecture, montants recalculés.
+{ id: "vacances-entre-amis-petit-budget-jeunes", date: "2027-07-07T17:30", theme: 'enfants',
+titre: "Vacances entre amis : comment profiter avec un petit budget",
+titreSeo: "Vacances entre amis : comment profiter avec un petit budget",
+description: "Comment organiser ses vacances entre amis avec un petit budget ? Découvrez des exemples de sorties, des astuces et une méthode pour gérer vos dépenses.",
+enBref: "Vous voulez profiter de vos vacances sans tout dépenser ? Préparez vos sorties, calculez les frais de déplacement et gardez un peu d'argent pour la suite.",
+motsCles: "vacances entre amis petit budget, sorties jeunes petit budget, activités été adolescent, budget vacances étudiant, loisirs gratuits Belgique, sorties jeunes Liège, économies vacances, gérer son argent pendant les vacances",
+image: "assets/blog/vacances-entre-amis-petit-budget-liege.webp", imageAlt: "Des amis en randonnée se tapent dans la main.",
+contenu: `Les grandes vacances sont enfin arrivées. Plus de réveil pour aller à l'école, davantage de temps pour retrouver vos amis et probablement quelques projets que vous attendez depuis plusieurs semaines.
+
+Le problème, c'est que les vacances durent généralement beaucoup plus longtemps que l'argent disponible dans votre portefeuille. Entre les sorties, les déplacements, les activités et les petits achats, votre budget peut fondre relativement vite.
+
+Comment profiter pleinement de votre été sans passer les dernières semaines à attendre désespérément votre prochaine rentrée d'argent ?
+
+## 1. Déterminez le montant disponible pour l'ensemble des vacances
+
+Les vacances d'été peuvent durer plusieurs semaines. Il est donc préférable de réfléchir à votre budget global plutôt que de décider uniquement en fonction de la prochaine sortie. Imaginons que vous disposiez de 60 € pour vos loisirs pendant une période de six semaines.
+
+Vous pourriez théoriquement dépenser 10 € par semaine. Mais cette répartition n'est pas forcément adaptée à tous vos projets. Voici une autre manière d'organiser cette somme.
+
+| Destination | Montant |
+|---|---:|
+| Activités et sorties | 30 € |
+| Déplacements | 15 € |
+| Petits plaisirs supplémentaires | 10 € |
+| Réserve | 5 € |
+| Total | 60 € |
+
+Cette méthode permet de réserver une partie du budget aux dépenses qui accompagnent les sorties. Il serait dommage d'avoir suffisamment d'argent pour acheter une entrée au cinéma, mais plus assez pour rentrer chez vous.
+
+## 2. Calculez le coût complet d'une sortie
+
+On pense souvent au prix principal d'une activité. Mais une sortie comprend parfois plusieurs catégories de dépenses. Imaginons une sortie fictive.
+
+| Dépense | Montant |
+|---|---:|
+| Entrée de l'activité | 12 € |
+| Transport aller-retour | 5 € |
+| Dépense complémentaire prévue | 4 € |
+| Total | 21 € |
+
+L'activité annoncée à 12 € représente finalement une dépense de 21 €. Si vous disposez de 60 € pour plusieurs semaines, cette seule sortie absorbe 35 % de votre budget. Cela ne signifie pas que vous devez y renoncer.
+
+Si cette activité vous tient particulièrement à cœur, vous pouvez choisir de lui consacrer une partie importante de vos ressources et organiser d'autres sorties moins coûteuses. Le budget sert précisément à effectuer ce type de choix.
+
+## 3. Alternez les activités payantes et gratuites
+
+Il est possible de passer de très bonnes vacances sans multiplier les dépenses. En province de Liège, comme ailleurs en Belgique, vous pouvez notamment rechercher :
+
+- Des promenades accessibles gratuitement.
+- Des activités sportives entre amis.
+- Des animations communales.
+- Des concerts gratuits éventuels.
+- Des activités proposées par les maisons de jeunes.
+- Des bibliothèques et espaces culturels.
+- Des journées organisées chez des amis.
+
+Vérifiez toujours les conditions d'accès, les horaires, les éventuels frais et les autorisations nécessaires. Voici un exemple de quatre activités réparties dans le temps.
+
+| Activité | Budget estimé |
+|---|---:|
+| Sortie sportive avec participation aux frais | 7 € |
+| Activité culturelle payante | 12 € |
+| Après-midi chez un ami | 0 € |
+| Autre sortie de loisirs | 11 € |
+| Total | 30 € |
+
+Une activité gratuite n'est pas une activité de moins bonne qualité. Certaines des meilleures journées de vacances ne coûtent d'ailleurs presque rien.
+
+## 4. Ne comparez pas systématiquement votre budget à celui de vos amis
+
+Vos amis souhaitent participer à plusieurs activités payantes. Vous, vous disposez peut-être d'un budget plus limité ou vous préférez conserver votre argent pour un autre projet. Vous n'avez pas à vous justifier en permanence. Vous pouvez simplement expliquer :
+
+- Que vous avez prévu une autre dépense.
+- Que cette activité dépasse votre budget.
+- Que vous préférez participer à une autre sortie.
+- Que vous aimeriez proposer une alternative moins coûteuse.
+
+Apprendre à parler d'argent naturellement évite parfois bien des situations inconfortables. Vos amis n'ont pas besoin de connaître le montant précis de vos économies ou la situation financière de votre famille. Partager un bon moment ne signifie pas que tout le monde doit dépenser autant.
+
+## 5. Vous avez travaillé pendant les vacances ? Pensez aussi à la rentrée
+
+Si vous avez effectué un job étudiant, votre budget est peut-être plus important que d'habitude. Imaginons que vous disposiez de 300 € après avoir payé les frais liés à votre travail. Vous pourriez décider de les répartir ainsi :
+
+| Destination | Montant |
+|---|---:|
+| Loisirs d'été | 90 € |
+| Projet personnel | 100 € |
+| Dépenses personnelles de rentrée | 70 € |
+| Réserve | 40 € |
+| Total | 300 € |
+
+Cette répartition est purement illustrative. Vous pouvez adapter chaque montant à vos obligations et à vos envies. L'intérêt est surtout de penser au-delà des prochaines semaines.
+
+Recevoir un revenu supplémentaire pendant l'été ne signifie pas nécessairement que votre budget restera aussi confortable pendant l'ensemble de l'année scolaire.
+
+## 6. Prévoyez toujours votre retour et vos dépenses nécessaires
+
+Lorsque vous organisez une sortie, assurez-vous de disposer des moyens nécessaires pour rentrer en sécurité. Vérifiez votre transport, les horaires et les arrangements prévus avec les adultes responsables si vous êtes mineur.
+
+Ne dépensez pas l'argent réservé à votre retour ou à une dépense indispensable dans un achat supplémentaire. Si votre budget ne permet pas de financer correctement une activité, il est préférable de modifier son organisation ou d'en parler à un adulte de confiance.
+
+Faire des économies ne doit jamais se faire au détriment de votre sécurité ou de vos besoins essentiels.
+
+## 7. Profitez de vos vacances sans culpabiliser
+
+Vous avez prévu une activité, vérifié son coût et réservé l'argent nécessaire ? Alors profite-en. Il n'est pas utile de passer toute une journée à regretter l'argent que vous avez volontairement choisi de dépenser. Un budget sert aussi à permettre des moments agréables.
+
+L'objectif n'est pas de terminer les vacances avec un portefeuille parfaitement intact. Il est de pouvoir profiter de vos loisirs tout en respectant les projets et les engagements auxquels vous accordez de l'importance.
+
+## Le défi Aurya du mois
+
+Préparez votre budget pour les prochaines semaines.
+
+1. Notez le montant disponible.
+2. Identifiez les sorties déjà prévues.
+3. Calculez leurs coûts complets.
+4. Recherchez deux activités gratuites ou peu coûteuses.
+5. Conservez une marge pour les dépenses nécessaires.
+6. Prévoyez éventuellement une somme pour la rentrée.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour suivre l'évolution de votre budget. Les vacances sont faites pour profiter. Et contrairement à ce que certaines publicités pourraient laisser penser, il n'existe pas de montant minimum à dépenser pour passer un bel été.
+
+## Pour aller plus loin
+
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Job étudiant en Belgique : bien gérer ses premiers revenus](blog/job-etudiant-belgique-gerer-premiers-revenus.html)
+- [Rentrée scolaire : gérer vos petites dépenses du quotidien](blog/rentree-scolaire-jeunes-budget-petites-depenses.html)
+- [Argent entre amis : comment partager les frais sans stress ?](blog/argent-entre-amis-partager-frais-jeunes.html)
+- [Sorties en province de Liège : 10 idées à petit budget](blog/sorties-province-liege-petit-budget.html)
+- [Budget loisirs : profiter de l'été sans culpabiliser](blog/budget-loisirs-ete-sans-culpabiliser.html)
+
+## Sources
+
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+- [Wikifin (FSMA), Quelle éducation financière à quel âge ?](https://www.wikifin.be/fr/famille/education-financiere/quelle-education-financiere-quel-age)
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "rentree-scolaire-jeunes-budget-petites-depenses", date: "2027-08-04T17:30", theme: 'enfants',
+titre: "Rentrée scolaire : gérer vos petites dépenses du quotidien",
+titreSeo: "Rentrée scolaire : gérer vos petites dépenses du quotidien",
+description: "Comment gérer son argent à la rentrée scolaire ? Découvrez des exemples et des conseils pour organiser vos petites dépenses tout au long du mois.",
+enBref: "Préparez votre rentrée en distinguant les frais scolaires, vos achats personnels et vos dépenses régulières. Apprenez à anticiper et à garder une marge.",
+motsCles: "budget rentrée scolaire adolescent, argent de poche école, dépenses quotidiennes adolescent, budget élève secondaire Belgique, économies rentrée scolaire, fournitures scolaires, budget étudiant, frais scolaires Wallonie-Bruxelles",
+image: "assets/blog/rentree-scolaire-adolescent-budget-depenses.webp", imageAlt: "Un agenda ouvert au mois de septembre et un feutre jaune.",
+contenu: `Les vacances ne sont pas encore terminées, mais les magasins commencent déjà à présenter leurs collections de rentrée. Nouveaux cartables, nouvelles trousses, vêtements, accessoires et fournitures.
+
+À les écouter, on pourrait presque penser qu'il est impossible de réussir son année scolaire avec le même matériel que l'année précédente. Pourtant, la rentrée peut surtout être l'occasion de revoir votre organisation et de préparer votre budget pour les prochains mois.
+
+## 1. Distinguez les dépenses scolaires de vos dépenses personnelles
+
+La rentrée représente différentes catégories de frais. Certaines dépenses concernent directement votre scolarité. D'autres relèvent davantage de vos choix personnels. Il est important de ne pas les confondre.
+
+En Fédération Wallonie-Bruxelles, l'accès à l'enseignement obligatoire organisé ou subventionné bénéficie d'un principe de gratuité, même si certains frais restent autorisés selon les règles applicables au niveau d'enseignement concerné.
+
+Les dépenses scolaires nécessaires et vos besoins essentiels ne doivent pas devenir une responsabilité financière que vous devez assumer seul avec votre argent de poche.
+
+Si vous êtes mineur, discutez avec vos parents de ce qu'ils prennent en charge et des petits achats que vous pouvez apprendre à gérer. Par exemple :
+
+| Dépense | Organisation possible |
+|---|---|
+| Matériel scolaire nécessaire | Pris en charge par les parents, selon les règles applicables |
+| Transport nécessaire vers l'école | Organisé avec les parents |
+| Repas et besoins alimentaires | Pris en charge ou organisés avec les parents |
+| Accessoires personnels supplémentaires | Éventuellement financés par l'argent de poche |
+| Sorties facultatives entre amis | Budget personnel convenu |
+| Achats numériques de loisirs | Budget personnel convenu |
+
+Cette répartition constitue un exemple. Le fonctionnement doit être adapté à chaque famille.
+
+## 2. Vérifiez ce que vous possédez déjà
+
+Avant de demander ou d'acheter de nouvelles fournitures, faites un petit inventaire. Votre cartable est-il toujours en bon état ? Vos classeurs peuvent-ils être réutilisés ? Avez-vous encore des stylos, des feuilles ou du matériel inutilisé ? Imaginons la liste suivante.
+
+| Matériel | Achat neuf envisagé |
+|---|---:|
+| Trousse | 12 € |
+| Classeurs | 15 € |
+| Accessoires d'écriture | 10 € |
+| Autres fournitures | 8 € |
+| Total | 45 € |
+
+Si la trousse et les classeurs de l'année précédente sont encore adaptés, leur réutilisation permet d'éviter 27 € de dépenses. Il ne resterait que 18 € d'achats nécessaires dans cet exemple.
+
+Ces économies ne se retrouveront pas automatiquement dans votre argent de poche si les achats sont financés par vos parents. Mais vous aurez participé à une décision financière intelligente pour votre famille.
+
+## 3. Organisez vos petits frais pendant l'année scolaire
+
+Imaginons que vous disposiez de 40 € par mois pour certaines dépenses personnelles. Vos besoins essentiels sont pris en charge séparément. Voici une manière de répartir ce montant.
+
+| Destination | Budget mensuel |
+|---|---:|
+| Loisirs avec les amis | 12 € |
+| Petits achats personnels | 8 € |
+| Dépenses facultatives liées au quotidien scolaire | 10 € |
+| Épargne pour un projet | 5 € |
+| Réserve | 5 € |
+| Total | 40 € |
+
+L'intérêt est de réserver une partie de votre budget aux dépenses que vous rencontrez régulièrement pendant les semaines de cours. Vous pouvez ensuite adapter les montants selon votre organisation.
+
+Un abonnement de transport déjà payé par vos parents ne doit pas être repris une deuxième fois comme dépense personnelle. De la même manière, si vous devez gérer un budget distinct destiné à vos repas, ne le confondez pas avec votre argent de loisirs.
+
+## 4. Observez l'accumulation des dépenses répétitives
+
+Imaginons une petite dépense facultative de 2,50 €, effectuée trois fois par semaine. Sur quatre semaines, elle représente :
+
+**2,50 € × 3 × 4 = 30 €.**
+
+Si votre budget personnel est de 40 € par mois, vous venez potentiellement d'utiliser 75 % de celui-ci. Une dépense peut donc sembler très raisonnable lorsqu'on la regarde isolément, mais devenir importante lorsqu'elle se répète.
+
+L'idée n'est pas de vous priver d'un repas, d'une boisson nécessaire ou d'un autre besoin essentiel. Il s'agit de distinguer les dépenses indispensables des achats supplémentaires et de réfléchir à leur fréquence.
+
+Avant de prendre une habitude de consommation, calculez son coût sur l'ensemble d'un mois.
+
+## 5. Préparez les dépenses qui n'arrivent pas tous les mois
+
+Certaines occasions peuvent entraîner des dépenses ponctuelles :
+
+- L'anniversaire d'un ami.
+- Une activité organisée en dehors de l'école.
+- Un petit projet personnel.
+- Un accessoire que vous souhaitez acheter.
+- Une sortie pendant les vacances scolaires.
+
+Elles ne se présentent pas nécessairement chaque mois. Vous pouvez pourtant décider de les anticiper progressivement. Imaginons que vous souhaitiez disposer de 30 € pour plusieurs activités personnelles prévues dans trois mois.
+
+En mettant 10 € de côté chaque mois, vous pourriez constituer cette enveloppe. Mais si 10 € représentent une part trop importante de votre budget, vous pouvez adapter le projet, le montant ou son calendrier. Plus tôt vous connaissez la dépense, plus vous disposez de possibilités pour l'organiser.
+
+## 6. Ne vous laissez pas imposer un budget par la mode
+
+À la rentrée, il peut être tentant de vouloir posséder les mêmes chaussures, le même cartable ou les mêmes accessoires que vos amis. Certaines marques coûtent pourtant beaucoup plus cher que d'autres produits pouvant répondre au même besoin.
+
+Si un accessoire coûte 45 €, tandis qu'un autre modèle comparable coûte 20 €, la différence atteint 25 €. Avant de choisir, réfléchissez à ce que vous attendez réellement de cet achat. La qualité, la solidité, le confort et l'utilisation peuvent compter davantage que le logo.
+
+Cela ne signifie pas qu'il est interdit de préférer une marque. Mais cette préférence doit être consciente et compatible avec les moyens disponibles. La réussite de votre année scolaire ne dépendra probablement pas du prix de votre trousse.
+
+## 7. Parlez rapidement des difficultés de paiement
+
+Si vous rencontrez une difficulté concernant des frais scolaires ou une dépense nécessaire, ne cherchez pas à régler seul le problème avec vos économies. Parlez-en à vos parents, à votre représentant légal ou à un adulte de confiance.
+
+En cas de difficulté financière familiale, les adultes peuvent notamment prendre contact avec l'établissement scolaire pour examiner les possibilités et les règles applicables. Vous n'avez pas à porter seul les inquiétudes financières de votre famille.
+
+Apprendre à gérer votre propre argent ne signifie pas devenir responsable de toutes les factures qui vous entourent.
+
+## Le défi Aurya du mois
+
+Avant la rentrée :
+
+1. Faites l'inventaire de votre matériel.
+2. Identifiez les dépenses prises en charge par vos parents.
+3. Listez les achats personnels que vous souhaitez financer.
+4. Préparez une répartition de votre argent de poche.
+5. Identifiez une dépense future à anticiper.
+6. Faites un premier bilan après quatre semaines.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour noter vos petites dépenses et suivre vos projets. Une bonne rentrée ne nécessite pas forcément de tout racheter. Elle peut simplement commencer par une meilleure organisation.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Vacances entre amis : comment profiter avec un petit budget](blog/vacances-entre-amis-petit-budget-jeunes.html)
+- [Abonnements : combien coûtent vos dépenses récurrentes ?](blog/abonnements-jeunes-cout-depenses-recurrentes.html)
+- [Rentrée scolaire en Belgique : quel budget faut-il prévoir ?](blog/budget-rentree-scolaire-belgique-2027.html)
+- [Fournitures scolaires : 7 astuces pour limiter la facture](blog/fournitures-scolaires-7-astuces-economies.html)
+
+## Sources
+
+- [Fédération Wallonie-Bruxelles, Informations relatives à la gratuité scolaire](https://gallilex.cfwb.be/sites/default/files/circulaires/2026-03/53192_0000.pdf)
+- [Wikifin (FSMA), Faut-il donner de l'argent de poche ?](https://www.wikifin.be/fr/famille/education-financiere/faut-il-donner-de-largent-de-poche)
+- [Wikifin (FSMA), Quelle éducation financière à quel âge ?](https://www.wikifin.be/fr/famille/education-financiere/quelle-education-financiere-quel-age)
+
+Sources consultées le 24/12/2026.` },
+{ id: "abonnements-jeunes-cout-depenses-recurrentes", date: "2027-09-01T17:30", theme: 'enfants',
+titre: "Abonnements : combien coûtent vos dépenses récurrentes ?",
+titreSeo: "Abonnements : combien coûtent vos dépenses récurrentes ?",
+description: "Comment gérer vos abonnements avec un petit budget ? Calculez leur coût annuel, comparez les offres et apprenez à éviter les renouvellements non souhaités.",
+enBref: "Musique, jeux, téléphone et applications : découvrez combien vos abonnements coûtent sur une année et apprenez à choisir ceux qui vous sont vraiment utiles.",
+motsCles: "budget abonnements jeune, abonnements numériques adolescents, coût annuel abonnement, abonnement téléphone Belgique, abonnement streaming, budget jeux vidéo, résiliation abonnement Belgique, dépenses récurrentes jeunes",
+image: "assets/blog/abonnements-numeriques-jeunes-budget-annuel.webp", imageAlt: "Deux amis jouent à un jeu vidéo sur une télévision.",
+contenu: `Quelques euros pour écouter de la musique. Quelques euros pour jouer en ligne. Quelques euros pour accéder à des vidéos ou à une application supplémentaire. Pris séparément, ces abonnements semblent généralement assez accessibles.
+
+Mais lorsque vous les additionnez, le résultat peut être beaucoup moins sympathique. Une dépense de quelques euros qui revient chaque mois mérite autant d'attention qu'un achat beaucoup plus important effectué une seule fois.
+
+## 1. Qu'est-ce qu'une dépense récurrente ?
+
+Une dépense récurrente est une dépense qui se répète régulièrement. Elle peut être mensuelle, trimestrielle ou annuelle. Par exemple :
+
+- Un abonnement téléphonique.
+- Un service de musique en ligne.
+- Une plateforme de vidéos.
+- Un abonnement lié aux jeux vidéo.
+- Une application payante.
+- Un abonnement sportif.
+
+Contrairement à un achat ponctuel, l'engagement peut continuer même lorsque vous n'utilisez plus régulièrement le service. C'est pourquoi il est important de bien comprendre son fonctionnement.
+
+Si vous êtes mineur, les conditions contractuelles et l'intervention éventuelle de vos parents ou de votre représentant légal doivent être respectées.
+
+## 2. Calculez toujours le montant annuel
+
+Imaginons quatre abonnements fictifs.
+
+| Abonnement | Prix mensuel | Coût annuel |
+|---|---:|---:|
+| Musique | 8 € | 96 € |
+| Jeux vidéo | 6 € | 72 € |
+| Application | 4 € | 48 € |
+| Téléphone | 10 € | 120 € |
+| Total | 28 € | 336 € |
+
+Le total mensuel atteint 28 €. Sur une année, cela représente 336 €, en supposant que les prix et les abonnements ne changent pas. Si vous recevez 50 € d'argent de poche par mois, ces quatre abonnements absorbent déjà 56 % de vos ressources. Il ne vous reste que 22 € pour vos autres dépenses.
+
+Les abonnements ne sont pas forcément inutiles. Mais il est essentiel de comprendre leur poids dans votre budget. Petite astuce : multipliez systématiquement le montant mensuel annoncé par douze pour visualiser le coût sur une année complète.
+
+## 3. Méfiez-vous des périodes d'essai et des promotions temporaires
+
+Certaines offres proposent des périodes gratuites ou des tarifs réduits pendant les premiers mois. Imaginons un abonnement proposé à 1 € par mois pendant trois mois, puis à 9 € par mois.
+
+| Période | Coût |
+|---|---:|
+| Trois premiers mois à 1 € | 3 € |
+| Neuf mois suivants à 9 € | 81 € |
+| Total sur douze mois | 84 € |
+
+Sur une année complète, cet abonnement représente donc 84 €. Avant d'accepter une offre, vérifiez :
+
+- La durée de la promotion.
+- Le prix normal après la période promotionnelle.
+- L'existence éventuelle d'un renouvellement automatique.
+- La durée minimale d'engagement.
+- Les conditions de résiliation.
+- Les frais éventuels.
+
+Un prix d'appel n'est pas nécessairement le prix que vous paierez durablement. Si vous n'êtes pas certain de comprendre l'offre, prenez le temps de la vérifier avec un adulte.
+
+## 4. Un abonnement doit correspondre à un usage réel
+
+Il peut arriver que vous continuez à payer un service que vous utilisez de moins en moins. Imaginons un abonnement mensuel de 12 €.
+
+| Fréquence d'utilisation mensuelle | Coût moyen par utilisation |
+|---|---:|
+| 12 utilisations | 1 € |
+| 6 utilisations | 2 € |
+| 3 utilisations | 4 € |
+| 1 utilisation | 12 € |
+
+Ce calcul ne signifie pas qu'il faut utiliser un service le plus souvent possible pour justifier son prix. Il permet simplement de réfléchir à son utilité réelle. Vous appréciez toujours ce service et son coût reste compatible avec votre budget ? Vous pouvez choisir de le conserver.
+
+Vous ne l'utilisez pratiquement plus ? Il peut être intéressant d'examiner les possibilités de modification ou de résiliation.
+
+## 5. Comparez les abonnements avant de choisir
+
+En Belgique, l'Institut belge des services postaux et des télécommunications, l'IBPT, propose notamment un outil de comparaison des offres de télécommunications. Pour un abonnement téléphonique, il est intéressant de réfléchir à vos besoins réels.
+
+Avez-vous besoin d'une grande quantité de données mobiles ? Utilisez-vous principalement le Wi-Fi à la maison ? Appelez-vous régulièrement ? Certaines fonctionnalités proposées vous sont-elles réellement utiles ? Un abonnement plus cher n'est pas automatiquement meilleur pour votre usage.
+
+Inversement, l'offre la moins chère n'est pas forcément adaptée si elle entraîne régulièrement des frais supplémentaires. Comparez donc le prix, les services disponibles et les conditions du contrat. Si l'abonnement est au nom de vos parents, discutez avec eux avant d'envisager une modification.
+
+## 6. Supprimer une application ne signifie pas résilier un abonnement
+
+C'est une distinction importante. Désinstaller une application ou arrêter d'utiliser un service ne met généralement pas automatiquement fin au contrat correspondant. Vous devez vérifier la procédure de résiliation prévue.
+
+Selon le service, celle-ci peut notamment être accessible dans les paramètres de votre compte, via la plateforme utilisée pour souscrire ou directement auprès de l'entreprise. Conservez une preuve de la demande et vérifiez la date effective de fin de l'abonnement.
+
+Les droits et modalités de résiliation peuvent varier en fonction du type de contrat et de la législation applicable. Si vous constatez des prélèvements que vous ne comprenez pas, demandez rapidement de l'aide. Ne supposez pas qu'ils s'arrêteront simplement parce que vous n'utilisez plus le service.
+
+## 7. Fixez une enveloppe maximale pour vos abonnements
+
+Imaginons que vous receviez 50 € par mois et que vous souhaitiez conserver suffisamment d'argent pour vos loisirs et vos projets. Voici une comparaison.
+
+| Affectation | Situation initiale | Situation ajustée |
+|---|---:|---:|
+| Abonnements | 28 € | 18 € |
+| Autres dépenses et projets | 22 € | 32 € |
+| Total | 50 € | 50 € |
+
+Une diminution de 10 € par mois représente potentiellement 120 € par an, si elle peut être maintenue sans frais supplémentaires. Cette somme pourrait permettre de financer un projet qui vous intéresse davantage. Mais vous n'êtes pas obligé de supprimer tous vos abonnements.
+
+L'objectif consiste à conserver ceux qui ont une réelle valeur pour vous et qui restent compatibles avec vos moyens.
+
+## Le défi Aurya du mois
+
+Réalisez l'inventaire de vos abonnements.
+
+1. Notez leur nom.
+2. Identifiez leur montant mensuel.
+3. Calculez leur coût annuel.
+4. Vérifiez qui en assure le paiement.
+5. Évaluez leur utilité.
+6. Identifiez les services éventuellement à modifier ou supprimer avec les autorisations nécessaires.
+7. Inscrivez les abonnements conservés dans votre budget.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour visualiser le montant total de vos engagements récurrents. Les abonnements sont souvent conçus pour être faciles à souscrire. À vous de vous assurer qu'ils restent également faciles à financer.
+
+## Pour aller plus loin
+
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Carte bancaire et paiements : les bons réflexes à adopter](blog/premiere-carte-bancaire-jeune-paiements-securite.html)
+- [Job étudiant en Belgique : bien gérer ses premiers revenus](blog/job-etudiant-belgique-gerer-premiers-revenus.html)
+- [Abonnements : 7 vérifications pour ne pas payer trop cher](blog/abonnements-7-verifications-economies.html)
+
+## Sources
+
+- [IBPT, Comparer les offres avec un outil](https://ibpt.be/utilisateurs/telephonie-internet-tv/comparer-les-operateurs/comparer-les-offres/comparateur)
+- [SPF Économie, Vous avez conclu un abonnement dont vous ne vouliez pas ?](https://news.economie.fgov.be/163170-vous-avez-conclu-un-abonnement-dont-vous-ne-vouliez-pas/)
+- [Centre Européen des Consommateurs Belgique, Résilier un abonnement conclu par Internet](https://www.eccbe.eu/fr/decouvrir-vos-droits/achats-sur-internet/annuler-un-achat-ou-resilier-un-abonnement-sur-internet/resilier-un-abonnement-conclu-par-internet/)
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "argent-entre-amis-partager-frais-jeunes", date: "2027-10-06T17:30", theme: 'enfants',
+titre: "Argent entre amis : comment partager les frais sans stress ?",
+titreSeo: "Argent entre amis : comment partager les frais sans stress ?",
+description: "Comment partager les dépenses entre amis sans dépasser votre budget ? Découvrez des exemples pour répartir les frais, gérer les avances et oser dire non.",
+enBref: "Une sortie, un cadeau commun ou un remboursement ? Apprenez à partager les frais avec vos amis, à respecter votre budget et à parler d'argent sans malaise.",
+motsCles: "partager les frais entre amis, argent entre amis, dépense commune adolescent, remboursement entre amis, budget sortie jeune, prêt argent ami, pression financière adolescents, partage addition",
+image: "assets/blog/argent-entre-amis-partage-depenses-jeunes.webp", imageAlt: "Un groupe d'amis discute en souriant autour d'une table.",
+contenu: `Vous avez passé une excellente après-midi entre amis. Tout le monde a profité de la sortie. Puis vient le moment de payer. Une personne a avancé plusieurs dépenses, une autre n'a plus suffisamment d'argent et quelqu'un propose de simplement diviser la facture par le nombre de participants.
+
+L'ambiance devient soudainement un peu moins détendue. Parler d'argent entre amis n'est pas toujours facile. Pourtant, quelques habitudes simples peuvent éviter les malentendus et préserver les bonnes relations.
+
+## 1. Discutez du coût avant la sortie
+
+Avant d'organiser une activité collective, essayez de déterminer combien elle coûtera à chacun. Il est beaucoup plus facile d'adapter un projet avant de réserver ou de commander qu'une fois la dépense effectuée.
+
+Imaginons quatre amis qui souhaitent participer à une activité dont le prix total est de 48 €. Si les quatre participants souhaitent financer la même prestation, la participation individuelle sera de :
+
+**48 € ÷ 4 = 12 €.**
+
+Si vous disposez seulement de 10 €, mieux vaut le préciser avant la réservation. Le groupe pourra éventuellement choisir une autre activité ou modifier le programme. Vous n'êtes pas obligé de dévoiler l'ensemble de votre situation financière.
+
+Vous pouvez simplement indiquer le montant maximum que vous souhaitez consacrer à la sortie.
+
+## 2. Partager équitablement ne signifie pas toujours partager à parts égales
+
+Imaginons quatre amis dont les dépenses individuelles sont différentes.
+
+| Personne | Dépenses individuelles |
+|---|---:|
+| Alex | 7 € |
+| Camille | 9 € |
+| Sam | 11 € |
+| Lou | 13 € |
+| Total | 40 € |
+
+Si chacun paie sa consommation réelle, Alex règle 7 € et Lou 13 €. Si l'addition est divisée en quatre parts égales, chacun paiera 10 €. Alex paiera alors 3 € de plus que ce qu'il a réellement consommé. Lou paiera 3 € de moins.
+
+Pour une personne disposant d'un petit budget, une différence de 3 € peut représenter beaucoup. La répartition égale peut être pratique lorsque tout le monde a choisi des prestations similaires et accepte ce fonctionnement. Mais elle ne doit pas être imposée lorsque les dépenses sont différentes.
+
+## 3. Distinguez les dépenses communes des dépenses individuelles
+
+Reprenons notre exemple. Les quatre amis ont dépensé individuellement 40 € au total. Ils doivent également partager un frais commun de 12 €, accepté par chacun. La répartition pourrait être la suivante.
+
+| Personne | Dépenses individuelles | Part commune | Total |
+|---|---:|---:|---:|
+| Alex | 7 € | 3 € | 10 € |
+| Camille | 9 € | 3 € | 12 € |
+| Sam | 11 € | 3 € | 14 € |
+| Lou | 13 € | 3 € | 16 € |
+| Total | 40 € | 12 € | 52 € |
+
+Cette méthode permet à chacun de financer ce qu'il a personnellement choisi, tout en participant aux frais partagés. Elle peut être utilisée pour une sortie, une activité commune ou un achat collectif.
+
+Lorsque les moyens financiers sont très différents, d'autres répartitions sont également possibles si toutes les personnes concernées y consentent librement. Personne ne doit être obligé de financer les dépenses supplémentaires des autres.
+
+## 4. Attention lorsque vous avancez de l'argent
+
+Imaginons que vous disposiez de 50 € sur votre compte bancaire. Vous avancez 30 € pour acheter trois places pour une activité. Vous devez normalement récupérer 20 € auprès de vos deux amis.
+
+| Situation | Montant |
+|---|---:|
+| Argent disponible avant paiement | 50 € |
+| Achat des trois places | −30 € |
+| Argent restant immédiatement | 20 € |
+| Remboursements attendus | 20 € |
+
+Tant que les remboursements n'ont pas été effectués, vous ne disposez réellement que de 20 €. Les sommes que vous devez recevoir ne sont pas encore présentes sur votre compte. Avant d'avancer de l'argent, vérifiez donc :
+
+- Si vous pouvez financer la totalité du paiement.
+- Si les autres participants ont confirmé leur accord.
+- Quand le remboursement est prévu.
+- Si cette avance risque de compromettre vos propres dépenses.
+
+Si vous ne pouvez pas vous permettre d'avancer cette somme, proposez que chacun paie directement sa participation.
+
+## 5. Apprenez à réclamer un remboursement simplement
+
+Il peut arriver qu'un ami oublie de vous rembourser. Cela ne signifie pas nécessairement qu'il cherche à éviter le paiement. Mais il est parfaitement normal de lui rappeler le montant convenu. Vous pouvez dire :
+
+« Vous pourrez penser aux 8 € de la sortie de samedi ? J'en ai besoin pour organiser mon budget de la semaine. » Ce type de message est simple, clair et respectueux. Il n'est pas nécessaire d'attendre plusieurs semaines en espérant que la personne y pensera spontanément.
+
+À l'inverse, si c'est vous qui dois de l'argent, ne faites pas comme si l'engagement n'existait plus. Expliquez rapidement une éventuelle difficulté et cherchez une solution raisonnable avec la personne concernée.
+
+## 6. Vous avez le droit de refuser de prêter de l'argent
+
+Un ami peut traverser une difficulté ou vous demander de lui avancer une somme. Vous pouvez choisir de l'aider si vous le souhaitez et si vos moyens le permettent. Mais vous n'en avez pas l'obligation.
+
+Il faut notamment éviter de prêter de l'argent dont vous avez besoin pour vos déplacements nécessaires, vos repas, vos propres engagements ou un projet important. Si vous êtes mineur ou si la situation dépasse une petite dépense occasionnelle, parlez-en à un adulte de confiance.
+
+N'acceptez jamais un prêt ou un transfert d'argent uniquement parce qu'une personne exerce une pression sur vous. Une véritable relation amicale ne doit pas dépendre de votre capacité à financer les dépenses des autres.
+
+## 7. Préparez les cadeaux et activités de groupe à l'avance
+
+Plusieurs amis souhaitent acheter ensemble un cadeau de 60 €. Vous êtes six participants. Une participation égale représenterait 10 € par personne. Mais imaginons que deux participants disposent seulement de 5 € chacun.
+
+Il est possible de rechercher un cadeau moins coûteux ou de convenir librement d'une répartition différente. L'objectif est de permettre à chacun de participer selon ses possibilités. La valeur d'une attention collective ne dépend pas uniquement de son prix.
+
+## Le défi Aurya du mois
+
+Lors de votre prochaine dépense entre amis :
+
+1. Déterminez votre budget maximum.
+2. Discutez du coût avant l'activité.
+3. Distinguez les frais communs et personnels.
+4. Notez les avances éventuelles.
+5. Vérifiez les remboursements reçus.
+6. Respectez vos propres limites.
+
+Vous pouvez prévoir dans votre carnet, ou dans Aurya à partir de 16 ans, une catégorie consacrée aux sorties et suivre séparément les remboursements attendus. L'argent est parfois une source de malentendus.
+
+Mais apprendre à en parler clairement permet généralement de profiter davantage des bons moments passés ensemble. Et une amitié ne devrait jamais nécessiter un budget minimum.
+
+## Pour aller plus loin
+
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Carte bancaire et paiements : les bons réflexes à adopter](blog/premiere-carte-bancaire-jeune-paiements-securite.html)
+- [Vacances entre amis : comment profiter avec un petit budget](blog/vacances-entre-amis-petit-budget-jeunes.html)
+- [Budget cadeaux : faire plaisir sans tout dépenser](blog/budget-cadeaux-jeunes-saint-nicolas-noel.html)
+- [Reste à vivre : comment calculer son budget disponible ?](blog/reste-a-vivre-calcul-budget-disponible.html)
+- [Budget de couple : un exemple avec deux salaires inégaux](blog/budget-couple-salaires-inegaux.html)
+
+## Sources
+
+- [Wikifin (FSMA), Quelle éducation financière à quel âge ?](https://www.wikifin.be/fr/famille/education-financiere/quelle-education-financiere-quel-age)
+- [Wikifin (FSMA), Faut-il donner de l'argent de poche ?](https://www.wikifin.be/fr/famille/education-financiere/faut-il-donner-de-largent-de-poche)
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "budget-cadeaux-jeunes-saint-nicolas-noel", date: "2027-11-03T17:30", theme: 'enfants',
+titre: "Budget cadeaux : faire plaisir sans tout dépenser",
+titreSeo: "Budget cadeaux : faire plaisir sans tout dépenser",
+description: "Comment préparer son budget cadeaux quand on est jeune ? Des idées et des exemples pour faire plaisir à vos proches sans vider votre portefeuille.",
+enBref: "Préparez les cadeaux de Saint-Nicolas et de Noël selon vos moyens. Apprenez à répartir votre budget et à trouver des attentions qui ne coûtent pas cher.",
+motsCles: "budget cadeaux jeune, cadeaux Noël petit budget adolescent, cadeau Saint-Nicolas Belgique, idées cadeaux pas chers, gérer argent de poche Noël, cadeaux faits maison, économies cadeaux, budget fêtes adolescent",
+image: "assets/blog/budget-cadeaux-adolescent-noel-saint-nicolas.webp", imageAlt: "Une personne tend un cadeau emballé.",
+contenu: `Les fêtes de fin d'année approchent. Les magasins commencent à se remplir de décorations, les publicités se multiplient et les listes de cadeaux apparaissent progressivement. Lorsque vous étiez plus jeune, vous attendiez probablement surtout de recevoir des cadeaux.
+
+En grandissant, vous avez peut-être également envie d'en offrir à vos parents, à vos amis ou à d'autres personnes qui comptent pour vous. Mais comment faire plaisir à plusieurs personnes lorsque votre argent de poche est limité ?
+
+Bonne nouvelle : une belle attention ne nécessite pas forcément un gros budget.
+
+## 1. Déterminez le montant que vous pouvez consacrer aux cadeaux
+
+Avant de chercher des idées, identifiez la somme réellement disponible. Imaginons que vous possèdiez 50 €. Une partie est déjà réservée à vos autres projets et à certaines dépenses personnelles.
+
+| Affectation | Montant |
+|---|---:|
+| Argent disponible au départ | 50 € |
+| Projet personnel déjà prévu | −10 € |
+| Autres dépenses prévues | −10 € |
+| Budget potentiel pour les cadeaux | 30 € |
+
+Vous disposez donc de 30 € pour préparer vos cadeaux sans devoir abandonner les autres engagements. Il n'est évidemment pas obligatoire de consacrer cette somme aux fêtes. Vous pouvez décider de dépenser moins, de préparer des attentions gratuites ou de ne pas offrir de cadeaux.
+
+Faire plaisir aux autres doit rester une envie, pas une obligation financière.
+
+## 2. Répartissez votre budget avant de commencer vos achats
+
+Imaginons que vous souhaitiez préparer quatre cadeaux avec un budget de 30 €. Voici un exemple.
+
+| Destination | Montant |
+|---|---:|
+| Cadeau 1 | 8 € |
+| Cadeau 2 | 7 € |
+| Cadeau 3 | 5 € |
+| Cadeau 4 | 5 € |
+| Emballages éventuels | 2 € |
+| Réserve | 3 € |
+| Total | 30 € |
+
+Cette répartition vous permet de savoir combien vous pouvez consacrer à chaque personne. Vous pouvez modifier ces montants selon vos idées. Il n'est pas indispensable que tous les cadeaux aient exactement la même valeur financière.
+
+L'essentiel est qu'ils correspondent aux personnes auxquelles vous souhaitez les offrir.
+
+## 3. Anticipez plutôt que d'attendre la dernière semaine
+
+Si vous souhaitez disposer de 30 € pour Noël, commencer à préparer votre budget en novembre peut vous donner davantage de possibilités. Imaginons que vous disposiez déjà de 10 € réservés aux cadeaux. Il vous reste donc 20 € à prévoir.
+
+| Somme mise de côté chaque semaine | Temps nécessaire |
+|---|---:|
+| 2 € | 10 semaines |
+| 4 € | 5 semaines |
+| 5 € | 4 semaines |
+
+Ces calculs supposent que vous puissez réellement mettre ces montants de côté. Si votre objectif ne peut pas être atteint avant les fêtes, adaptez-le. Il vaut mieux préparer un cadeau de 5 € que vous pouvez financer sereinement que promettre un achat de 30 € sans disposer de l'argent nécessaire.
+
+## 4. Une attention personnelle peut avoir beaucoup de valeur
+
+Vous pouvez parfois faire plaisir sans effectuer d'achat important. Voici quelques idées :
+
+- Une carte personnalisée.
+- Une photographie accompagnée d'un souvenir.
+- Un dessin ou une création personnelle.
+- Une petite boîte contenant plusieurs messages.
+- Une activité à partager.
+- Un objet fabriqué avec du matériel déjà disponible.
+- Un livre ou un jeu de seconde main en bon état.
+- Une invitation à passer un moment ensemble.
+
+Si vous souhaitez réaliser un cadeau vous-même, vérifiez néanmoins le prix du matériel nécessaire. Un cadeau fabriqué à la maison n'est pas automatiquement moins coûteux. Il arrive qu'une petite création nécessite finalement plusieurs achats supplémentaires.
+
+L'idée est de préparer quelque chose de personnel tout en restant dans votre budget.
+
+## 5. Attention aux échanges de cadeaux entre amis
+
+Vous souhaitez organiser un échange de cadeaux à l'occasion de Noël ? Pourquoi ne pas définir ensemble un plafond accessible à tous ? Par exemple, chacun prépare un cadeau ne dépassant pas 5 € ou 10 €. Vous pouvez également tirer au sort le nom de la personne à laquelle vous offrirez un cadeau.
+
+Cela permet de limiter le nombre d'achats. Imaginons un groupe de six amis.
+
+| Organisation | Dépense par personne |
+|---|---:|
+| Cinq cadeaux à 8 € | 40 € |
+| Un cadeau tiré au sort à 8 € | 8 € |
+| Différence | 32 € |
+
+Les deux organisations peuvent être agréables. Mais la seconde permet de participer aux fêtes avec un budget beaucoup plus limité. Personne ne devrait être exclu d'un échange de cadeaux parce qu'il ne dispose pas des mêmes moyens que les autres.
+
+## 6. Les promotions ne doivent pas doubler votre budget
+
+Le Black Friday arrive généralement avant les fêtes de fin d'année. Vous pourriez être tenté d'acheter davantage de cadeaux parce que certains produits sont proposés à prix réduit. Reprenons votre budget de 30 €. Vous dépensez 18 € pendant les promotions pour acheter des cadeaux déjà prévus.
+
+Il vous reste donc 12 €. Les achats effectués pendant les promotions font partie de votre budget cadeaux. Ils ne constituent pas une enveloppe supplémentaire. Si vous découvrez une autre offre intéressante, vérifiez si elle correspond réellement à un cadeau prévu.
+
+Un produit soldé que vous n'aviez pas l'intention d'acheter reste une nouvelle dépense.
+
+## 7. Vous n'avez pas besoin de prouver votre affection par le prix d'un cadeau
+
+Il peut être difficile de choisir un cadeau lorsque vous savez que la personne qui le recevra vous en offrira peut-être un beaucoup plus coûteux. Mais les situations financières ne sont pas identiques.
+
+Vos parents, vos grands-parents ou d'autres adultes disposent éventuellement de revenus différents des tiens. Vous n'avez pas à reproduire leur niveau de dépenses. De la même manière, vous n'êtes pas obligé d'acheter des cadeaux à tout votre entourage.
+
+Un message, du temps partagé ou une attention sincère peuvent avoir davantage de valeur qu'un objet acheté uniquement par obligation. Ne considérez pas le prix d'un cadeau comme une mesure de votre affection.
+
+Et ne vous mettez pas en difficulté financière pour respecter une tradition qui devrait avant tout apporter du plaisir.
+
+## Le défi Aurya du mois
+
+Préparez votre liste de cadeaux avant les promotions et les fêtes.
+
+1. Déterminez le montant maximum disponible.
+2. Identifiez les personnes auxquelles vous souhaitez faire plaisir.
+3. Fixez une enveloppe pour chaque attention.
+4. Recherchez au moins deux idées gratuites ou peu coûteuses.
+5. Notez les achats déjà effectués.
+6. Conservez suffisamment d'argent pour vos autres projets.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour suivre votre budget de fin d'année. Faire plaisir aux autres est une excellente chose. Mais si vous devez passer tout le mois de janvier à regretter vos dépenses de Noël, c'est probablement que votre budget mérite un petit ajustement.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Argent entre amis : comment partager les frais sans stress ?](blog/argent-entre-amis-partager-frais-jeunes.html)
+- [Saint-Nicolas : comment prévoir le budget des cadeaux ?](blog/budget-saint-nicolas-cadeaux-belgique.html)
+- [Black Friday : comment repérer les vraies bonnes affaires ?](blog/black-friday-vraies-promotions-belgique.html)
+- [Budget de Noël : prévoir les dépenses sans culpabiliser](blog/budget-noel-prevoir-depenses-sans-culpabiliser.html)
+
+## Sources
+
+- [Wikifin (FSMA), Conseils pour apprendre aux plus jeunes à épargner](https://www.wikifin.be/fr/famille/conseils-pour-apprendre-aux-plus-jeunes-epargner)
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+- [Wikifin (FSMA), Qu'est-ce que l'éducation financière ?](https://www.wikifin.be/fr/famille/education-financiere/quest-ce-que-leducation-financiere)
+
+Sources consultées le 24/12/2026.` },
+{ id: "bilan-budget-jeune-preparer-projets-2028", date: "2027-12-01T17:30", theme: 'enfants',
+titre: "Bilan de votre argent : préparer vos projets pour 2028",
+titreSeo: "Bilan de votre argent : préparer vos projets pour 2028",
+description: "Comment faire le bilan de son argent quand on est jeune ? Analysez vos dépenses, vos économies et vos progrès pour préparer votre premier budget de 2028.",
+enBref: "Faites le point sur votre argent de poche, vos économies et vos dépenses. Identifiez ce que vous avez appris en 2027 et préparez de nouveaux projets à votre rythme.",
+motsCles: "bilan budget jeune, budget adolescent 2028, économies argent de poche, bilan épargne étudiant, objectifs financiers jeunes, préparer son budget annuel, autonomie financière jeune Belgique, éducation financière",
+image: "assets/blog/bilan-budget-jeune-projets-2028.webp", imageAlt: "Une main écrit dans un carnet posé sur un bureau.",
+contenu: `Voilà presque un an que nous parlons ensemble d'argent de poche, d'épargne, de petits budgets, de premiers salaires et de gestion financière. Peut-être avez-vous commencé à noter vos dépenses. Vous avez économisé pour un projet. Vous avez reçu votre premier salaire de job étudiant.
+
+Ou peut-être avez-vous simplement pris conscience que les petites dépenses peuvent rapidement représenter des sommes assez importantes. Quelle que soit votre situation, décembre est une excellente occasion de regarder le chemin parcouru. Pas pour vous juger.
+
+Mais pour comprendre ce que vous avez appris.
+
+## 1. Combien d'argent avez-vous reçu cette année ?
+
+Nous regardons généralement les montants disponibles à court terme. Quelques euros par semaine. Une somme reçue à l'occasion d'un anniversaire. Un cadeau ou un petit revenu supplémentaire. Mais que représentent toutes ces sommes lorsqu'on les additionne ?
+
+Imaginons un jeune qui souhaite réaliser un premier bilan au début du mois de décembre.
+
+| Origine de l'argent | Montant reçu de janvier à novembre |
+|---|---:|
+| Argent de poche : 20 € pendant 11 mois | 220 € |
+| Cadeaux reçus en argent | 60 € |
+| Revenu net d'un job étudiant | 120 € |
+| Total des entrées | 400 € |
+
+Ce jeune a reçu 400 € depuis le début de l'année. Il ne l'aurait peut-être pas remarqué sans additionner toutes ses rentrées d'argent. Si vous n'avez pas conservé toutes les informations, vous pouvez commencer par une estimation. Indiquez simplement qu'elle est approximative.
+
+Vous pourrez améliorer progressivement votre suivi l'année prochaine.
+
+## 2. Où est parti votre argent ?
+
+Reprenons notre exemple. Voici les dépenses personnelles effectuées pendant les onze premiers mois de l'année.
+
+| Catégorie | Dépenses |
+|---|---:|
+| Sorties et activités | 100 € |
+| Achats personnels | 60 € |
+| Jeux et achats numériques | 45 € |
+| Cadeaux et autres dépenses | 60 € |
+| Total des dépenses payées | 265 € |
+
+Ce jeune disposait également de 25 € au début de l'année. Son bilan simplifié est donc le suivant.
+
+| Situation financière | Montant |
+|---|---:|
+| Argent disponible au début de l'année | 25 € |
+| Entrées d'argent | +400 € |
+| Dépenses payées | −265 € |
+| Argent restant | 160 € |
+
+Ce résultat suppose que toutes les opérations ont été correctement prises en compte et qu'il n'existe pas d'autres mouvements à intégrer. Il est important de distinguer l'argent dépensé de l'argent simplement transféré vers un compte d'épargne. Mettre 20 € de côté ne signifie pas les avoir perdus.
+
+Ils font toujours partie de vos ressources.
+
+## 3. Quels achats vous ont réellement fait plaisir ?
+
+Maintenant que vous disposez d'une vision de vos dépenses, essayez de réfléchir à leur utilité. Peut-être avez-vous particulièrement apprécié une sortie à 15 €. Un livre acheté pour 10 €. Une activité préparée avec vos amis.
+
+À l'inverse, certaines dépenses ne vous paraissent peut-être plus aussi intéressantes aujourd'hui. Ce bilan ne doit pas devenir une liste de reproches. Vous pouvez simplement distinguer :
+
+- Les dépenses qui répondaient à un besoin.
+- Celles qui vous ont réellement fait plaisir.
+- Celles qui ont permis de financer un projet.
+- Celles que vous éviteriez probablement aujourd'hui.
+
+Cette réflexion vous aidera à effectuer vos prochains choix. Il ne s'agit pas de dépenser le moins possible. Il s'agit de mieux utiliser l'argent dont vous disposez.
+
+## 4. Avez-vous réussi à conserver de l'argent pour vos projets ?
+
+Dans notre exemple, le jeune dispose encore de 160 €. Cependant, cette somme peut avoir plusieurs destinations.
+
+| Destination | Montant |
+|---|---:|
+| Épargne pour un projet | 100 € |
+| Réserve disponible | 40 € |
+| Dépenses déjà prévues | 20 € |
+| Total | 160 € |
+
+Les 160 € ne sont pas entièrement libres d'utilisation si certaines dépenses sont déjà prévues. Il est donc intéressant de continuer à distinguer vos différentes enveloppes. Mais si vous avez utilisé une partie de vos économies pour financer un projet prévu depuis longtemps, ce n'est pas un échec.
+
+Au contraire, votre épargne a rempli sa fonction. L'objectif n'est pas nécessairement de conserver chaque euro indéfiniment.
+
+## 5. Avez-vous des engagements ou de l'argent à rembourser ?
+
+Un bilan financier ne concerne pas uniquement les sommes disponibles. Il faut également tenir compte des engagements encore en cours. Peut-être devez-vous rembourser 5 € à un ami. Vous avez accepté de participer à un cadeau collectif. Vous avez une dépense numérique à venir.
+
+Il est important de noter ces montants. Imaginons que votre compte affiche 30 €, mais que vous doiviez encore rembourser 10 € à un ami. Après ce remboursement, il vous restera seulement 20 €. Prendre les engagements en compte permet de construire une vision honnête de votre situation.
+
+Si vous rencontrez une difficulté, parlez-en rapidement à la personne concernée et, si nécessaire, à un adulte de confiance. N'attendez pas que les demandes s'accumulent. Même lorsqu'il s'agit de petites sommes, apprendre à ne pas faire l'autruche est une excellente habitude pour la suite.
+
+## 6. Préparez vos objectifs pour 2028
+
+Que souhaitez-vous faire l'année prochaine ? Préparer un voyage ? Acheter du matériel ? Financer une activité ? Commencer un job étudiant ? Participer progressivement à certaines dépenses personnelles ?
+
+Choisissez des objectifs réalistes en fonction de vos revenus et des sommes que vous avez déjà mises de côté. Voici ce que de petites économies régulières pourraient représenter sur une année complète.
+
+| Épargne mensuelle | Montant après 12 mois |
+|---|---:|
+| 2 € | 24 € |
+| 5 € | 60 € |
+| 10 € | 120 € |
+| 15 € | 180 € |
+| 20 € | 240 € |
+
+Ces exemples supposent que vous puissez maintenir les versements pendant douze mois, sans retrait ni modification. Vous n'êtes pas obligé d'épargner chaque mois une somme identique. Certaines périodes seront peut-être plus favorables que d'autres.
+
+L'important est d'adapter régulièrement votre objectif à votre situation.
+
+## 7. Préparez-vous progressivement à la vie adulte
+
+Si vous vous rapprochez de vos 18 ans, votre organisation financière évoluera probablement dans les prochaines années. Vous devrez peut-être gérer davantage de dépenses, recevoir un premier salaire régulier ou participer plus activement à certaines décisions financières. Les montants augmenteront.
+
+Mais les principes de base resteront les mêmes :
+
+- Connaître vos ressources.
+- Identifier les dépenses indispensables.
+- Anticiper les engagements.
+- Réfléchir avant les achats importants.
+- Conserver une marge lorsque cela est possible.
+- Prévoir de l'argent pour vos projets.
+- Demander de l'aide en cas de difficulté.
+
+Vous n'avez pas besoin de tout maîtriser immédiatement. L'autonomie financière se construit progressivement. Même les adultes continuent régulièrement à apprendre, à ajuster leurs budgets et à modifier leurs habitudes.
+
+## Le défi Aurya du mois
+
+Préparez votre premier bilan financier annuel.
+
+1. Additionnez vos rentrées d'argent.
+2. Identifiez vos principales dépenses.
+3. Calculez les sommes encore disponibles.
+4. Notez les dépenses ou remboursements restant à effectuer.
+5. Identifiez trois choses que vous avez apprises.
+6. Choisissez un ou deux projets pour 2028.
+7. Prévoyez de compléter votre bilan lorsque le mois de décembre sera terminé.
+
+Utilisez un carnet, ou Aurya à partir de 16 ans, pour construire vos prochains objectifs. Ne vous comparez pas aux autres. Vous avez peut-être économisé 100 € cette année. Peut-être seulement 5 €. Peut-être n'avez-vous pas disposé d'argent que vous pouviez mettre de côté.
+
+Cela ne signifie pas que vous n'avez rien appris. Si vous comprenez aujourd'hui un peu mieux les conséquences de vos dépenses, la valeur d'un engagement ou l'intérêt d'anticiper un projet, vous avez déjà acquis des compétences importantes.
+
+Après vingt ans d'expérience dans le domaine administratif et financier, je reste particulièrement attachée à un principe : apprendre à quelqu'un à comprendre et à prendre ses propres décisions est beaucoup plus utile que de décider à sa place. C'est toute la philosophie de cette série.
+
+L'argent est un outil. Il peut vous aider à réaliser des projets, à profiter de la vie, à gagner en indépendance et à traverser certaines difficultés. Il ne définit pas votre valeur. Et il n'est jamais trop tôt pour apprendre à s'en servir intelligemment.
+
+Je vous souhaite de très belles fêtes de fin d'année et de nombreux projets pour 2028.
+
+## Pour aller plus loin
+
+- [Argent de poche : comment bien gérer vos premiers euros ?](blog/argent-de-poche-gerer-premiers-euros.html)
+- [Votre premier budget : comment répartir 40 € par mois ?](blog/premier-budget-jeune-40-euros-par-mois.html)
+- [Épargner quand on est jeune : comment financer un projet ?](blog/epargner-jeune-financer-projet.html)
+- [Achats impulsifs : comment résister aux envies de dépenser ?](blog/achats-impulsifs-jeunes-eviter-depenses.html)
+- [Carte bancaire et paiements : les bons réflexes à adopter](blog/premiere-carte-bancaire-jeune-paiements-securite.html)
+- [Job étudiant en Belgique : bien gérer ses premiers revenus](blog/job-etudiant-belgique-gerer-premiers-revenus.html)
+- [Vacances entre amis : comment profiter avec un petit budget](blog/vacances-entre-amis-petit-budget-jeunes.html)
+- [Rentrée scolaire : gérer vos petites dépenses du quotidien](blog/rentree-scolaire-jeunes-budget-petites-depenses.html)
+- [Abonnements : combien coûtent vos dépenses récurrentes ?](blog/abonnements-jeunes-cout-depenses-recurrentes.html)
+- [Argent entre amis : comment partager les frais sans stress ?](blog/argent-entre-amis-partager-frais-jeunes.html)
+- [Budget cadeaux : faire plaisir sans tout dépenser](blog/budget-cadeaux-jeunes-saint-nicolas-noel.html)
+- [Bilan financier annuel : 7 questions pour mieux repartir](blog/bilan-financier-annuel-budget-personnel.html)
+- [Budget 2028 : préparer son année sans se mettre la pression](blog/budget-2028-preparer-annee-belgique.html)
+
+## Sources
+
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+- [Wikifin (FSMA), Qu'est-ce que l'éducation financière ?](https://www.wikifin.be/fr/famille/education-financiere/quest-ce-que-leducation-financiere)
+- [Wikifin (FSMA), Jeux et outils pédagogiques d'éducation financière](https://www.wikifin.be/fr/famille/education-financiere/jeux-et-outils-pedagogiques-deducation-financiere)
+- [Wikifin (FSMA), Qu'est-ce qu'une réserve d'épargne ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/quest-ce-quune-reserve-depargne)
 
 Sources consultées le 24/12/2026.` },
 ];

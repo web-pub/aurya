@@ -2,6 +2,9 @@
 import re,sys
 def normaliser(s):
     s=s.replace('\r','')
+    # Variante avec « # ARTICLE JEUNESSE » : on revient au texte simple, puis traitement commun
+    if re.search(r'(?m)^# ARTICLE JEUNESSE ',s):
+        s=re.sub(r'(?m)^\|[\s:|-]+\|\n','',s); s=re.sub(r'(?m)^\| ?(.*?) ?\|$',r'\1',s); s=re.sub(r'(?m)^#+ ','',s)
     # Série « Mes premiers euros » : jeunesse 01 à 12 = numéros 61 à 72
     s=re.sub(r'(?m)^ARTICLE JEUNESSE (\d\d) ',lambda m:f'ARTICLE {60+int(m[1])} ',s)
     s=re.sub(r'(?m)^- Jeunesse (\d\d) : ',lambda m:f'- Article {60+int(m[1])} : ',s); s=re.sub(r'(?m)^- Généraliste (\d\d) : ',r'- Article \1 : ',s)

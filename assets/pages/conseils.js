@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-046. Script de la page conseils.html */
+/* Projet : Aurya — Version V01-047. Script de la page conseils.html */
 document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("conseils");
 document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-046
+// Projet : Aurya — Version V01-047
 // Calcul du simulateur de couple. Tout est en centimes entiers, sans arrondi caché :
 // part A + part B = total, et versements A + B = dépenses restant à payer en commun.
 export function lireMontant(texte) {
