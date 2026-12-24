@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Aurya : convertit les lots d'articles d'Hélène (fichiers .txt) en articles du blog.
-Passe le texte au vouvoiement, reprend fiche SEO, tableaux, sources et maillage.
+Passe le texte au vouvoiement (sauf la série jeunesse, au « tu »), reprend fiche SEO, tableaux, sources et maillage.
 Usage : python3 convertir.py <dossier des lots> [numéros...]  -> JSON sur la sortie
 Les passages douteux sont signalés sur la sortie d'erreur : toujours relire."""
 import re, sys, glob, json
@@ -37,6 +37,7 @@ def verbe(v):
 
 doutes = []
 def vous(t, ou=''):
+    if isinstance(ou, int) and ou > 60: return t   # série jeunesse « Mes premiers euros » : tutoiement (choix d'Hélène, 24/12/2026)
     def sujet(m):
         v = verbe(m[3])
         if v is None: doutes.append((ou, 'tu ' + m[3], t[max(0, m.start()-40):m.end()+40])); v = m[3]

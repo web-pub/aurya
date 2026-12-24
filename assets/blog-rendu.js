@@ -1,5 +1,5 @@
 // ==========================================================================
-// Projet : Aurya — Version V01-047
+// Projet : Aurya — Version V01-048
 // Mise en forme des articles du blog. Module partagé : navigateur (onglet Blog
 // de l'administration) et script GitHub qui fabrique les pages (scripts/).
 // Tout texte venant de la base est échappé. Seuls les liens internes écrits
@@ -99,10 +99,10 @@ export function articleHtml(a, autres = []) {
   <p class="article-meta">Par <a href="histoire.html">Hélène Laruelle</a> · <time datetime="${a.date.toISOString()}">${esc(dateFr(a.date))}</time> · ${minutes} min de lecture</p>
   ${imageSure(a.image) ? `<figure class="article-photo"><img src="${imageSure(a.image)}" width="1200" height="630" alt="${esc(a.imageAlt)}"></figure>` : ''}<p class="article-chapo">${ligne(a.enBref)}</p>
 ${corpsHtml(a.contenu)}
-  <p class="article-avert">Les informations et conseils proposés par Aurya ont un caractère informatif et pédagogique. Ils ne constituent pas une consultation financière, comptable, fiscale ou juridique réglementée et ne garantissent aucun résultat. Chaque situation étant différente, il appartient au lecteur d'apprécier la pertinence des conseils au regard de sa situation personnelle et, si nécessaire, de consulter un professionnel compétent. La responsabilité de l'auteure ne peut être engagée du seul fait de l'application de ces conseils, dans les limites prévues par la législation applicable.${a.theme === 'enfants' ? ' Si vous êtes mineur, parlez de vos décisions financières avec un parent, un représentant légal ou un adulte de confiance.' : ''}</p>
+  <p class="article-avert">Les informations et conseils proposés par Aurya ont un caractère informatif et pédagogique. Ils ne constituent pas une consultation financière, comptable, fiscale ou juridique réglementée et ne garantissent aucun résultat. Chaque situation étant différente, il appartient au lecteur d'apprécier la pertinence des conseils au regard de sa situation personnelle et, si nécessaire, de consulter un professionnel compétent. La responsabilité de l'auteure ne peut être engagée du seul fait de l'application de ces conseils, dans les limites prévues par la législation applicable.${a.theme === 'enfants' ? ' Si tu es mineur, parle de tes décisions financières avec un parent, un représentant légal ou un adulte de confiance.' : ''}</p>
 </article>
 <div class="card article-appel">
-  <p>Envie de faire le point sur votre budget ?</p>
+  <p>${a.theme === 'enfants' ? 'Envie de suivre ton budget ? Ton compte Aurya est possible dès 16 ans.' : 'Envie de faire le point sur votre budget ?'}</p>
   <a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte</a>
   <a href="simulateur-couple.html" class="btn btn-ghost">Simulateur couple</a>
   <a href="reservation.html" class="btn btn-ghost">Réserver un rendez-vous</a>
