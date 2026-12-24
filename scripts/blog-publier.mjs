@@ -45,12 +45,22 @@ await mkdir('blog', { recursive: true });
 // Pages des articles
 const modele = await readFile('scripts/modele-article.html', 'utf8');
 const attendus = new Set();
+// Image de l'article, dans l'ordre : photo choisie dans l'administration, photo libre
+// de droits de scripts/photos-blog.json, illustration de l'article, illustration de la rubrique.
+const photos = JSON.parse(await lire('scripts/photos-blog.json', '{"photos":[]}')).photos;
+for (const a of articles) {
+  const p = photos.find(x => x.article === a.id);
+  const choix = [
+    [a.image, p && p.fichier === a.image ? p.alt : a.imageAlt], [p?.fichier, p?.alt],
+    [`assets/blog/illus-${a.id}.webp`, ''], [`assets/blog/defaut-${a.theme}.webp`, ''], ['assets/blog/defaut-budget.webp', '']
+  ].find(([f]) => imageSure(f) && existsSync(f));
+  [a.image, a.imageAlt] = choix || ['', ''];
+}
 const enLigne = new Set(articles.map(a => a.id));
 // Un lien vers un article pas encore paru reste du simple texte ; il devient un lien à sa sortie.
 const liensSurs = h => h.replace(/<a href="blog\/([a-z0-9-]+)\.html">(.*?)<\/a>/g, (m, id, t) => enLigne.has(id) ? m : t);
 for (const a of articles) {
   const url = `${SITE}blog/${a.id}.html`;
-  if (a.image && !existsSync(a.image)) { console.log('Photo absente, article publié sans : ' + a.image); a.image = ''; }
   const ld = [ldArticle(a), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Accueil', SITE], ['Blog', SITE + 'blog.html'], [a.titre, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }]
     .map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   const valeurs = { TITRE: esc(titrePage(a)), DESCRIPTION: esc(metaDescription(a.description || a.enBref)), URL: url, IMAGE: SITE + (imageSure(a.image) || 'assets/og-aurya.png'), DATE: a.date.toISOString(), LD: ld, ARTICLE: liensSurs(articleHtml(a, voisins(a, articles))) };

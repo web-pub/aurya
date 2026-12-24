@@ -1,0 +1,38 @@
+# Aurya — photos libres de droits du blog (licence Unsplash, sans mention obligatoire).
+# Télécharge les photos listées dans scripts/photos-blog.json, en WebP 1200 x 630,
+# dans assets/blog/. Le site sert ses propres images : aucun appel à un tiers.
+name: Photos du blog
+
+on:
+  push:
+    paths: ['scripts/photos-blog.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger les photos manquantes
+        run: |
+          set -euo pipefail
+          mkdir -p assets/blog
+          jq -c '.photos[]' scripts/photos-blog.json | while read -r p; do
+            f=$(echo "$p" | jq -r .fichier); img=$(echo "$p" | jq -r .image)
+            [[ "$f" =~ ^assets/blog/[a-z0-9-]+\.webp$ ]] || { echo "Nom refusé : $f"; exit 1; }
+            [[ "$img" =~ ^photo-[0-9a-f-]+$ ]] || { echo "Image refusée : $img"; exit 1; }
+            if [ -s "$f" ]; then echo "Déjà là : $f"; continue; fi
+            curl -fsSL --max-time 60 -o "$f" "https://images.unsplash.com/${img}?w=1200&h=630&fit=crop&crop=entropy&q=75&fm=webp"
+            file "$f" | grep -qi 'Web/P' || { echo "Pas une image WebP : $f"; rm -f "$f"; exit 1; }
+            echo "Téléchargé : $f ($(stat -c %s "$f") octets)"
+          done
+      - name: Enregistrer
+        run: |
+          git config user.name "photos-blog"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/blog/*.webp 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Aucune nouvelle photo."; else git commit -m "Blog : photos libres de droit (Unsplash)" && git pull --rebase && git push; fi

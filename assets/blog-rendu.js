@@ -107,11 +107,12 @@ ${autres.map(o => `<a class="card article-carte" href="blog/${o.id}.html"><h3 cl
 }
 
 export function carteHtml(a) {
-  return `<a class="card article-carte" href="blog/${a.id}.html">
+  return `<a class="card article-carte${imageSure(a.image) ? ' avec-photo' : ''}" href="blog/${a.id}.html">
+  ${imageSure(a.image) ? `<img src="${imageSure(a.image)}" width="1200" height="630" alt="" loading="lazy"><div>` : '<div>'}
   <p class="article-serie">${esc(THEMES[a.theme] || 'Blog')} · <time datetime="${a.date.toISOString()}">${esc(dateFr(a.date))}</time></p>
   <h2 class="display">${ligne(a.titre)}</h2>
   <p>${ligne(a.enBref)}</p>
-</a>`;
+</div></a>`;
 }
 
 export function ldArticle(a) {
