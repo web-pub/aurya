@@ -1,11 +1,11 @@
 // ===================================================================
-// Projet : Aurya — Version V01-037
+// Projet : Aurya — Version V01-038
 // Onglet « Blog » de l'administration (règle fixe d'Hélène, ne pas retirer).
 // Deux sous-onglets : « Blog public » (visible sans connexion) et « Infos
 // membres » (réservé aux membres connectés). Les pages publiques sont refaites
 // par la tâche GitHub « Publication du blog » (dimanche 18 h 05, mercredi 17 h 35 et chaque matin).
 // ===================================================================
-import { esc, slugValide, THEMES, TITRE_MAX, META_MAX, SITE, texteGoogleBusiness } from './blog-rendu.js';
+import { esc, slugValide, THEMES, TITRE_MAX, META_MAX, imageSure, texteGoogleBusiness } from './blog-rendu.js';
 import { ARTICLES_DEPART } from './nouveaux-articles.js';
 
 let db, racine, zone, articles = null, infos = null, onglet = 'public', message = '';
@@ -101,10 +101,10 @@ async function ecrire(id, donnees) {
   articles = articles.filter(a => a.id !== id);
   if (donnees) articles.push({ ...donnees, id, date: donnees.datePublication });
 }
-const versDonnees = a => ({ titre: a.titre, titreSeo: a.titreSeo || '', description: a.description || '', enBref: a.enBref, theme: a.theme, contenu: a.contenu, datePublication: a.date, brouillon: !!a.brouillon });
+const versDonnees = a => ({ titre: a.titre, titreSeo: a.titreSeo || '', description: a.description || '', enBref: a.enBref, theme: a.theme, contenu: a.contenu, image: a.image || '', imageAlt: a.imageAlt || '', motsCles: a.motsCles || '', datePublication: a.date, brouillon: !!a.brouillon });
 
 async function ajouterDepart(liste) {
-  try { for (const a of liste) await ecrire(a.id, versDonnees({ ...a, date: depuisChamp(a.date), brouillon: true })); message = 'Articles ajoutés en brouillon, avec leur date. Relisez-les, puis touchez « Programmer ».'; }
+  try { for (const a of liste) await ecrire(a.id, versDonnees({ ...a, date: depuisChamp(a.date), brouillon: !a.enLigne })); message = 'Articles ajoutés. Les anciens conseils sont en ligne à leur date ; les nouveaux sont en brouillon, à relire puis à programmer.'; }
   catch (e) { echec('Ajout refusé', e); }
   listeArticles();
 }
@@ -138,7 +138,7 @@ function identifiant(titre) {
 }
 
 function editer(art) {
-  const a = art || { titre: '', theme: 'monde', enBref: '', contenu: '', brouillon: true, date: prochaineDate('monde') };
+  const a = art || { titre: '', theme: 'budget', enBref: '', contenu: '', brouillon: true, date: prochaineDate('budget') };
   const champ = (id, nom, v, max) => `<div class="field"><label for="ba-${id}">${nom}${max ? ` (${max} caractères maximum) <span class="blog-compteur" data-compte="${id}" data-max="${max}"></span>` : ''}</label>`;
   zone.innerHTML = `<button class="btn btn-ghost blog-petit" id="b-retour">Retour à la liste</button>
   <div class="card" style="margin-top:12px;display:grid;gap:12px;">
@@ -149,6 +149,10 @@ function editer(art) {
     ${champ('enBref', 'Introduction')}<textarea class="blog-champ" id="ba-enBref" rows="3">${esc(a.enBref)}</textarea></div>
     ${champ('date', 'Mise en ligne (heure belge)')}<input class="blog-champ" id="ba-date" type="datetime-local" value="${versChamp(a.date)}"></div>
     ${champ('theme', 'Thème')}<select class="blog-champ" id="ba-theme">${Object.entries(THEMES).map(([k, v]) => `<option value="${k}"${k === a.theme ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+    ${art ? '' : `${champ('adresse', 'Adresse de la page (facultatif, ex. budget-mensuel-2027)')}<input class="blog-champ" id="ba-adresse" autocapitalize="none"></div>`}
+    ${champ('motsCles', 'Mots-clés, séparés par des virgules')}<input class="blog-champ" id="ba-motsCles" value="${esc(a.motsCles)}"></div>
+    ${champ('image', 'Photo (ex. assets/blog/budget-mensuel-2027-aurya.webp)')}<input class="blog-champ" id="ba-image" autocapitalize="none" value="${esc(a.image)}"></div>
+    ${champ('imageAlt', 'Description de la photo, pour les personnes malvoyantes')}<input class="blog-champ" id="ba-imageAlt" value="${esc(a.imageAlt)}"></div>
     ${champ('contenu', 'Texte. Une ligne vide sépare deux paragraphes, « ## » fait un intertitre, « - » une liste, **deux étoiles** du gras')}<textarea class="blog-champ" id="ba-contenu" rows="20">${esc(a.contenu)}</textarea></div>
     <p class="compte-info erreur" id="ba-info" role="status" hidden></p>
     <div class="blog-actions"><button class="btn btn-primary" data-enregistrer="non">${art && !art.brouillon ? 'Enregistrer' : 'Programmer'}</button><button class="btn btn-ghost" data-enregistrer="oui">Garder en brouillon</button></div>
@@ -168,12 +172,14 @@ async function enregistrer(art, brouillon) {
   if (!v('date')) manque.push('la date est vide');
   if (v('titreSeo').length > TITRE_MAX) manque.push('le titre pour Google est trop long');
   if (v('description').length > META_MAX) manque.push('la description est trop longue');
+  if (v('image') && !imageSure(v('image'))) manque.push('la photo doit être du type assets/blog/nom.webp');
+  if (v('image') && !v('imageAlt')) manque.push('la description de la photo est vide');
   const info = t => { q('#ba-info').textContent = t; q('#ba-info').hidden = false; };
   if (manque.length) return info('À corriger : ' + manque.join(', ') + '.');
-  const id = art ? art.id : identifiant(v('titre'));
+  const id = art ? art.id : identifiant(v('adresse') || v('titre'));
   if (!slugValide(id)) return info('Ce titre ne donne pas une adresse de page valable.');
   const d = { brouillon, date: depuisChamp(v('date')) };
-  for (const k of ['titre', 'titreSeo', 'description', 'enBref', 'theme', 'contenu']) d[k] = v(k);
+  for (const k of ['titre', 'titreSeo', 'description', 'enBref', 'theme', 'contenu', 'image', 'imageAlt', 'motsCles']) d[k] = v(k);
   try { await ecrire(id, versDonnees(d)); message = brouillon ? 'Brouillon enregistré.' : 'Article enregistré.'; listeArticles(); }
   catch (e) { info('Enregistrement refusé (' + (e.code || 'erreur') + ').'); }
 }

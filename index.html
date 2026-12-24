@@ -2,57 +2,64 @@
 <html lang="fr-BE">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aurya : gérer son budget simplement</title>
-<meta name="description" content="Suivez vos revenus et dépenses, mensualisez vos charges annuelles et épargnez pour vos projets. Outil de budget personnel gratuit, en Belgique." />
+<title>Aurya : votre budget gratuit, mois par mois</title>
+<meta name="description" content="Divisez vos factures annuelles par 12 et voyez ce qu&#x27;il vous reste chaque mois. Outil de budget gratuit, sans publicité ni accès à votre banque." />
 <link rel="canonical" href="https://web-pub.github.io/aurya/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Aurya" />
 <meta property="og:locale" content="fr_BE" />
-<meta property="og:title" content="Aurya : gérer son budget simplement" />
-<meta property="og:description" content="Suivez vos revenus et dépenses, mensualisez vos charges annuelles et épargnez pour vos projets. Outil de budget personnel gratuit, en Belgique." />
+<meta property="og:title" content="Aurya : votre budget gratuit, mois par mois" />
+<meta property="og:description" content="Divisez vos factures annuelles par 12 et voyez ce qu&#x27;il vous reste chaque mois. Outil de budget gratuit, sans publicité ni accès à votre banque." />
 <meta property="og:url" content="https://web-pub.github.io/aurya/" />
 <meta property="og:image" content="https://web-pub.github.io/aurya/assets/og-aurya.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aurya","url":"https://web-pub.github.io/aurya/","inLanguage":"fr-BE","publisher":{"@type":"Person","name":"Hélène Laruelle"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=V01-037" />
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/aurya-shared.js?v=V01-037"></script>
+<link rel="stylesheet" href="assets/style.css?v=V01-038" />
 </head>
-<body>
+<body data-page="index">
   <div id="site-topbar-mount"></div>
-  <div class="hero">
-    <img class="wordmark" id="hero-logo" alt="Aurya" />
-    <p class="slogan" id="txt-slogan"></p>
-    <p class="pitch" id="txt-pitch"></p>
-    <div class="hero-cta">
-      <a href="connexion.html" class="btn btn-primary">Se connecter</a>
-      <a href="connexion.html#creer-compte" class="btn btn-ghost">Créer un compte</a>
+  <main>
+  <section class="hero"><div class="hero-dedans">
+    <div>
+      <svg class="piece" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#D9A63A"/><circle cx="24" cy="24" r="17" fill="none" stroke="#8A5E14" stroke-width="1.5"/><path d="M31 17a9 9 0 1 0 0 14M14 22h11M14 26h10" fill="none" stroke="#5C3E0C" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <h1>Fini les factures qui tombent au mauvais moment</h1>
+      <p class="pitch">Aurya divise vos factures annuelles par 12 et vous montre ce qu'il vous reste chaque mois. Assurance, précompte, taxe auto : la somme est prête quand la facture arrive.</p>
+      <div class="hero-cta">
+        <a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte gratuit</a>
+        <a href="simulateur-couple.html" class="btn btn-ghost">Essayer le simulateur couple</a>
+      </div>
+      <ul class="hero-preuves"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratuit</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans publicité</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans accès à votre banque</li></ul>
     </div>
-  </div>
+    <figure class="apercu">
+      <picture><source media="(max-width:860px)" srcset="assets/apercu-aurya-mobile.webp" width="780" height="1240" /><img src="assets/apercu-aurya.webp" width="1200" height="1000" alt="L'espace membre d'Aurya : revenus, dépenses et solde prévus par mois, et montant à mettre de côté pour les factures annuelles" /></picture>
+      <figcaption>L'espace membre, avec un budget d'exemple</figcaption>
+    </figure>
+  </div></section>
 
-  <div class="features">
-    <div class="feature-card">
-      <div class="feature-icon" id="f1-icon"></div>
-      <h3 id="f1-titre"></h3>
-      <p id="f1-texte"></p>
+  <section class="accueil-section">
+    <h2>1 800 € de factures par an, ou 150 € par mois ?</h2>
+    <p>C'est le même argent. Mais 150 € se prévoient, alors qu'une facture de 900 € peut vider un compte.</p>
+    <div class="card douzieme">
+      <ul><li><span>Précompte immobilier</span><strong>900 €</strong></li><li><span>Assurance auto</span><strong>600 €</strong></li><li><span>Taxe de circulation</span><strong>300 €</strong></li></ul>
+      <div class="divise">÷ 12</div>
+      <div class="resultat"><strong>150 €</strong>à mettre de côté par mois</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon" id="f2-icon"></div>
-      <h3 id="f2-titre"></h3>
-      <p id="f2-texte"></p>
+    <p style="font-size:13px;">Montants d'exemple. Aurya fait le calcul avec les vôtres.</p>
+  </section>
+
+  <section class="accueil-section">
+    <h2>Ce que vous faites avec Aurya</h2>
+    <p>Une dizaine de lignes suffisent pour commencer.</p>
+    <div class="features" style="padding:0 0 24px;">
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Encoder votre budget</h3><p>Choisissez vos postes dans une liste de plus de 60 (loyer, crèche, mutuelle, animaux…) et indiquez vos montants.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div><h3>Voir ce qu'il vous reste</h3><p>Comparez le prévu et le réel, mois par mois, et repérez le poste qui dépasse.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Épargner pour un projet</h3><p>Fixez un objectif, vacances ou nouvelle voiture, et suivez ce que vous mettez vraiment de côté.</p></div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon" id="f3-icon"></div>
-      <h3 id="f3-titre"></h3>
-      <p id="f3-texte"></p>
-    </div>
-  </div>
+    <div class="card article-appel"><p>Votre premier budget peut être prêt ce soir.</p><a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte gratuit</a> <a href="blog.html" class="btn btn-ghost">Lire le blog</a></div>
+  </section>
+  </main>
 
   <footer class="legal-footer">
     <div class="legal-links" id="legal-links-mount"></div>
@@ -62,48 +69,8 @@
       <p>Contenu sous la responsabilité de Hélène Laruelle</p>
     </div>
   </footer>
-  <div class="hl-badge-wrap" id="hl-badge"></div>
-
-<script>
-document.getElementById("hero-logo").src = LOGO_WORDMARK;
-document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("index");
-document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
-document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("legal-links-mount").innerHTML = renderLegalLinks();
-
-/* Contenu par défaut (utilisé tant que rien n'a été personnalisé depuis
-   l'onglet "Contenu du site" de l'espace admin, ou si Firebase n'est pas
-   encore configuré) — jamais codé en dur ailleurs que cette valeur de repli. */
-const DEFAULT_CONTENT = {
-  slogan: "« Chaque euro trouve sa place. »",
-  pitch: "Aurya transforme le budget en un espace doux et clair, où chaque décision devient plus simple. Une lumière dans le quotidien : suivi des revenus et dépenses, mensualisation des charges annuelles, projets d'épargne personnalisés, et un accompagnement personnalisé si tu le souhaites.",
-  f1_titre: "Postes complets", f1_texte: "Une bibliothèque de plus de 60 postes courants (logement, enfants, animaux, épargne...), en mensuel ou en annuel, convertis automatiquement.",
-  f2_titre: "Projets d'épargne", f2_texte: "Fixe-toi un objectif (voyage, cadeau, imprévu...) et suis ce que tu arrives réellement à mettre de côté chaque mois.",
-  f3_titre: "Accompagnement", f3_texte: "Si tu le souhaites, discute directement avec Hélène pour obtenir des conseils personnalisés sur ton budget.",
-};
-
-function applyContent(c){
-  document.getElementById("txt-slogan").textContent = c.slogan;
-  document.getElementById("txt-pitch").textContent = c.pitch;
-  document.getElementById("f1-titre").textContent = c.f1_titre;
-  document.getElementById("f1-texte").textContent = c.f1_texte;
-  document.getElementById("f2-titre").textContent = c.f2_titre;
-  document.getElementById("f2-texte").textContent = c.f2_texte;
-  document.getElementById("f3-titre").textContent = c.f3_titre;
-  document.getElementById("f3-texte").textContent = c.f3_texte;
-}
-
-// Icônes fixes (identité visuelle de la marque, non éditables — cohérence "site pro")
-document.getElementById("f1-icon").innerHTML = ICONS.chart;
-document.getElementById("f2-icon").innerHTML = ICONS.target;
-document.getElementById("f3-icon").innerHTML = ICONS.chat;
-
-applyContent(DEFAULT_CONTENT);
-if(initFirebaseApp()){
-  firebase.firestore().collection("siteContent").doc("public").get()
-    .then(snap => { if(snap.exists) applyContent({ ...DEFAULT_CONTENT, ...snap.data() }); })
-    .catch(()=>{ /* silencieux : on garde le contenu par défaut */ });
-}
-</script>
+  <div class="hl-badge-wrap"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" title="Un site d'Hélène Laruelle, Hexelya"><img class="hl-logo" src="assets/hl-logo.png" alt="HL" width="50" height="50" /></a></div>
+<script src="assets/aurya-shared.js?v=V01-038"></script>
+<script src="assets/page-publique.js?v=V01-038"></script>
 </body>
 </html>

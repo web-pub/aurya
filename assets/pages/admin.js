@@ -1,0 +1,1197 @@
+/* Projet : Aurya — Version V01-038. Script de la page admin.html */
+/* ---------------------------------- STATE ---------------------------------- */
+let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false;
+let appStage = "loading"; // loading | denied | app
+let adminTab = "membres"; // membres | demandes | motsdepasse | ajouter
+
+let membersList = null;       // [{uid, profile, items, projects, actuals, archived}]
+let selectedMember = null;    // membre sélectionné pour le détail
+let editingProfile = false;
+let showArchivedMembers = false;
+
+let demandesList = null;
+let creatingFrom = null;      // demande en cours de traitement -> {id, nom, prenom, email, gsm}
+let demandeExpandedId = null; // demande traitée actuellement dépliée pour revoir ses infos
+
+let reservationsList = null;
+let messagesList = null;
+let livreOrList = null;
+let conseilsList = null;
+let editingConseilId = null; // null = pas d'édition en cours, "new" = formulaire d'ajout ouvert
+
+let chatMessages = null;      // conversation du membre sélectionné
+
+function goToLogin(){ window.location.href = "connexion.html"; }
+
+/* ---------------------------------- INIT / AUTH GUARD ---------------------------------- */
+async function loadAll(){
+  if(!initFirebaseApp()){
+    document.getElementById("app").innerHTML = `<div class="center-screen"><p class="muted">Configuration Firebase manquante (assets/aurya-shared.js).</p></div>`;
+    return;
+  }
+  fbAuth = firebase.auth();
+  fbDb = firebase.firestore();
+  fbAuth.onAuthStateChanged(async (user)=>{
+    if(!user){ goToLogin(); return; }
+    currentUser = user;
+    try{
+      const snap = await fbDb.collection("admins").doc(user.uid).get();
+      isAdmin = snap.exists;
+    }catch(e){ isAdmin = false; }
+    appStage = isAdmin ? "app" : "denied";
+    render();
+  });
+}
+function logout(){ fbAuth.signOut().then(goToLogin); }
+
+/* ---------------------------------- RENDER ROOT ---------------------------------- */
+function render(){
+  const app = document.getElementById("app");
+  if(appStage === "loading"){
+    app.innerHTML = "";
+    return;
+  }
+  if(appStage === "denied"){
+    app.innerHTML = `
+    <div class="center-screen">
+      <div class="card" style="max-width:420px;text-align:center;">
+        <div style="font-size:32px;margin-bottom:10px;"></div>
+        <h2 class="display" style="font-size:18px;margin-bottom:10px;">Accès réservé</h2>
+        <p class="muted" style="font-size:14px;">Cette page est réservée à l'administratrice d'Aurya.</p>
+        <div style="height:14px;"></div>
+        <a href="app.html" class="btn btn-primary">← Retour à mon espace</a>
+      </div>
+    </div>`;
+    return;
+  }
+  app.innerHTML = renderShell();
+  attachShellListeners();
+}
+
+/* ---------------------------------- SHELL ---------------------------------- */
+function renderShell(){
+  const tabs = [
+    {id:"membres", label:"Membres"},
+    {id:"demandes", label:"Demandes"},
+    {id:"reservations", label:"Réservations"},
+    {id:"messages", label:"Messages"},
+    {id:"livreor", label:"Livre d'or"},
+    {id:"blog", label:"Blog"},
+    {id:"conseils", label:"Conseils"},
+    {id:"motsdepasse", label:"Mots de passe"},
+    {id:"ajouter", label:"Ajouter un membre"},
+    {id:"contenu", label:"Contenu du site"},
+  ];
+  let content = "";
+  if(adminTab==="membres") content = renderMembres();
+  else if(adminTab==="demandes") content = renderDemandes();
+  else if(adminTab==="reservations") content = renderReservations();
+  else if(adminTab==="messages") content = renderMessages();
+  else if(adminTab==="livreor") content = renderLivreOr();
+  else if(adminTab==="blog") content = `<div id="blog-admin"></div>`;
+  else if(adminTab==="conseils") content = renderConseilsAdmin();
+  else if(adminTab==="motsdepasse") content = renderMotsDePasse();
+  else if(adminTab==="ajouter") content = renderAjouterMembre();
+  else if(adminTab==="contenu") content = renderContenuSite();
+
+  return `
+  <div class="wrap">
+    <div class="app-header">
+      <div class="brand">
+        <img src="${LOGO_WORDMARK}" alt="Aurya" />
+        <span class="brand-slogan">Chaque euro trouve sa place.</span>
+        <div class="status-row">
+          <span class="status-badge">Admin</span>
+          <span class="version-tag">V01-038</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a href="app.html" class="home-icon-btn" title="Mon espace membre">${ICONS.user}</a>
+        <button class="home-icon-btn" id="btn-logout" title="Se déconnecter">${ICONS.logout}</button>
+        <a href="index.html" class="home-icon-btn" title="Accueil du site">${ICONS.home}</a>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      ${tabs.map(t=>`<button class="admin-tab-btn ${adminTab===t.id?'active':''}" data-admintab="${t.id}">${t.label}</button>`).join("")}
+    </div>
+
+    ${content}
+
+    <footer class="legal-footer">
+      <div class="legal-links">${renderLegalLinks()}</div>
+      <div class="copyright-block">
+        <p>© ${new Date().getFullYear()} Hélène Laruelle — Tous droits réservés. Toute copie du site ou de son code est interdite.</p>
+        <p>Site développé par Hélène Laruelle.</p>
+        <p>Contenu sous la responsabilité de Hélène Laruelle</p>
+      </div>
+    </footer>
+  </div>`;
+}
+function attachShellListeners(){
+  document.getElementById("btn-logout").addEventListener("click", logout);
+  document.querySelectorAll("[data-admintab]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      adminTab = btn.dataset.admintab;
+      selectedMember = null; chatMessages = null;
+      render();
+    });
+  });
+  if(adminTab==="membres") attachMembresListeners();
+  if(adminTab==="demandes") attachDemandesListeners();
+  if(adminTab==="reservations") attachReservationsListeners();
+  if(adminTab==="messages") attachMessagesListeners();
+  if(adminTab==="livreor") attachLivreOrListeners();
+  if(adminTab==="blog") window.auryaBlogAdmin(document.getElementById("blog-admin"), fbDb);
+  if(adminTab==="conseils") attachConseilsAdminListeners();
+  if(adminTab==="motsdepasse") attachMotsDePasseListeners();
+  if(adminTab==="ajouter") attachAjouterMembreListeners();
+  if(adminTab==="contenu") attachContenuSiteListeners();
+}
+
+/* ---------------------------------- MEMBRES ---------------------------------- */
+/* Passage unique de l'ancien rangement au nouveau : fiches sans montant et coffre séparé.
+   Une fois les règles définitives en place, cette lecture est refusée et ne fait plus rien. */
+async function migrerFiches(){
+  let snap; try{ snap = await fbDb.collection("auryaUsers").get(); }catch(e){ return; }
+  const docs = []; snap.forEach(d=> docs.push({ id:d.id, ...d.data() }));
+  for(const d of docs){
+    const p = d.profile || {}, ref = fbDb.collection("membres_fiches").doc(d.id);
+    try{
+      if(!(await ref.get()).exists) await ref.set({ prenom:String(p.prenom||""), email:String(p.email||""), consentementAdmin:!!p.consentementAdmin, suppressionDemandee:!!p.suppressionDemandee, derniereConnexion:String(p.derniereConnexion||""), archived:!!d.archived });
+      if(p._pwdPlain){
+        await fbDb.collection("mots_de_passe").doc(d.id).set({ identifiant:String(p.email||p.prenom||""), mdp:String(p._pwdPlain), majLe:String(p.pwdChangedAt||"") });
+        await fbDb.collection("auryaUsers").doc(d.id).update({ "profile._pwdPlain": firebase.firestore.FieldValue.delete() });
+      }
+    }catch(e){ console.error("Migration", d.id, e.code || e); }
+  }
+}
+async function loadMembers(){
+  membersList = "loading"; render();
+  try{
+    await migrerFiches();
+    // Les fiches n'ont aucun montant ; le budget n'est lu que pour les membres qui l'autorisent.
+    const [fiches, partages] = await Promise.all([
+      fbDb.collection("membres_fiches").get(),
+      fbDb.collection("auryaUsers").where("profile.consentementAdmin","==",true).get(),
+    ]);
+    const objets = x => Array.isArray(x) ? x.filter(o=> o && typeof o==="object") : []; // écrit par le membre : jamais de confiance
+    const budgets = {};
+    partages.forEach(doc=>{ const d = doc.data(); if(d.profile && d.profile.consentementAdmin === true) budgets[doc.id] = d; });
+    const list = [];
+    fiches.forEach(doc=>{
+      const f = doc.data(), d = budgets[doc.id];
+      list.push({ uid: doc.id, partage: !!d, archived: !!f.archived,
+        profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
+        items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
+    });
+    membersList = list;
+  }catch(e){ console.error(e); membersList = []; }
+  render();
+}
+
+function formatDerniereConnexion(iso){
+  if(!iso) return "Jamais connecté(e)";
+  const d = new Date(iso);
+  if(isNaN(d)) return "Jamais connecté(e)";
+  return "Dernière connexion : " + d.toLocaleString('fr-BE', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+function renderAnniversairesBlock(){
+  const upcoming = [];
+  membersList.forEach(m=>{
+    const bi = birthdayInfo(m.profile.naissance);
+    if(bi && bi.daysUntil<=30) upcoming.push({ nom:m.profile.prenom||"(sans prénom)", type:"membre", daysUntil:bi.daysUntil, age:bi.nextAge });
+  });
+  if(upcoming.length===0) return "";
+  upcoming.sort((a,b)=>a.daysUntil-b.daysUntil);
+  return `
+  <div class="card dashed" style="margin-bottom:16px;">
+    <h3 class="display" style="font-size:15px;margin-bottom:10px;">Anniversaires à venir (30 jours)</h3>
+    ${upcoming.map(u=>`
+      <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:13px;">${esc(u.nom)}</span>
+        <span class="muted-dark" style="font-size:12px;">${u.daysUntil===0? "aujourd'hui" : `dans ${u.daysUntil} jour${u.daysUntil>1?'s':''}`} — ${u.age} ans</span>
+      </div>`).join("")}
+  </div>`;
+}
+
+function renderSuppressionsBlock(){
+  const demandeurs = membersList.filter(m=>m.profile.suppressionDemandee);
+  if(demandeurs.length===0) return "";
+  return `
+  <div class="card dashed" style="margin-bottom:16px;border-color:var(--coral-soft);">
+    <h3 class="display" style="font-size:15px;margin-bottom:10px;">Demandes de suppression de compte (${demandeurs.length})</h3>
+    ${demandeurs.map(m=>`
+      <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:13px;">${esc(m.profile.prenom||"(sans prénom)")} <span class="muted-dark">— ${esc(m.profile.email||"")}</span></span>
+        <button class="btn btn-ghost" data-valider-suppression="${m.uid}" style="color:var(--coral-soft);">Valider la suppression</button>
+      </div>`).join("")}
+  </div>`;
+}
+
+function renderMembres(){
+  if(selectedMember) return renderMemberDetail(selectedMember);
+  if(membersList === null || membersList === "loading"){
+    return "";
+  }
+  if(membersList.length === 0){
+    return `<div class="card"><p class="muted-dark" style="text-align:center;">Aucun membre pour l'instant. Allez dans « Ajouter un membre ».</p></div>`;
+  }
+  const archives = membersList.filter(m=>m.archived);
+  const actifs = membersList.filter(m=>!m.archived);
+  const visibles = showArchivedMembers ? membersList : actifs;
+
+  const toggleRow = `
+    <div class="row" style="justify-content:flex-end;margin-bottom:12px;">
+      <button class="btn btn-ghost" id="btn-toggle-archived" style="font-size:12px;padding:6px 12px;">${showArchivedMembers? 'Masquer les archivés' : `Voir aussi les membres archivés (${archives.length})`}</button>
+    </div>`;
+
+  return renderAnniversairesBlock() + renderSuppressionsBlock() + (archives.length>0? toggleRow : "") + visibles.map(m=>{
+    const t = computeTotalsFor(m.items, m.projects);
+    const consent = m.profile.consentementAdmin;
+    return `
+    <div class="member-row" data-select-member="${m.uid}" style="${m.archived?'opacity:.55;':''}">
+      <div>
+        <strong>${esc(m.profile.prenom||"(sans prénom)")}</strong>${m.archived? ' <span class="muted-dark">(archivé)</span>' : ''}${m.profile.suppressionDemandee? ' <span style="color:var(--coral-soft);">(suppression demandée)</span>' : ''}
+        <span class="muted-dark" style="font-size:12px;margin-left:8px;">${esc(m.profile.email||"")}</span>
+        <p class="muted-dark" style="font-size:11px;margin:2px 0 0;">${formatDerniereConnexion(m.profile.derniereConnexion)}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        ${!m.partage? "" : `<span style="font-size:13px;font-weight:700;color:${t.prevSolde>=0?'var(--green)':'var(--coral)'};">${t.prevSolde>=0?'+':''}${fmt(t.prevSolde)}/mois</span>`}
+        <span class="${consent?'consent-yes':'consent-no'}" style="font-size:12px;">${consent? 'Conseil autorisé' : 'Budget privé'}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function computeTotalsFor(srcItems, srcProjects){
+  const prevRevenu = srcItems.filter(i=>i.type==="revenu" && itemEstActif(i)).reduce((s,i)=>s+monthlyEquivalent(i),0);
+  const prevDepenseItems = srcItems.filter(i=>i.type==="depense" && itemEstActif(i)).reduce((s,i)=>s+monthlyEquivalent(i),0);
+  const prevEpargneProjets = srcProjects.reduce((s,p)=> p.termine? s : s+(Number(p.suggestionMensuelle)||0), 0);
+  const prevDepenseTotal = prevDepenseItems + prevEpargneProjets;
+  return { prevRevenu, prevDepenseTotal, prevSolde: prevRevenu-prevDepenseTotal };
+}
+
+function renderMemberDetail(m){
+  const t = computeTotalsFor(m.items, m.projects);
+  const canEdit = !!m.profile.consentementAdmin;
+  return `
+    <button class="btn btn-ghost" id="btn-back-members" style="margin-bottom:16px;">← Retour à la liste</button>
+    <button class="btn btn-ghost" id="btn-toggle-archive-member" style="margin-bottom:16px;margin-left:8px;">${m.archived? 'Désarchiver ce membre' : 'Archiver ce membre'}</button>
+
+    <div class="card" style="background:linear-gradient(135deg, var(--card-light), var(--card));margin-bottom:16px;">
+      <h2 class="display" style="font-size:20px;">${esc(m.profile.prenom||"(sans prénom)")}</h2>
+      <p class="muted-dark" style="font-size:13px;">${esc(m.profile.email||"")}</p>
+      <p class="muted" style="font-size:13px;margin-top:6px;">
+        ${m.profile.situation==="couple"? `En couple · ${Number(m.profile.nombreRevenus)||1} revenu${(Number(m.profile.nombreRevenus)||1)>1?'s':''}` : "Célibataire"}
+        ${m.profile.aEnfants? ` · ${(Array.isArray(m.profile.enfants)?m.profile.enfants.length:0)} enfant${((Array.isArray(m.profile.enfants)?m.profile.enfants.length:0))>1?'s':''}` : ""}
+      </p>
+      ${m.profile.aEnfants && Array.isArray(m.profile.enfants) && m.profile.enfants.length>0 ? `
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+        ${m.profile.enfants.map(e=>{
+          const an = Number(e.annee || String(e.naissance||'').slice(0,4));
+          return `<span class="pill" style="background:var(--bg-deep);color:var(--muted);border:1px solid var(--card-lighter);">${an? (new Date().getFullYear()-an)+' ans environ · ' : ''}${esc(e.niveauEtude||'')}</span>`;
+        }).join("")}
+      </div>` : ""}
+      <p style="margin-top:10px;">
+        <span class="${canEdit?'consent-yes':'consent-no'}" style="font-size:13px;font-weight:600;">
+          ${canEdit? "Ce membre autorise la modification de ses informations" : "Budget privé : ce membre n'a pas autorisé la consultation"}
+        </span>
+      </p>
+    </div>
+
+    ${!m.partage? "" : `<div class="grid3" style="margin-bottom:16px;">
+      <div class="card"><div class="muted" style="font-size:12px;font-weight:700;">REVENUS / MOIS</div><p class="stat-value">${fmt(t.prevRevenu)}</p></div>
+      <div class="card"><div class="muted" style="font-size:12px;font-weight:700;">DÉPENSES / MOIS</div><p class="stat-value">${fmt(t.prevDepenseTotal)}</p></div>
+      <div class="card" style="background:${t.prevSolde>=0?'rgba(111,207,151,0.12)':'rgba(233,106,86,0.12)'};border:1px solid ${t.prevSolde>=0?'var(--green)':'var(--coral)'};">
+        <div class="muted" style="font-size:12px;font-weight:700;">SOLDE / MOIS</div><p class="stat-value">${t.prevSolde>=0?'+':''}${fmt(t.prevSolde)}</p>
+      </div>
+    </div>
+
+    ${canEdit ? `
+    <div class="card" style="margin-bottom:16px;">
+      <h3 class="display" style="font-size:16px;margin-bottom:10px;">Modifier le profil</h3>
+      <div class="field"><span>Prénom</span><input id="edit-prenom" value="${esc(m.profile.prenom||'')}" /></div>
+      <div style="height:10px;"></div>
+      <div class="field"><span>Date de naissance</span><input id="edit-naissance" type="date" value="${esc(m.profile.naissance||'')}" /></div>
+      <div style="height:12px;"></div>
+      <button class="btn btn-primary" id="btn-save-member">Enregistrer les modifications</button>
+      <p id="edit-feedback" class="muted-dark" style="font-size:12px;margin-top:8px;"></p>
+    </div>` : ""}
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="between" style="margin-bottom:10px;"><h3 class="display" style="font-size:16px;">Postes (${m.items.length})</h3>${canEdit? `<span class="muted-dark" style="font-size:11px;">Cliquez sur la corbeille pour supprimer un poste</span>`:''}</div>
+      ${m.items.length===0? `<p class="muted-dark" style="font-size:13px;">Aucun poste encodé.</p>` :
+        m.items.map(i=>`
+        <div class="list-row">
+          <div><p style="margin:0;font-weight:500;">${esc(i.nom)} <span class="muted-dark" style="font-weight:400;">· ${esc(i.categorie)}</span></p></div>
+          <div class="row">
+            <span style="color:${i.type==='revenu'?'var(--green)':'var(--coral-soft)'};font-weight:600;">${fmtPrecise(monthlyEquivalent(i))}/mois</span>
+            ${canEdit? `<button class="icon-btn" data-delete-item="${esc(i.id)}">${ICONS.trash}</button>` : ""}
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 class="display" style="font-size:16px;margin-bottom:10px;">Projets (${m.projects.length})</h3>
+      ${m.projects.length===0? `<p class="muted-dark" style="font-size:13px;">Aucun projet en cours.</p>` :
+        m.projects.map(p=>{
+          const total = Object.values(p.historique||{}).reduce((s,v)=>s+Number(v),0);
+          const pct = Math.min(100, Math.round((total/p.objectif)*100));
+          return `<div class="list-row" style="display:block;">
+            <div class="between"><span style="font-weight:500;">${esc(p.nom)}</span><span class="muted-dark" style="font-size:12px;">${fmt(total)} / ${fmt(p.objectif)}</span></div>
+            <div class="progress-track" style="margin:8px 0 0;height:8px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>`;
+        }).join("")}
+    </div>
+
+    `}
+    <div class="card">
+      <h3 class="display" style="font-size:16px;margin-bottom:10px;">Conversation</h3>
+      <div class="chat-thread" id="chat-thread">
+        ${chatMessages===null? "" :
+          (chatMessages.length===0? `<p class="muted-dark" style="text-align:center;margin:0;">Aucun message pour l'instant.</p>` :
+          chatMessages.map(msg=>{
+            const isMine = msg.senderId === currentUser.uid;
+            return `
+            <div class="chat-msg ${isMine? 'from-admin':'from-user'}">
+              <div>${esc(msg.text)}</div>
+              <div class="meta">${isMine?'Vous':'Membre'} · ${msg.ts? new Date(msg.ts).toLocaleString('fr-BE'):''}</div>
+            </div>`;
+          }).join(""))}
+      </div>
+      <div class="chat-input-row">
+        <input id="chat-input" placeholder="Répondre au membre..." maxlength="2000" />
+        <button class="btn btn-primary" id="chat-send">Envoyer</button>
+      </div>
+    </div>
+  `;
+}
+
+async function loadMemberChat(uid){
+  // Pas de render() ici : il rappelait cette fonction sans fin
+  try{
+    const snap = await fbDb.collection("chats").doc(uid).collection("messages").orderBy("ts","asc").get();
+    chatMessages = [];
+    snap.forEach(doc=> chatMessages.push(doc.data()));
+  }catch(e){ chatMessages = []; }
+  render();
+}
+
+function attachMembresListeners(){
+  if(selectedMember){
+    document.getElementById("btn-back-members").addEventListener("click", ()=>{ selectedMember=null; chatMessages=null; render(); });
+    document.getElementById("btn-toggle-archive-member").addEventListener("click", async ()=>{
+      const nouveauStatut = !selectedMember.archived;
+      await fbDb.collection("membres_fiches").doc(selectedMember.uid).update({ archived: nouveauStatut }).catch(e=>console.error(e));
+      selectedMember = { ...selectedMember, archived: nouveauStatut };
+      membersList = membersList.map(m=> m.uid===selectedMember.uid? {...m, archived: nouveauStatut} : m);
+      render();
+    });
+
+    if(chatMessages === null) loadMemberChat(selectedMember.uid);
+    const threadEl = document.getElementById("chat-thread");
+    if(threadEl) threadEl.scrollTop = threadEl.scrollHeight;
+    const chatInput = document.getElementById("chat-input");
+    const chatSend = document.getElementById("chat-send");
+    function sendReply(){
+      const text = chatInput.value.trim();
+      if(!text) return;
+      const msg = { senderId: currentUser.uid, text, ts:new Date().toISOString() };
+      chatMessages = [...(chatMessages||[]), msg];
+      fbDb.collection("chats").doc(selectedMember.uid).collection("messages").add(msg)
+        .catch(e=>console.error(e));
+      chatInput.value = "";
+      render();
+    }
+    if(chatSend){
+      chatSend.addEventListener("click", sendReply);
+      chatInput.addEventListener("keydown", (e)=>{ if(e.key==="Enter") sendReply(); });
+    }
+
+    const saveBtn = document.getElementById("btn-save-member");
+    if(saveBtn){
+      saveBtn.addEventListener("click", async ()=>{
+        const feedback = document.getElementById("edit-feedback");
+        const newProfile = { ...selectedMember.profile,
+          prenom: document.getElementById("edit-prenom").value.trim() || selectedMember.profile.prenom,
+          naissance: document.getElementById("edit-naissance").value,
+        };
+        try{
+          await fbDb.collection("auryaUsers").doc(selectedMember.uid).set({ profile:newProfile }, { merge:true });
+          selectedMember.profile = newProfile;
+          feedback.textContent = "Modifications enregistrées.";
+          feedback.style.color = "var(--green)";
+        }catch(e){
+          feedback.textContent = "Impossible d'enregistrer (vérifiez que le membre a bien autorisé la modification).";
+          feedback.style.color = "var(--coral-soft)";
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-delete-item]").forEach(btn=>{
+      btn.addEventListener("click", async ()=>{
+        const newItems = selectedMember.items.filter(i=>i.id!==btn.dataset.deleteItem);
+        try{
+          await fbDb.collection("auryaUsers").doc(selectedMember.uid).set({ items:newItems }, { merge:true });
+          selectedMember.items = newItems;
+          render();
+        }catch(e){ console.error(e); }
+      });
+    });
+    return;
+  }
+
+  if(membersList === null){ loadMembers(); return; }
+  document.querySelectorAll("[data-valider-suppression]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const uid = btn.dataset.validerSuppression;
+      const m = membersList.find(x=>x.uid===uid);
+      if(!m) return;
+      if(!confirm(`Supprimer définitivement le compte de ${m.profile.prenom||"ce membre"} ? Cette action est irréversible.`)) return;
+      btn.disabled = true; btn.textContent = "Suppression...";
+      let accesSupprime = false;
+      try{ // possible seulement si le coffre connaît encore le mot de passe
+        const c = await fbDb.collection("mots_de_passe").doc(uid).get();
+        if(c.exists){
+          const secondaryAuth = getSecondaryFirebaseApp().auth();
+          const cred = await secondaryAuth.signInWithEmailAndPassword(loginToEmail(c.data().identifiant), c.data().mdp);
+          if(cred.user.uid === uid){ await cred.user.delete(); accesSupprime = true; }
+          await secondaryAuth.signOut();
+        }
+      }catch(e){ console.error(e); }
+      try{
+        const msgs = await fbDb.collection("chats").doc(uid).collection("messages").get(), refs = [];
+        msgs.forEach(d=> refs.push(d.ref));
+        for(const r of refs) await r.delete();
+        await fbDb.collection("mots_de_passe").doc(uid).delete();
+        await fbDb.collection("auryaUsers").doc(uid).delete();
+        await fbDb.collection("membres_fiches").doc(uid).delete();
+        if(!accesSupprime) alert("Données supprimées. L'accès (e-mail et mot de passe) reste à supprimer dans la console Firebase, onglet Authentication.");
+        membersList = membersList.filter(x=>x.uid!==uid);
+        render();
+      }catch(e){
+        console.error(e);
+        alert("Erreur lors de la suppression. Réessayez ou vérifiez les règles Firestore.");
+        btn.disabled = false; btn.textContent = "Valider la suppression";
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-select-member]").forEach(row=>{
+    row.addEventListener("click", ()=>{
+      selectedMember = membersList.find(m=>m.uid===row.dataset.selectMember) || null;
+      chatMessages = null;
+      render();
+    });
+  });
+  const toggleArchived = document.getElementById("btn-toggle-archived");
+  if(toggleArchived) toggleArchived.addEventListener("click", ()=>{ showArchivedMembers = !showArchivedMembers; render(); });
+}
+
+/* ---------------------------------- CONSERVATION : 12 mois après réception, une fois traité ---------------------------------- */
+function aPurger(liste){
+  const limite = new Date(); limite.setFullYear(limite.getFullYear()-1);
+  return Array.isArray(liste) ? liste.filter(x=> /^trait/.test(x.statut||"") && x.creeLe && new Date(x.creeLe) < limite) : [];
+}
+function blocPurge(liste, collection){
+  const n = aPurger(liste).length;
+  return n ? `<div class="card dashed between"><span style="font-size:14px;">${n} élément${n>1?"s":""} traité${n>1?"s":""} de plus de 12 mois, à effacer (RGPD).</span><button class="btn btn-ghost" data-purge="${collection}">Effacer</button></div>` : "";
+}
+document.addEventListener("click", async (ev)=>{
+  const b = ev.target.closest("[data-purge]"); if(!b) return;
+  const col = b.dataset.purge, liste = aPurger({ demandes:demandesList, reservations:reservationsList, contacts:messagesList }[col]);
+  if(!confirm(`Effacer définitivement ${liste.length} élément(s) ?`)) return;
+  try{ for(const x of liste) await fbDb.collection(col).doc(x.id).delete(); }catch(e){ console.error(e); alert("Suppression incomplète. Réessayez."); }
+  if(col==="demandes") demandesList = null; else if(col==="reservations") reservationsList = null; else messagesList = null;
+  render();
+});
+
+/* ---------------------------------- DEMANDES ---------------------------------- */
+async function loadDemandes(){
+  demandesList = "loading"; render();
+  try{
+    const snap = await fbDb.collection("demandes").orderBy("creeLe","desc").get();
+    const list = [];
+    snap.forEach(doc=> list.push({ id: doc.id, ...doc.data() }));
+    demandesList = list;
+    // Nettoyage sécurité : un mot de passe souhaité ne doit pas rester en clair une fois la demande traitée
+    list.filter(d=>d.statut==="traitee" && d.mdpSouhaite).forEach(d=>{
+      fbDb.collection("demandes").doc(d.id).update({ mdpSouhaite: firebase.firestore.FieldValue.delete() }).catch(()=>{});
+      delete d.mdpSouhaite;
+    });
+  }catch(e){ console.error(e); demandesList = []; }
+  render();
+}
+
+function renderDemandes(){
+  if(creatingFrom) return renderCreationDepuisDemande(creatingFrom);
+  if(demandesList === null || demandesList === "loading"){
+    return "";
+  }
+  const nouvelles = demandesList.filter(d=>d.statut!=="traitee");
+  const traitees = demandesList.filter(d=>d.statut==="traitee");
+  return `
+    ${blocPurge(demandesList,"demandes")}<h3 class="display" style="font-size:16px;margin-bottom:10px;">Nouvelles demandes (${nouvelles.length})</h3>
+    ${nouvelles.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucune nouvelle demande.</p></div>` :
+      nouvelles.map(d=>`
+      <div class="card" style="margin-bottom:10px;">
+        <div class="between">
+          <div>
+            <strong>${esc(d.prenom)} ${esc(d.nom)}</strong>
+            <p class="muted-dark" style="font-size:12px;margin:2px 0 0;"><a href="mailto:${esc(d.email)}">${esc(d.email)}</a> · <a href="tel:${esc(d.gsm)}">${esc(d.gsm)}</a>${d.naissance? ` · né(e) le ${esc(d.naissance)}` : ""}</p>
+            ${d.motivation? `<p style="font-size:13px;margin:8px 0 0;color:var(--muted);"><span class="muted-dark">Pourquoi :</span> ${esc(d.motivation)}</p>` : ""}
+            ${d.identifiantSouhaite || d.mdpSouhaite? `<p class="muted-dark" style="font-size:12px;margin:8px 0 0;">Souhaite : ${d.identifiantSouhaite? `identifiant "${esc(d.identifiantSouhaite)}"` : ""}${d.identifiantSouhaite && d.mdpSouhaite? " · " : ""}${d.mdpSouhaite? `mot de passe "${esc(d.mdpSouhaite)}"` : ""}</p>` : ""}
+          </div>
+          <button class="btn btn-primary" data-create-from="${d.id}">Créer le compte</button>
+        </div>
+      </div>`).join("")}
+
+    ${traitees.length>0? `
+    <h3 class="display" style="font-size:16px;margin:20px 0 10px;">Demandes traitées (${traitees.length})</h3>
+    ${traitees.map(d=>`
+      <div class="card" style="margin-bottom:8px;">
+        <div class="between" data-toggle-demande="${d.id}" style="cursor:pointer;">
+          <div>
+            <strong>${esc(d.prenom)} ${esc(d.nom)}</strong>
+            <span class="muted-dark" style="font-size:12px;margin-left:8px;">Identifiant créé : ${esc(d.identifiantCree||'')}</span>
+          </div>
+          <span class="muted-dark" style="font-size:12px;">${demandeExpandedId===d.id? '▾ masquer' : '▸ voir les infos'}</span>
+        </div>
+        ${demandeExpandedId===d.id? `
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--card-lighter);">
+          <p class="muted-dark" style="font-size:12px;margin:2px 0;"><a href="mailto:${esc(d.email)}">${esc(d.email)}</a> · <a href="tel:${esc(d.gsm)}">${esc(d.gsm)}</a>${d.naissance? ` · né(e) le ${esc(d.naissance)}` : ""}</p>
+          ${d.motivation? `<p style="font-size:13px;margin:8px 0 0;color:var(--muted);"><span class="muted-dark">Pourquoi :</span> ${esc(d.motivation)}</p>` : ""}
+          <p class="muted-dark" style="font-size:11px;margin:8px 0 0;">Demande reçue le ${d.creeLe? new Date(d.creeLe).toLocaleDateString('fr-BE') : '?'}</p>
+        </div>` : ""}
+      </div>`).join("")}` : ""}
+  `;
+}
+
+function renderCreationDepuisDemande(d){
+  return `
+    <button class="btn btn-ghost" id="btn-cancel-creation" style="margin-bottom:16px;">← Annuler</button>
+    <div class="card">
+      <h3 class="display" style="font-size:16px;margin-bottom:10px;">Créer le compte de ${esc(d.prenom)} ${esc(d.nom)}</h3>
+      <div class="field"><span>Identifiant</span><input id="create-identifiant" value="${esc(d.identifiantSouhaite || genererIdentifiant(d.prenom, d.nom))}" /></div>
+      <div style="height:10px;"></div>
+      <div class="field">
+        <span>Mot de passe</span>
+        <div class="pwd-field">
+          <input id="create-password" type="password" value="${esc(d.mdpSouhaite || genererMotDePasse())}" />
+          <button type="button" class="pwd-toggle" id="toggle-create-pwd">${ICONS.eye}</button>
+        </div>
+      </div>
+      <p class="muted-dark" style="font-size:12px;margin-top:8px;">${d.identifiantSouhaite || d.mdpSouhaite? "Pré-rempli avec ce que le membre a demandé, modifiable avant validation." : "Identifiant et mot de passe pré-remplis selon la règle habituelle, modifiables avant validation."}</p>
+      <p id="create-feedback" style="display:none;font-size:13px;margin-top:8px;"></p>
+      <div style="height:14px;"></div>
+      <button class="btn btn-primary" id="btn-confirm-create">Créer le compte</button>
+    </div>
+  `;
+}
+
+function attachDemandesListeners(){
+  if(creatingFrom){
+    document.getElementById("btn-cancel-creation").addEventListener("click", ()=>{ creatingFrom=null; render(); });
+    const pwdInput = document.getElementById("create-password");
+    const toggleBtn = document.getElementById("toggle-create-pwd");
+    toggleBtn.addEventListener("click", ()=>{
+      pwdInput.type = pwdInput.type==="password" ? "text" : "password";
+    });
+    document.getElementById("btn-confirm-create").addEventListener("click", async ()=>{
+      const identifiant = document.getElementById("create-identifiant").value.trim();
+      const password = pwdInput.value;
+      const feedback = document.getElementById("create-feedback");
+      feedback.style.display = "none";
+      if(!identifiant || password.length < PWD_MIN){
+        feedback.textContent = "Identifiant requis, mot de passe de 12 caractères minimum.";
+        feedback.style.color = "var(--coral)"; feedback.style.display = "block";
+        return;
+      }
+      const email = loginToEmail(identifiant);
+      try{
+        const secondaryAuth = getSecondaryFirebaseApp().auth();
+        const cred = await secondaryAuth.createUserWithEmailAndPassword(email, password);
+        const newUid = cred.user.uid;
+        await secondaryAuth.signOut();
+
+        const newProfile = {
+          prenom: creatingFrom.prenom,
+          naissance: "",
+          situation: "celibataire",
+          nombreRevenus: 1,
+          aEnfants: false,
+          enfants: [],
+          consentementAdmin: false,
+          email: creatingFrom.email,
+          mdpDefaut: new Date().toISOString(), // à changer à la première connexion
+        };
+        await enregistrerNouveauMembre(newUid, newProfile, identifiant, password);
+        await fbDb.collection("demandes").doc(creatingFrom.id).set({ statut:"traitee", identifiantCree:identifiant, mdpSouhaite:firebase.firestore.FieldValue.delete() }, { merge:true });
+
+        demandesList = demandesList.map(x=> x.id===creatingFrom.id? {...x, statut:"traitee", identifiantCree:identifiant} : x);
+        creatingFrom = null;
+        membersList = null; // pour recharger la liste des membres si on y retourne
+        render();
+      }catch(e){
+        feedback.textContent = translateAuthError(e.code);
+        feedback.style.color = "var(--coral)"; feedback.style.display = "block";
+      }
+    });
+    return;
+  }
+  if(demandesList === null){ loadDemandes(); return; }
+  document.querySelectorAll("[data-create-from]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      creatingFrom = demandesList.find(d=>d.id===btn.dataset.createFrom) || null;
+      render();
+    });
+  });
+  document.querySelectorAll("[data-toggle-demande]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const id = el.dataset.toggleDemande;
+      demandeExpandedId = demandeExpandedId===id ? null : id;
+      render();
+    });
+  });
+}
+
+/* ---------------------------------- RÉSERVATIONS ---------------------------------- */
+async function loadReservations(){
+  reservationsList = "loading"; render();
+  try{
+    const snap = await fbDb.collection("reservations").orderBy("creeLe","desc").get();
+    const list = [];
+    snap.forEach(doc=> list.push({ id: doc.id, ...doc.data() }));
+    reservationsList = list;
+  }catch(e){ console.error(e); reservationsList = []; }
+  render();
+}
+
+function renderReservations(){
+  if(reservationsList === null || reservationsList === "loading"){
+    return "";
+  }
+  const nouvelles = reservationsList.filter(r=>r.statut!=="traitee");
+  const traitees = reservationsList.filter(r=>r.statut==="traitee");
+  return `
+    ${blocPurge(reservationsList,"reservations")}<h3 class="display" style="font-size:16px;margin-bottom:10px;">Demandes de rendez-vous (${nouvelles.length})</h3>
+    ${nouvelles.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucune demande pour l'instant.</p></div>` :
+      nouvelles.map(r=>`
+      <div class="card" style="margin-bottom:10px;">
+        <div class="between">
+          <div>
+            <strong>${esc(r.prenom)} ${esc(r.nom)}</strong>
+            <p class="muted-dark" style="font-size:12px;margin:2px 0 0;"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a> · <a href="tel:${esc(r.gsm)}">${esc(r.gsm)}</a></p>
+            <p class="muted" style="font-size:13px;margin:6px 0 0;">Souhaité : ${esc(r.dateSouhaitee)}</p>
+            ${r.message? `<p class="muted-dark" style="font-size:13px;margin:4px 0 0;">${esc(r.message)}</p>` : ""}
+          </div>
+          <button class="btn btn-ghost" data-mark-reservation="${r.id}">Marquer traité</button>
+        </div>
+      </div>`).join("")}
+    ${traitees.length>0? `
+    <h3 class="display" style="font-size:16px;margin:20px 0 10px;">Traitées (${traitees.length})</h3>
+    ${traitees.map(r=>`
+      <div class="card" style="margin-bottom:8px;opacity:.7;">
+        <strong>${esc(r.prenom)} ${esc(r.nom)}</strong>
+        <span class="muted-dark" style="font-size:12px;margin-left:8px;">${esc(r.dateSouhaitee)}</span>
+      </div>`).join("")}` : ""}
+  `;
+}
+function attachReservationsListeners(){
+  if(reservationsList === null){ loadReservations(); return; }
+  document.querySelectorAll("[data-mark-reservation]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.dataset.markReservation;
+      await fbDb.collection("reservations").doc(id).update({ statut:"traitee" }).catch(()=>{});
+      reservationsList = reservationsList.map(r=> r.id===id? {...r, statut:"traitee"} : r);
+      render();
+    });
+  });
+}
+
+/* ---------------------------------- MESSAGES (page Contact) ---------------------------------- */
+async function loadMessages(){
+  messagesList = "loading"; render();
+  try{
+    const snap = await fbDb.collection("contacts").orderBy("creeLe","desc").get();
+    const list = [];
+    snap.forEach(doc=> list.push({ id: doc.id, ...doc.data() }));
+    messagesList = list;
+  }catch(e){ console.error(e); messagesList = []; }
+  render();
+}
+
+function renderMessages(){
+  if(messagesList === null || messagesList === "loading"){
+    return "";
+  }
+  const nouveaux = messagesList.filter(m=>m.statut!=="traite");
+  const traites = messagesList.filter(m=>m.statut==="traite");
+  return `
+    ${blocPurge(messagesList,"contacts")}<h3 class="display" style="font-size:16px;margin-bottom:10px;">Nouveaux messages (${nouveaux.length})</h3>
+    ${nouveaux.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucun message pour l'instant.</p></div>` :
+      nouveaux.map(m=>`
+      <div class="card" style="margin-bottom:10px;">
+        <div class="between">
+          <div>
+            <strong>${esc(m.prenom)} ${esc(m.nom)}</strong>
+            <p class="muted-dark" style="font-size:12px;margin:2px 0 0;"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>
+            <p class="muted" style="font-size:13px;margin:6px 0 0;">${esc(m.message)}</p>
+          </div>
+          <button class="btn btn-ghost" data-mark-message="${m.id}">Marquer traité</button>
+        </div>
+      </div>`).join("")}
+    ${traites.length>0? `
+    <h3 class="display" style="font-size:16px;margin:20px 0 10px;">Traités (${traites.length})</h3>
+    ${traites.map(m=>`
+      <div class="card" style="margin-bottom:8px;opacity:.7;">
+        <strong>${esc(m.prenom)} ${esc(m.nom)}</strong>
+      </div>`).join("")}` : ""}
+  `;
+}
+function attachMessagesListeners(){
+  if(messagesList === null){ loadMessages(); return; }
+  document.querySelectorAll("[data-mark-message]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.dataset.markMessage;
+      await fbDb.collection("contacts").doc(id).update({ statut:"traite" }).catch(()=>{});
+      messagesList = messagesList.map(m=> m.id===id? {...m, statut:"traite"} : m);
+      render();
+    });
+  });
+}
+
+/* ---------------------------------- LIVRE D'OR ---------------------------------- */
+async function loadLivreOr(){
+  livreOrList = "loading"; render();
+  try{
+    const snap = await fbDb.collection("livreOr").orderBy("creeLe","desc").get();
+    const list = [];
+    snap.forEach(doc=> list.push({ id: doc.id, ...doc.data() }));
+    livreOrList = list;
+  }catch(e){ console.error(e); livreOrList = []; }
+  render();
+}
+
+function renderLivreOr(){
+  if(livreOrList === null || livreOrList === "loading"){
+    return "";
+  }
+  const nouveaux = livreOrList.filter(e=>e.statut==="nouveau");
+  const valides = livreOrList.filter(e=>e.statut==="valide");
+  return `
+    <h3 class="display" style="font-size:16px;margin-bottom:10px;">À valider (${nouveaux.length})</h3>
+    ${nouveaux.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Rien en attente.</p></div>` :
+      nouveaux.map(e=>`
+      <div class="card" style="margin-bottom:10px;">
+        <p style="font-size:14px;margin:0 0 6px;">${esc(e.message)}</p>
+        <p class="muted-dark" style="font-size:12px;margin:0 0 10px;">— ${esc(e.prenom)}</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" data-valider-lo="${e.id}">Valider</button>
+          <button class="btn btn-ghost" data-refuser-lo="${e.id}">Refuser</button>
+        </div>
+      </div>`).join("")}
+
+    <h3 class="display" style="font-size:16px;margin:20px 0 10px;">Publiés (${valides.length})</h3>
+    ${valides.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucun message publié pour l'instant.</p></div>` :
+      valides.map(e=>`
+      <div class="card" style="margin-bottom:8px;">
+        <div class="between">
+          <div>
+            <p style="font-size:13px;margin:0 0 4px;">${esc(e.message)}</p>
+            <p class="muted-dark" style="font-size:12px;margin:0;">— ${esc(e.prenom)}</p>
+          </div>
+          <button class="icon-btn" data-retirer-lo="${e.id}" title="Retirer de la publication">${ICONS.trash}</button>
+        </div>
+      </div>`).join("")}
+  `;
+}
+function attachLivreOrListeners(){
+  if(livreOrList === null){ loadLivreOr(); return; }
+  document.querySelectorAll("[data-valider-lo]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.dataset.validerLo;
+      await fbDb.collection("livreOr").doc(id).update({ statut:"valide" }).catch(()=>{});
+      livreOrList = livreOrList.map(e=> e.id===id? {...e, statut:"valide"} : e);
+      render();
+    });
+  });
+  document.querySelectorAll("[data-refuser-lo]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.dataset.refuserLo;
+      await fbDb.collection("livreOr").doc(id).delete().catch(()=>{});
+      livreOrList = livreOrList.filter(e=> e.id!==id);
+      render();
+    });
+  });
+  document.querySelectorAll("[data-retirer-lo]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.dataset.retirerLo;
+      if(!confirm("Retirer définitivement ce message publié ?")) return;
+      await fbDb.collection("livreOr").doc(id).delete().catch(()=>{});
+      livreOrList = livreOrList.filter(e=> e.id!==id);
+      render();
+    });
+  });
+}
+
+/* ---------------------------------- CONSEILS (page publique) ---------------------------------- */
+const CONSEILS_SEED = [
+  {titre:"1. Épargnez dès que le salaire arrive", texte:"Si vous attendez la fin du mois pour mettre de côté ce qu'il reste, il ne reste souvent rien. Programmez un ordre permanent vers votre compte d'épargne le jour du salaire, même pour un petit montant. Vous vous habituez à vivre avec le reste."},
+  {titre:"2. Établissez un budget mensuel réaliste", texte:"Listez vos revenus fixes et toutes vos charges : loyer ou crédit, énergie, assurances, alimentation, transport. Vous saurez combien il vous reste vraiment à dépenser chaque mois."},
+  {titre:"3. Prévoyez un fonds d'urgence", texte:"Visez 3 à 6 mois de dépenses, sur un compte séparé de votre épargne « projets ». Une panne de voiture ou une chaudière à remplacer se paie alors sans crédit."},
+  {titre:"4. Mensualisez vos charges annuelles", texte:"Assurances, taxes, entretien de la chaudière : divisez chaque facture annuelle par 12 et mettez ce montant de côté tous les mois. Aurya fait ce calcul pour vous."},
+  {titre:"5. Distinguez besoins et envies", texte:"Avant un achat, demandez-vous s'il s'agit d'un besoin ou d'une envie. Les deux ont leur place, pas dans les mêmes proportions. Faites aussi le tri dans vos abonnements une à deux fois par an : certains sont oubliés et continuent d'être prélevés."},
+  {titre:"6. La règle des 24 heures", texte:"Un achat non prévu et non urgent vous tente ? Laissez-le dans le panier et attendez demain. Si vous le voulez toujours et que vous pouvez vous le permettre, achetez-le. Sinon, vous venez d'éviter une dépense."},
+];
+
+async function loadConseilsAdmin(){
+  conseilsList = "loading"; render();
+  try{
+    const snap = await fbDb.collection("conseils").get();
+    const list = [];
+    snap.forEach(doc=> list.push({ id: doc.id, ...doc.data() }));
+    list.sort((a,b)=> (a.ordre||0)-(b.ordre||0));
+    conseilsList = list;
+  }catch(e){ console.error(e); conseilsList = []; }
+  render();
+}
+
+function renderConseilsAdmin(){
+  if(conseilsList === null || conseilsList === "loading"){
+    return "";
+  }
+  const formCard = (c, idPrefix) => `
+    <div class="card" style="margin-bottom:16px;">
+      <div class="field"><span>Titre</span><input id="${idPrefix}-titre" value="${esc(c.titre||'')}" /></div>
+      <div style="height:10px;"></div>
+      <div class="field"><span>Texte</span><textarea id="${idPrefix}-texte" rows="4" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;">${esc(c.texte||'')}</textarea></div>
+      <div style="height:12px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" data-save-conseil="${idPrefix}">Enregistrer</button>
+        <button class="btn btn-ghost" data-cancel-conseil>Annuler</button>
+      </div>
+    </div>`;
+
+  const addBtn = editingConseilId==="new" ? formCard({titre:"",texte:""}, "new") :
+    `<button class="btn btn-primary" id="btn-nouveau-conseil" style="margin-bottom:16px;">Ajouter un conseil</button>`;
+
+  const seedBtn = conseilsList.length===0 ? `<button class="btn btn-ghost" id="btn-seed-conseils" style="margin-bottom:16px;margin-left:8px;">Charger les 6 conseils de base</button>` : "";
+
+  const aCorriger = conseilsList.filter(c=> /^[1-6]\. /.test(c.titre||"") && !CONSEILS_SEED.some(x=> x.titre===c.titre));
+  const majBtn = aCorriger.length ? `<button class="btn btn-ghost" id="btn-maj-conseils" style="margin-bottom:16px;margin-left:8px;">Installer les ${aCorriger.length} conseils corrigés (vouvoiement)</button>` : "";
+
+  const items = conseilsList.map(c=>{
+    if(editingConseilId===c.id) return formCard(c, c.id);
+    const publie = c.statut === "publie";
+    return `
+    <div class="card" style="margin-bottom:10px;">
+      <div class="between">
+        <div>
+          <strong style="font-size:14px;">${esc(c.titre||'')}</strong>
+          <span class="${publie?'consent-yes':'consent-no'}" style="font-size:11px;margin-left:8px;">${publie? 'Publié':'Masqué'}</span>
+          <p class="muted-dark" style="font-size:12px;margin:6px 0 0;max-width:520px;">${esc((c.texte||'').slice(0,140))}${(c.texte||'').length>140?'…':''}</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn btn-ghost" data-edit-conseil="${c.id}">Modifier</button>
+        <button class="btn btn-ghost" data-toggle-conseil="${c.id}">${publie? 'Masquer':'Publier'}</button>
+        <button class="btn btn-ghost" data-delete-conseil="${c.id}">Supprimer</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  return `${addBtn}${seedBtn}${majBtn}${items || `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucun conseil pour l'instant.</p></div>`}`;
+}
+
+function attachConseilsAdminListeners(){
+  if(conseilsList === null){ loadConseilsAdmin(); return; }
+
+  const seedBtn = document.getElementById("btn-seed-conseils");
+  if(seedBtn) seedBtn.addEventListener("click", async ()=>{
+    seedBtn.disabled = true; seedBtn.textContent = "Un instant...";
+    const batch = fbDb.batch();
+    CONSEILS_SEED.forEach((c, i)=>{
+      const ref = fbDb.collection("conseils").doc();
+      batch.set(ref, { titre:c.titre, texte:c.texte, statut:"publie", ordre:i, creeLe:new Date().toISOString() });
+    });
+    await batch.commit().catch(()=>{});
+    conseilsList = null;
+    loadConseilsAdmin();
+  });
+
+  const maj = document.getElementById("btn-maj-conseils");
+  if(maj) maj.addEventListener("click", async ()=>{
+    if(!confirm("Remplacer le texte des conseils 1 à 6 par la version corrigée ?")) return;
+    maj.disabled = true;
+    try{
+      for(const c of conseilsList){
+        const x = /^[1-6]\. /.test(c.titre||"") && CONSEILS_SEED.find(k=> k.titre[0]===c.titre[0]);
+        if(x) await fbDb.collection("conseils").doc(c.id).update({ titre:x.titre, texte:x.texte });
+      }
+    }catch(e){ console.error(e); alert("Mise à jour incomplète. Réessayez."); }
+    conseilsList = null; loadConseilsAdmin();
+  });
+
+  const newBtn = document.getElementById("btn-nouveau-conseil");
+  if(newBtn) newBtn.addEventListener("click", ()=>{ editingConseilId = "new"; render(); });
+
+  document.querySelectorAll("[data-edit-conseil]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ editingConseilId = btn.dataset.editConseil; render(); });
+  });
+  document.querySelectorAll("[data-cancel-conseil]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ editingConseilId = null; render(); });
+  });
+  document.querySelectorAll("[data-save-conseil]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const prefix = btn.dataset.saveConseil;
+      const titre = document.getElementById(`${prefix}-titre`).value.trim();
+      const texte = document.getElementById(`${prefix}-texte`).value.trim();
+      if(!titre || !texte) return;
+      if(prefix === "new"){
+        const ordre = conseilsList.length;
+        await fbDb.collection("conseils").add({ titre, texte, statut:"publie", ordre, creeLe:new Date().toISOString() }).catch(()=>{});
+      } else {
+        await fbDb.collection("conseils").doc(prefix).update({ titre, texte }).catch(()=>{});
+      }
+      editingConseilId = null;
+      conseilsList = null;
+      loadConseilsAdmin();
+    });
+  });
+  document.querySelectorAll("[data-toggle-conseil]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.dataset.toggleConseil;
+      const c = conseilsList.find(x=>x.id===id);
+      const nouveauStatut = c.statut==="publie" ? "masque" : "publie";
+      await fbDb.collection("conseils").doc(id).update({ statut: nouveauStatut }).catch(()=>{});
+      conseilsList = conseilsList.map(x=> x.id===id? {...x, statut:nouveauStatut} : x);
+      render();
+    });
+  });
+  document.querySelectorAll("[data-delete-conseil]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.dataset.deleteConseil;
+      if(!confirm("Supprimer définitivement ce conseil ?")) return;
+      await fbDb.collection("conseils").doc(id).delete().catch(()=>{});
+      conseilsList = conseilsList.filter(x=> x.id!==id);
+      render();
+    });
+  });
+}
+
+async function enregistrerNouveauMembre(uid, profil, identifiant, mdp){
+  await fbDb.collection("auryaUsers").doc(uid).set({ profile:profil, items:[], projects:[], actuals:{} });
+  await fbDb.collection("membres_fiches").doc(uid).set({ prenom:profil.prenom, email:profil.email||"", consentementAdmin:false, suppressionDemandee:false, derniereConnexion:"", archived:false });
+  await fbDb.collection("mots_de_passe").doc(uid).set({ identifiant, mdp, majLe:new Date().toISOString() });
+  coffre = null;
+}
+
+/* ---------------------------------- MOTS DE PASSE (coffre, super admin seul) ---------------------------------- */
+let coffre = null;
+async function chargerCoffre(){
+  try{ const s = await fbDb.collection("mots_de_passe").get(); const l = []; s.forEach(d=> l.push({ uid:d.id, ...d.data() })); coffre = l; }
+  catch(e){ console.error(e); coffre = []; }
+  render();
+}
+function renderMotsDePasse(){
+  if(coffre === null || !Array.isArray(membersList)) return "";
+  if(coffre.length===0){
+    return `<div class="card"><p class="muted" style="text-align:center;margin:0;">Le coffre est vide. Il garde le mot de passe par défaut d'un compte que vous créez, jusqu'à ce que le membre le change.</p></div>`;
+  }
+  const withPwd = coffre.map(c=>({ ...c, profile:(membersList.find(m=>m.uid===c.uid)||{profile:{}}).profile }));
+  return `
+    ${withPwd.map(m=>`
+    <div class="card" style="margin-bottom:10px;">
+      <p style="margin:0 0 8px;font-weight:600;font-size:14px;">${esc(m.profile.prenom||'(sans prénom)')}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <div>
+          <p class="muted-dark" style="font-size:11px;margin:0 0 2px;">Identifiant</p>
+          <p style="font-size:13px;margin:0;word-break:break-all;">${esc(m.identifiant||'')}</p>
+        </div>
+        <div>
+          <p class="muted-dark" style="font-size:11px;margin:0 0 2px;">Mot de passe</p>
+          <p style="font-size:13px;margin:0;display:flex;align-items:center;gap:6px;">
+            <span class="pwd-masked" data-pwd="${esc(m.mdp)}">••••••••</span>
+            <button class="icon-btn" data-toggle-pwd style="padding:2px;">${ICONS.eye}</button>
+          </p>
+        </div>
+        <div>
+          <p class="muted-dark" style="font-size:11px;margin:0 0 2px;">Dernière connexion</p>
+          <p style="font-size:12px;color:var(--muted-dark);margin:0;">${formatDerniereConnexion(m.profile.derniereConnexion)}</p>
+        </div>
+      </div>
+    </div>`).join("")}
+  `;
+}
+function attachMotsDePasseListeners(){
+  if(membersList === null){ loadMembers(); return; }
+  if(!Array.isArray(membersList)) return;
+  if(coffre === null){ chargerCoffre(); return; }
+  document.querySelectorAll("[data-toggle-pwd]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const span = btn.previousElementSibling;
+      span.textContent = span.textContent.includes("•") ? span.dataset.pwd : "••••••••";
+    });
+  });
+}
+
+/* ---------------------------------- AJOUTER UN MEMBRE ---------------------------------- */
+function renderAjouterMembre(){
+  return `
+    <div class="card">
+      <h3 class="display" style="font-size:16px;margin-bottom:10px;">Créer un nouveau membre</h3>
+      <div class="field"><span>Prénom</span><input id="add-prenom" /></div>
+      <div style="height:10px;"></div>
+      <div class="field"><span>Nom</span><input id="add-nom" /></div>
+      <div style="height:10px;"></div>
+      <div class="field"><span>E-mail de contact</span><input id="add-email" type="email" /></div>
+      <div style="height:14px;"></div>
+      <button class="btn btn-primary" id="btn-generate-creds">Générer identifiant &amp; mot de passe →</button>
+    </div>
+    <div id="add-creds-zone"></div>
+  `;
+}
+function attachAjouterMembreListeners(){
+  document.getElementById("btn-generate-creds").addEventListener("click", ()=>{
+    const prenom = document.getElementById("add-prenom").value.trim();
+    const nom = document.getElementById("add-nom").value.trim();
+    const email = document.getElementById("add-email").value.trim();
+    if(!prenom){ alert("Indiquez au moins le prénom."); return; }
+    const identifiant = email.includes("@") ? email : genererIdentifiant(prenom, nom);
+    const password = genererMotDePasse();
+    const zone = document.getElementById("add-creds-zone");
+    zone.innerHTML = `
+      <div class="card" style="margin-top:16px;">
+        <div class="field"><span>Identifiant</span><input id="add-identifiant" value="${esc(identifiant)}" /></div>
+        <div style="height:10px;"></div>
+        <div class="field">
+          <span>Mot de passe</span>
+          <div class="pwd-field">
+            <input id="add-password" type="password" value="${esc(password)}" />
+            <button type="button" class="pwd-toggle" id="toggle-add-pwd">${ICONS.eye}</button>
+          </div>
+        </div>
+        <p id="add-feedback" style="display:none;font-size:13px;margin-top:8px;"></p>
+        <div style="height:14px;"></div>
+        <button class="btn btn-primary" id="btn-confirm-add">Créer le compte</button>
+      </div>`;
+    document.getElementById("toggle-add-pwd").addEventListener("click", ()=>{
+      const pwdInput = document.getElementById("add-password");
+      pwdInput.type = pwdInput.type==="password" ? "text" : "password";
+    });
+    document.getElementById("btn-confirm-add").addEventListener("click", async ()=>{
+      const idVal = document.getElementById("add-identifiant").value.trim();
+      const pwdVal = document.getElementById("add-password").value;
+      const feedback = document.getElementById("add-feedback");
+      if(!idVal || pwdVal.length < PWD_MIN){
+        feedback.textContent = "Identifiant requis, mot de passe de 12 caractères minimum.";
+        feedback.style.color = "var(--coral)"; feedback.style.display="block";
+        return;
+      }
+      try{
+        const secondaryAuth = getSecondaryFirebaseApp().auth();
+        const cred = await secondaryAuth.createUserWithEmailAndPassword(loginToEmail(idVal), pwdVal);
+        const newUid = cred.user.uid;
+        await secondaryAuth.signOut();
+        const newProfile = {
+          prenom, naissance:"", situation:"celibataire", nombreRevenus:1,
+          aEnfants:false, enfants:[], consentementAdmin:false,
+          email, mdpDefaut: new Date().toISOString(),
+        };
+        await enregistrerNouveauMembre(newUid, newProfile, idVal, pwdVal);
+        membersList = null;
+        feedback.textContent = "Compte créé avec succès !";
+        feedback.style.color = "var(--green)"; feedback.style.display="block";
+      }catch(e){
+        feedback.textContent = translateAuthError(e.code);
+        feedback.style.color = "var(--coral)"; feedback.style.display="block";
+      }
+    });
+  });
+}
+
+/* ---------------------------------- CONTENU DU SITE (page d'accueil) ---------------------------------- */
+let siteContent = null;
+
+let extraTexts = null; // { histoire, apropos, conseils, roi }
+
+async function loadSiteContent(){
+  siteContent = "loading"; render();
+  try{
+    const [histSnap, aproposSnap, roiSnap] = await Promise.all([
+      fbDb.collection("siteContent").doc("histoire").get(),
+      fbDb.collection("siteContent").doc("apropos").get(),
+      fbDb.collection("siteContent").doc("roi").get(),
+    ]);
+    siteContent = "pret";
+    extraTexts = {
+      histoire: (histSnap.exists && histSnap.data().texte) ? histSnap.data().texte : DEFAULT_HISTOIRE,
+      apropos: (aproposSnap.exists && aproposSnap.data().texte) ? aproposSnap.data().texte : DEFAULT_APROPOS,
+      roi: (roiSnap.exists && roiSnap.data().texte) ? roiSnap.data().texte : DEFAULT_ROI,
+    };
+  }catch(e){ console.error(e); siteContent = "pret"; extraTexts = { histoire: DEFAULT_HISTOIRE, apropos: DEFAULT_APROPOS, roi: DEFAULT_ROI }; }
+  render();
+}
+
+function renderContenuSite(){
+  if(siteContent === null || siteContent === "loading"){
+    return "";
+  }
+  return `
+    <p class="muted" style="font-size:14px;margin-bottom:16px;">Textes de la page « Notre histoire » et règlement. L'accueil est écrit dans la page elle-même, pour s'afficher d'un coup et être lu par Google.</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 class="display" style="font-size:16px;margin-bottom:6px;">Page "Notre histoire"</h3>
+      <p class="muted-dark" style="font-size:12px;margin-bottom:10px;">Séparez les paragraphes par une ligne vide.</p>
+      <textarea id="c-histoire" rows="8" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;">${esc(extraTexts.histoire)}</textarea>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 class="display" style="font-size:16px;margin-bottom:6px;">Page "À propos"</h3>
+      <textarea id="c-apropos" rows="6" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;">${esc(extraTexts.apropos)}</textarea>
+    </div>
+
+    <p class="muted-dark" style="font-size:12px;margin-bottom:16px;">La page "Conseils" se gère maintenant depuis son propre onglet, conseil par conseil.</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 class="display" style="font-size:16px;margin-bottom:6px;">Règlement d'ordre intérieur (ROI)</h3>
+      <p class="muted-dark" style="font-size:12px;margin-bottom:10px;">Ce texte doit être lu et accepté par chaque membre avant son premier accès à l'application.</p>
+      <textarea id="c-roi" rows="10" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;">${esc(extraTexts.roi)}</textarea>
+    </div>
+
+    <p id="content-feedback" style="display:none;font-size:13px;margin-bottom:10px;"></p>
+    <button class="btn btn-primary" id="btn-save-content">Enregistrer et publier</button>
+  `;
+}
+
+function attachContenuSiteListeners(){
+  if(siteContent === null){ loadSiteContent(); return; }
+  const saveBtn = document.getElementById("btn-save-content");
+  if(!saveBtn) return;
+  saveBtn.addEventListener("click", async ()=>{
+    const feedback = document.getElementById("content-feedback");
+    try{
+      const histoire = document.getElementById("c-histoire").value.trim() || DEFAULT_HISTOIRE;
+      const apropos = document.getElementById("c-apropos").value.trim() || DEFAULT_APROPOS;
+      const roi = document.getElementById("c-roi").value.trim() || DEFAULT_ROI;
+      await Promise.all([
+        fbDb.collection("siteContent").doc("histoire").set({ texte: histoire }, { merge:true }),
+        fbDb.collection("siteContent").doc("apropos").set({ texte: apropos }, { merge:true }),
+        fbDb.collection("siteContent").doc("roi").set({ texte: roi }, { merge:true }),
+      ]);
+      extraTexts = { ...extraTexts, histoire, apropos, roi };
+      feedback.textContent = "Contenu publié sur le site.";
+      feedback.style.color = "var(--green)"; feedback.style.display = "block";
+    }catch(e){
+      feedback.textContent = "Impossible d'enregistrer, réessayez.";
+      feedback.style.color = "var(--coral)"; feedback.style.display = "block";
+    }
+  });
+}
+
+/* ---------------------------------- INIT ---------------------------------- */
+document.getElementById("favicon-link").href = LOGO_MARK;
+loadAll();

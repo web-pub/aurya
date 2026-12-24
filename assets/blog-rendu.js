@@ -1,5 +1,5 @@
 // ==========================================================================
-// Projet : Aurya — Version V01-037
+// Projet : Aurya — Version V01-038
 // Mise en forme des articles du blog. Module partagé : navigateur (onglet Blog
 // de l'administration) et script GitHub qui fabrique les pages (scripts/).
 // Tout texte venant de la base est échappé. Seuls les liens internes écrits
@@ -9,6 +9,7 @@
 export const SITE = 'https://web-pub.github.io/aurya/';
 
 export const THEMES = {
+  budget: 'Mon budget',
   monde: 'Le budget dans le monde',
   conseils: 'Conseils pratiques',
   epargne: 'Épargne et projets',
@@ -24,6 +25,9 @@ export function esc(t) {
 export function slugValide(s) {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(s || '')) && String(s).length <= 80;
 }
+
+// Photo : un fichier WebP du site, dans assets/blog/
+export function imageSure(u) { return /^assets\/blog\/[a-z0-9-]+\.webp$/.test(String(u || '')) ? String(u) : ''; }
 
 export function dateFr(d) {
   if (!(d instanceof Date) || isNaN(d)) return '';
@@ -78,7 +82,7 @@ export function articleHtml(a, autres = []) {
   <p class="article-serie">${esc(THEMES[a.theme] || 'Blog')}</p>
   <h1 class="display">${ligne(a.titre)}</h1>
   <p class="article-meta">Par <a href="histoire.html">Hélène Laruelle</a> · <time datetime="${a.date.toISOString()}">${esc(dateFr(a.date))}</time> · ${minutes} min de lecture</p>
-  <p class="article-chapo">${ligne(a.enBref)}</p>
+  ${imageSure(a.image) ? `<figure class="article-photo"><img src="${imageSure(a.image)}" width="1200" height="630" alt="${esc(a.imageAlt)}"></figure>` : ''}<p class="article-chapo">${ligne(a.enBref)}</p>
 ${corpsHtml(a.contenu)}
   <p class="article-avert">Article à visée informative. Il ne remplace pas l'avis d'un professionnel agréé (comptable, conseiller financier, avocat).</p>
 </article>
@@ -107,7 +111,8 @@ export function ldArticle(a) {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.titre,
     description: metaDescription(a.description || a.enBref),
     datePublished: a.date.toISOString(), dateModified: a.date.toISOString(), inLanguage: 'fr-BE',
-    mainEntityOfPage: url, url, image: SITE + 'assets/og-aurya.png',
+    mainEntityOfPage: url, url, image: SITE + (imageSure(a.image) || 'assets/og-aurya.png'),
+    keywords: a.motsCles || undefined,
     author: { '@type': 'Person', name: 'Hélène Laruelle', url: SITE + 'histoire.html' },
     publisher: { '@type': 'Organization', name: 'Aurya', logo: { '@type': 'ImageObject', url: SITE + 'assets/logo-wordmark.png' } }
   };

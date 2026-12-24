@@ -2,6 +2,7 @@
 <html lang="fr-BE">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rendez-vous conseil budget | Aurya</title>
 <meta name="description" content="Demandez un rendez-vous avec Hélène pour faire le point sur votre budget et vos projets d&#x27;épargne." />
@@ -14,21 +15,17 @@
 <meta property="og:url" content="https://web-pub.github.io/aurya/reservation.html" />
 <meta property="og:image" content="https://web-pub.github.io/aurya/assets/og-aurya.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=V01-037" />
+<link rel="stylesheet" href="assets/style.css?v=V01-038" />
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/aurya-shared.js?v=V01-037"></script>
+<script src="assets/aurya-shared.js?v=V01-038"></script>
 </head>
 <body>
   <div id="site-topbar-mount"></div>
   <div class="wrap" style="max-width:640px;margin:0 auto;padding:24px 16px 60px;">
 
     <h1 class="display" style="font-size:24px;margin-bottom:6px;">Réserver un rendez-vous conseil</h1>
-    <p class="muted" style="font-size:14px;margin-bottom:20px;">Laisse tes coordonnées et une date qui t'arrange, Hélène te recontacte pour confirmer.</p>
+    <p class="muted" style="font-size:14px;margin-bottom:20px;">Laissez vos coordonnées et une date qui vous arrange, Hélène vous recontacte pour confirmer.</p>
 
     <div class="card dashed" style="margin-bottom:20px;background:rgba(233,106,86,0.08);">
       <p style="font-size:13px;line-height:1.6;margin:0;color:var(--cream);">
@@ -48,7 +45,7 @@
       <div class="field"><span>Date/période souhaitée <span class="required-star">*</span></span><input id="r-date" placeholder="Ex : la semaine du 12, en soirée..." /></div>
       <div style="height:10px;"></div>
       <div class="field"><span>Message (optionnel)</span>
-        <textarea id="r-message" rows="3" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;" placeholder="Précise ta demande si tu veux..."></textarea>
+        <textarea id="r-message" rows="3" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;" placeholder="Précisez votre demande si vous le souhaitez"></textarea>
       </div>
       <p class="required-note">* Champs obligatoires</p>
       <p id="r-error" style="display:none;color:var(--coral);font-size:13px;margin-top:6px;"></p>
@@ -68,47 +65,6 @@
   </div>
   <div class="hl-badge-wrap" id="hl-badge"></div>
 
-<script>
-document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("reservation");
-document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
-document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("legal-links-mount").innerHTML = renderLegalLinks();
-
-if(initFirebaseApp()){
-  const db = firebase.firestore();
-  document.getElementById("r-submit").addEventListener("click", async ()=>{
-    const nom = document.getElementById("r-nom").value.trim();
-    const prenom = document.getElementById("r-prenom").value.trim();
-    const gsm = document.getElementById("r-gsm").value.trim();
-    const email = document.getElementById("r-email").value.trim();
-    const dateSouhaitee = document.getElementById("r-date").value.trim();
-    const message = document.getElementById("r-message").value.trim();
-    const errEl = document.getElementById("r-error");
-    const okEl = document.getElementById("r-success");
-    errEl.style.display = "none"; okEl.style.display = "none";
-    if(!nom || !prenom || !gsm || !email || !dateSouhaitee){
-      errEl.textContent = "Merci de remplir tous les champs obligatoires (*).";
-      errEl.style.display = "block";
-      return;
-    }
-    const btn = document.getElementById("r-submit");
-    btn.disabled = true; btn.textContent = "Envoi...";
-    try{
-      await db.collection("reservations").add({
-        nom, prenom, gsm, email, dateSouhaitee, message,
-        statut: "nouvelle",
-        creeLe: new Date().toISOString(),
-      });
-      okEl.textContent = "Merci ! Ta demande a bien été envoyée, Hélène te recontacte pour confirmer.";
-      okEl.style.display = "block";
-      document.getElementById("reservation-form").querySelectorAll("input, textarea").forEach(el=> el.value = "");
-    }catch(e){
-      errEl.textContent = "Une erreur est survenue, réessaie dans un instant.";
-      errEl.style.display = "block";
-    }
-    btn.disabled = false; btn.textContent = "Envoyer ma demande de rendez-vous";
-  });
-}
-</script>
+<script src="assets/pages/reservation.js?v=V01-038"></script>
 </body>
 </html>

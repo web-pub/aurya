@@ -1,13 +1,13 @@
 import { initializeTestEnvironment, assertSucceeds as ok, assertFails as non } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
-import { doc, getDoc, setDoc, updateDoc, getDocs, collection, addDoc, deleteDoc, setLogLevel } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, getDocs, collection, addDoc, deleteDoc, query, where, setLogLevel } from 'firebase/firestore';
 setLogLevel('silent');
 const env = await initializeTestEnvironment({ projectId:'demo-aurya', firestore:{ rules: readFileSync('firestore.rules','utf8') } });
 const ctx=(id,t)=>env.authenticatedContext(id,{ firebase:{sign_in_provider:'password'}, ...t }).firestore();
 const hier=new Date(Date.now()-864e5), demain=new Date(Date.now()+864e5);
-const art=(d,b)=>({titre:'t',titreSeo:'',description:'',enBref:'e',theme:'monde',contenu:'c',datePublication:d,brouillon:b});
+const art=(d,b)=>({titre:'t',titreSeo:'',description:'',enBref:'e',theme:'monde',contenu:'c',image:'',imageAlt:'',motsCles:'',datePublication:d,brouillon:b});
 await env.withSecurityRulesDisabled(async c=>{ const d=c.firestore();
- await setDoc(doc(d,'admins/adm'),{}); await setDoc(doc(d,'auryaUsers/m1'),{profile:{prenom:'A'}}); await setDoc(doc(d,'auryaUsers/m2'),{profile:{prenom:'B'}});
+ await setDoc(doc(d,'admins/adm'),{}); await setDoc(doc(d,'auryaUsers/m1'),{profile:{prenom:'A'}}); await setDoc(doc(d,'auryaUsers/m2'),{profile:{prenom:'B',consentementAdmin:true}}); await setDoc(doc(d,'mots_de_passe/m1'),{mdp:'x'}); await setDoc(doc(d,'membres_fiches/m1'),{prenom:'A',email:'',derniereConnexion:'',consentementAdmin:false,suppressionDemandee:false,archived:true}); await setDoc(doc(d,'chats/m1/messages/a'),{text:'x',senderId:'m1',ts:'2026'});
  await setDoc(doc(d,'articles_blog/paru'),art(hier,false)); await setDoc(doc(d,'articles_blog/avenir'),art(demain,false)); await setDoc(doc(d,'articles_blog/brou'),art(hier,true));
  await setDoc(doc(d,'articles_blog_index/ids'),{ids:[],maj:hier}); await setDoc(doc(d,'infos_membres/i'),{titre:'t',texte:'x',date:hier}); });
 const pub=env.unauthenticatedContext().firestore(), adm=ctx('adm',{}), m1=ctx('m1',{email_verified:false}), neufOK=ctx('n1',{email_verified:true}), neufNon=ctx('n2',{email_verified:false});
@@ -36,6 +36,21 @@ const T=[
 ['ancienne demande publique refusée',()=>non(addDoc(collection(pub,'demandes'),{nom:'x'}))],
 ['admin écrit une info',()=>ok(setDoc(doc(adm,'infos_membres/j'),{titre:'t',texte:'x',date:hier}))],
 ['Google non lié refusé',()=>non(setDoc(doc(env.authenticatedContext('g',{email_verified:true,firebase:{sign_in_provider:'google.com'}}).firestore(),'auryaUsers/g'),{profile:{}}))],
+['admin sans accord : budget refusé',()=>non(getDoc(doc(adm,'auryaUsers/m1')))],
+['admin avec accord : budget lu',()=>ok(getDoc(doc(adm,'auryaUsers/m2')))],
+['admin : liste complète refusée',()=>non(getDocs(collection(adm,'auryaUsers')))],
+['admin : liste des membres d’accord',()=>ok(getDocs(query(collection(adm,'auryaUsers'),where('profile.consentementAdmin','==',true))))],
+['admin ne peut pas donner l’accord à la place du membre',()=>non(updateDoc(doc(adm,'auryaUsers/m1'),{'profile.consentementAdmin':true}))],
+['admin lit les fiches',()=>ok(getDocs(collection(adm,'membres_fiches')))],
+['membre met à jour sa fiche',()=>ok(setDoc(doc(m1,'membres_fiches/m1'),{prenom:'A',email:'a',derniereConnexion:'x',consentementAdmin:false,suppressionDemandee:false},{merge:true}))],
+['membre se désarchive : refusé',()=>non(updateDoc(doc(m1,'membres_fiches/m1'),{archived:false}))],
+['membre lit une autre fiche : refusé',()=>non(getDoc(doc(m1,'membres_fiches/m2')))],
+['coffre lu par l’admin',()=>ok(getDocs(collection(adm,'mots_de_passe')))],
+['coffre lu par le membre : refusé',()=>non(getDoc(doc(m1,'mots_de_passe/m1')))],
+['coffre écrit par le membre : refusé',()=>non(setDoc(doc(m1,'mots_de_passe/m1'),{mdp:'y'}))],
+['photo extérieure refusée',()=>non(setDoc(doc(adm,'articles_blog/n'),{...art(demain,true),image:'https://x/y.png'}))],
+['membre supprime la fiche d’un autre : refusé',()=>non(deleteDoc(doc(m1,'auryaUsers/m2')))],
+['membre supprime ses messages, son coffre, sa fiche et son budget',async()=>{for(const x of ['chats/m1/messages/a','mots_de_passe/m1','membres_fiches/m1','auryaUsers/m1']) await ok(deleteDoc(doc(m1,x)));}],
 ];
 let ko=0; for(const [n,f] of T){ try{ await f(); console.log('OK   ',n);}catch(e){ko++;console.log('ECHEC',n,e.message.slice(0,120));} }
 console.log(ko?'GLOBAL ECHEC '+ko:'GLOBAL OK '+T.length); await env.cleanup(); process.exit(ko?1:0);

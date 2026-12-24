@@ -1,5 +1,5 @@
 // ===================================================================
-// Projet : Aurya — Version V01-037
+// Projet : Aurya — Version V01-038
 // Publication du blog, lancée par .github/workflows/blog-publier.yml.
 // 1. Lit dans Firestore les articles parus (lecture publique, sans clé secrète :
 //    la règle refuse un brouillon ou un article à venir).
@@ -9,7 +9,7 @@
 // Tests : BLOG_SOURCE_JSON = fichier local au lieu de Firestore, sans envoi.
 // ===================================================================
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
-import { SITE, esc, slugValide, titrePage, metaDescription, articleHtml, carteHtml, ldArticle, voisins } from '../assets/blog-rendu.js';
+import { SITE, esc, slugValide, titrePage, metaDescription, articleHtml, carteHtml, imageSure, ldArticle, voisins } from '../assets/blog-rendu.js';
 
 const BASE = 'https://firestore.googleapis.com/v1/projects/aurya-hla/databases/(default)/documents/';
 const SOURCE = process.env.BLOG_SOURCE_JSON;
@@ -30,7 +30,7 @@ async function articlesParus() {
     if (r.status === 403 || r.status === 404) continue; // brouillon, à venir ou supprimé
     if (!r.ok) throw new Error(`Article ${id} illisible : HTTP ${r.status}`);
     const f = (await r.json()).fields || {}, a = { id };
-    for (const k of ['titre', 'titreSeo', 'description', 'enBref', 'theme', 'contenu']) a[k] = champ(f[k]);
+    for (const k of ['titre', 'titreSeo', 'description', 'enBref', 'theme', 'contenu', 'image', 'imageAlt', 'motsCles']) a[k] = champ(f[k]);
     a.date = new Date(champ(f.datePublication));
     out.push(a);
   }
@@ -48,7 +48,7 @@ for (const a of articles) {
   const url = `${SITE}blog/${a.id}.html`;
   const ld = [ldArticle(a), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Accueil', SITE], ['Blog', SITE + 'blog.html'], [a.titre, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }]
     .map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
-  const valeurs = { TITRE: esc(titrePage(a)), DESCRIPTION: esc(metaDescription(a.description || a.enBref)), URL: url, DATE: a.date.toISOString(), LD: ld, ARTICLE: articleHtml(a, voisins(a, articles)) };
+  const valeurs = { TITRE: esc(titrePage(a)), DESCRIPTION: esc(metaDescription(a.description || a.enBref)), URL: url, IMAGE: SITE + (imageSure(a.image) || 'assets/og-aurya.png'), DATE: a.date.toISOString(), LD: ld, ARTICLE: articleHtml(a, voisins(a, articles)) };
   await ecrire(`blog/${a.id}.html`, modele.replace(/\{\{([A-Z]+)\}\}/g, (m, k) => valeurs[k] ?? m));
   attendus.add(a.id + '.html');
 }

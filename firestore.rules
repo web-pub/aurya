@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-037
+// Projet : Aurya — Version V01-038
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -17,9 +17,9 @@ service cloud.firestore {
 
     // Documents des membres : profil, postes, projets, réels encodés
     match /auryaUsers/{userId} {
-      // Lecture : le membre lui-même, ou l'admin (aperçu global pour le conseil)
-      allow get: if authOK() && (request.auth.uid == userId || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
-      allow list: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      // Lecture : le membre lui-même, ou l'admin seulement si le membre l'a autorisé
+      allow get: if authOK() && (request.auth.uid == userId || (estAdmin() && resource.data.profile.consentementAdmin == true));
+      allow list: if estAdmin() && resource.data.profile.consentementAdmin == true;
 
       // Création : l'admin (depuis l'espace conseil), ou le membre lui-même si son
       // adresse e-mail est confirmée (compte créé sans l'aide de l'admin).
@@ -29,19 +29,38 @@ service cloud.firestore {
             && request.resource.data.keys().hasOnly(['profile','items','projects','actuals'])
             && request.resource.data.profile is map);
 
-      // Modification : le membre lui-même à tout moment,
-      // ou l'admin si le membre a coché la case d'autorisation,
-      // ou l'admin dans tous les cas pour archiver/désarchiver uniquement (gestion de compte,
-      // ne touche à aucune donnée financière donc pas besoin du consentement)
-      allow update: if authOK() && (
-        (request.auth.uid == userId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['archived'])) ||
-        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && resource.data.profile.consentementAdmin == true) ||
-        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['archived']))
-      );
+      // Modification : le membre lui-même, ou l'admin si le membre l'a autorisé
+      // (l'admin ne peut pas changer cette autorisation).
+      allow update: if authOK() && (request.auth.uid == userId
+        || (estAdmin() && resource.data.profile.consentementAdmin == true && request.resource.data.profile.consentementAdmin == true));
 
-      // Suppression : jamais par le membre lui-même (pour éviter un effacement accidentel),
-      // et par l'admin uniquement si le membre a explicitement demandé la suppression de son compte.
-      allow delete: if authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && resource.data.profile.suppressionDemandee == true;
+      // Suppression : le membre lui-même (mot de passe redemandé par le site), ou
+      // l'admin si le membre en a fait la demande.
+      allow delete: if authOK() && (request.auth.uid == userId || (estAdmin() && resource.data.profile.suppressionDemandee == true));
+    }
+
+    // Fiche du membre vue par l'admin : aucun montant (V01-038)
+    function ficheValide() {
+      let d = request.resource.data;
+      return d.prenom is string && d.prenom.size() <= 100 && d.email is string && d.email.size() <= 200
+        && d.derniereConnexion is string && d.derniereConnexion.size() <= 40
+        && d.consentementAdmin is bool && d.suppressionDemandee is bool;
+    }
+    match /membres_fiches/{userId} {
+      allow read: if estAdmin() || (authOK() && request.auth.uid == userId);
+      allow create: if estAdmin() || (authOK() && request.auth.uid == userId && ficheValide()
+        && exists(/databases/$(database)/documents/auryaUsers/$(userId))
+        && request.resource.data.keys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion']));
+      allow update: if estAdmin() || (authOK() && request.auth.uid == userId && ficheValide()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion']));
+      allow delete: if estAdmin() || (authOK() && request.auth.uid == userId);
+    }
+
+    // Coffre des mots de passe par défaut : lu par le super admin seul.
+    // Le membre peut seulement effacer sa ligne (après un changement).
+    match /mots_de_passe/{userId} {
+      allow read, create, update: if estAdmin();
+      allow delete: if estAdmin() || (authOK() && request.auth.uid == userId);
     }
 
     // Liste des administrateurs (ajoutée manuellement depuis la console Firebase)
@@ -67,7 +86,8 @@ service cloud.firestore {
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000
           && request.resource.data.ts is string && request.resource.data.ts.size() <= 40;
-        allow update, delete: if false;
+        allow update: if false;
+        allow delete: if authOK() && (request.auth.uid == userId || estAdmin()); // suppression du compte
       }
     }
 
@@ -134,7 +154,8 @@ service cloud.firestore {
         || (resource.data.datePublication <= request.time && resource.data.brouillon == false);
       allow list, delete: if estAdmin();
       allow create, update: if estAdmin()
-        && request.resource.data.keys().hasOnly(['titre','titreSeo','description','enBref','theme','contenu','datePublication','brouillon'])
+        && request.resource.data.keys().hasOnly(['titre','titreSeo','description','enBref','theme','contenu','image','imageAlt','motsCles','datePublication','brouillon'])
+        && (request.resource.data.image == '' || request.resource.data.image.matches('assets/blog/[a-z0-9-]+[.]webp'))
         && request.resource.data.datePublication is timestamp
         && request.resource.data.brouillon is bool
         && request.resource.data.titre is string && request.resource.data.titre.size() <= 200

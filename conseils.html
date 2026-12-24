@@ -2,6 +2,7 @@
 <html lang="fr-BE">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Conseils budget et épargne | Aurya</title>
 <meta name="description" content="Conseils simples pour mieux gérer votre budget : épargne automatique, fonds d&#x27;urgence, charges annuelles, abonnements." />
@@ -14,34 +15,27 @@
 <meta property="og:url" content="https://web-pub.github.io/aurya/conseils.html" />
 <meta property="og:image" content="https://web-pub.github.io/aurya/assets/og-aurya.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=V01-037" />
+<link rel="stylesheet" href="assets/style.css?v=V01-038" />
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/aurya-shared.js?v=V01-037"></script>
+<script src="assets/aurya-shared.js?v=V01-038"></script>
 </head>
 <body>
   <div id="site-topbar-mount"></div>
   <div class="wrap" style="max-width:760px;margin:0 auto;padding:24px 16px 60px;">
 
-    <h1 class="display" style="font-size:24px;margin-bottom:16px;">Conseils</h1>
+    <h1 class="display article-titre-page">Nos conseils pour votre budget</h1>
 
-    <div class="card dashed" style="margin-bottom:20px;background:rgba(233,106,86,0.08);">
-      <p style="font-size:13px;line-height:1.6;margin:0;color:var(--cream);">
-        <strong>Avertissement important :</strong> les informations et conseils présentés ici et dans les échanges via Aurya sont donnés à titre purement informatif et indicatif. Ils ne constituent ni un conseil financier, comptable ou juridique réglementé, ni une garantie de résultat. Hélène Laruelle n'exerce pas la profession réglementée d'expert-comptable ni de conseiller en placements. Chaque personne reste seule responsable des décisions financières qu'elle prend. La responsabilité d'Hélène Laruelle ne pourra en aucun cas être engagée en cas de perte, de préjudice ou de conséquence négative liée à l'utilisation de ces informations.
-      </p>
-    </div>
+    <p class="muted article-intro">Six réflexes simples pour garder la main sur votre argent. Touchez un titre pour lire le conseil.</p>
 
-    <div id="conseils-content"><p class="muted-dark" style="text-align:center;">Chargement...</p></div>
+    <div id="conseils-content"></div>
 
     <div style="height:20px;"></div>
     <div class="card" style="text-align:center;">
       <p class="muted" style="font-size:14px;margin-bottom:12px;">Envie d'un accompagnement personnalisé ?</p>
       <a href="reservation.html" class="btn btn-primary">Réserver un rendez-vous conseil</a>
     </div>
+    <p class="avert-bas">Ces conseils sont donnés à titre informatif. Ils ne remplacent pas l'avis d'un professionnel agréé et chacun reste responsable de ses décisions. <a href="mentions-legales.html#responsabilite">En savoir plus</a></p>
 
     <footer class="legal-footer">
       <div class="legal-links" id="legal-links-mount"></div>
@@ -54,44 +48,6 @@
   </div>
   <div class="hl-badge-wrap" id="hl-badge"></div>
 
-<script>
-document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("conseils");
-document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
-document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("legal-links-mount").innerHTML = renderLegalLinks();
-
-if(initFirebaseApp()){
-  firebase.firestore().collection("conseils").where("statut","==","publie").get()
-    .then(snap => {
-      const el = document.getElementById("conseils-content");
-      if(snap.empty){
-        el.innerHTML = `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucun conseil publié pour l'instant.</p></div>`;
-        return;
-      }
-      const items = [];
-      snap.forEach(doc => items.push(doc.data()));
-      items.sort((a,b) => (b.ordre||0) - (a.ordre||0));
-      el.innerHTML = items.map((c, idx) => `
-        <div class="card" style="margin-bottom:14px;">
-          <div class="between" data-toggle-conseil="${idx}" style="cursor:pointer;">
-            <h3 class="display" style="font-size:16px;margin:0;">${esc(c.titre||"")}</h3>
-            <span class="muted-dark" style="font-size:12px;white-space:nowrap;margin-left:10px;" id="conseil-label-${idx}">Développer</span>
-          </div>
-          <p style="font-size:14px;line-height:1.7;color:var(--muted);margin:10px 0 0;white-space:pre-line;display:none;" id="conseil-texte-${idx}">${esc(c.texte||"")}</p>
-        </div>`).join("");
-      document.querySelectorAll("[data-toggle-conseil]").forEach(el=>{
-        el.addEventListener("click", ()=>{
-          const idx = el.dataset.toggleConseil;
-          const texteEl = document.getElementById(`conseil-texte-${idx}`);
-          const labelEl = document.getElementById(`conseil-label-${idx}`);
-          const ouvert = texteEl.style.display !== "none";
-          texteEl.style.display = ouvert? "none" : "block";
-          labelEl.textContent = ouvert? "Développer" : "Réduire";
-        });
-      });
-    })
-    .catch(()=>{ document.getElementById("conseils-content").innerHTML = `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Impossible de charger les conseils pour l'instant.</p></div>`; });
-}
-</script>
+<script src="assets/pages/conseils.js?v=V01-038"></script>
 </body>
 </html>

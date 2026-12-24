@@ -2,8 +2,10 @@
 <html lang="fr-BE">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Livre d&#x27;or | Aurya</title>
+<meta name="robots" content="noindex, follow" />
 <meta name="description" content="Les messages laissés par les membres et les visiteurs d&#x27;Aurya, l&#x27;outil de budget personnel." />
 <link rel="canonical" href="https://web-pub.github.io/aurya/livre-or.html" />
 <meta property="og:type" content="website" />
@@ -14,25 +16,21 @@
 <meta property="og:url" content="https://web-pub.github.io/aurya/livre-or.html" />
 <meta property="og:image" content="https://web-pub.github.io/aurya/assets/og-aurya.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=V01-037" />
+<link rel="stylesheet" href="assets/style.css?v=V01-038" />
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/aurya-shared.js?v=V01-037"></script>
+<script src="assets/aurya-shared.js?v=V01-038"></script>
 </head>
 <body>
   <div id="site-topbar-mount"></div>
   <div class="wrap" style="max-width:700px;margin:0 auto;padding:24px 16px 60px;">
     <h1 class="display" style="font-size:24px;margin-bottom:6px;">Livre d'or</h1>
-    <p class="muted" style="font-size:14px;margin-bottom:20px;">Un mot à laisser sur ton expérience avec Aurya ? Il sera publié ici après validation par Hélène.</p>
+    <p class="muted" style="font-size:14px;margin-bottom:20px;">Vous utilisez Aurya ? Dites ce que vous en pensez, en bien ou en moins bien. Votre message paraît ici après relecture par Hélène.</p>
 
     <div class="card" style="margin-bottom:24px;">
       <div class="field"><span>Prénom <span class="required-star">*</span></span><input id="lo-prenom" /></div>
       <div style="height:10px;"></div>
-      <div class="field"><span>Ton message <span class="required-star">*</span></span>
+      <div class="field"><span>Votre message <span class="required-star">*</span></span>
         <textarea id="lo-message" rows="4" maxlength="500" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;"></textarea>
       </div>
       <p class="required-note">* Champs obligatoires</p>
@@ -42,8 +40,8 @@
       <button id="lo-submit" class="btn btn-primary" style="width:100%;">Laisser mon message</button>
     </div>
 
-    <h2 class="display" style="font-size:18px;margin-bottom:12px;">Messages</h2>
-    <div id="lo-list"><p class="muted-dark" style="text-align:center;">Chargement...</p></div>
+    <h2 class="display" id="lo-titre" style="font-size:18px;margin-bottom:12px;" hidden>Messages</h2>
+    <div id="lo-list"></div>
 
     <footer class="legal-footer">
       <div class="legal-links" id="legal-links-mount"></div>
@@ -56,74 +54,6 @@
   </div>
   <div class="hl-badge-wrap" id="hl-badge"></div>
 
-<script>
-document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("livre-or");
-document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
-document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("legal-links-mount").innerHTML = renderLegalLinks();
-
-let db = null;
-if(initFirebaseApp()){
-  db = firebase.firestore();
-
-  document.getElementById("lo-submit").addEventListener("click", async ()=>{
-    const prenom = document.getElementById("lo-prenom").value.trim();
-    const message = document.getElementById("lo-message").value.trim();
-    const errEl = document.getElementById("lo-error");
-    const okEl = document.getElementById("lo-success");
-    errEl.style.display = "none"; okEl.style.display = "none";
-    if(!prenom || !message){
-      errEl.textContent = "Merci de remplir ton prénom et ton message.";
-      errEl.style.display = "block";
-      return;
-    }
-    const btn = document.getElementById("lo-submit");
-    btn.disabled = true; btn.textContent = "Envoi...";
-    try{
-      await db.collection("livreOr").add({
-        prenom, message,
-        statut: "nouveau",
-        creeLe: new Date().toISOString(),
-      });
-      okEl.textContent = "Merci ! Ton message sera visible ici dès qu'Hélène l'aura validé.";
-      okEl.style.display = "block";
-      document.getElementById("lo-prenom").value = "";
-      document.getElementById("lo-message").value = "";
-    }catch(e){
-      errEl.textContent = "Une erreur est survenue, réessaie dans un instant.";
-      errEl.style.display = "block";
-    }
-    btn.disabled = false; btn.textContent = "Laisser mon message";
-  });
-
-  db.collection("livreOr").where("statut","==","valide").get()
-    .then(snap => {
-      const listEl = document.getElementById("lo-list");
-      if(snap.empty){
-        listEl.innerHTML = `<p class="muted-dark" style="text-align:center;">Aucun message publié pour l'instant. Sois le premier !</p>`;
-        return;
-      }
-      const entries = [];
-      snap.forEach(doc=> entries.push(doc.data()));
-      entries.sort((a,b) => (b.creeLe||"").localeCompare(a.creeLe||""));
-      listEl.innerHTML = "";
-      entries.forEach(d=>{
-        const div = document.createElement("div");
-        div.className = "card";
-        div.style.marginBottom = "12px";
-        const p1 = document.createElement("p");
-        p1.style.cssText = "font-size:14px;line-height:1.6;color:var(--cream);margin:0 0 6px;";
-        p1.textContent = d.message;
-        const p2 = document.createElement("p");
-        p2.className = "muted-dark";
-        p2.style.cssText = "font-size:12px;margin:0;";
-        p2.textContent = "— " + d.prenom;
-        div.appendChild(p1); div.appendChild(p2);
-        listEl.appendChild(div);
-      });
-    })
-    .catch(()=>{ document.getElementById("lo-list").innerHTML = `<p class="muted-dark" style="text-align:center;">Impossible de charger les messages pour l'instant.</p>`; });
-}
-</script>
+<script src="assets/pages/livre-or.js?v=V01-038"></script>
 </body>
 </html>

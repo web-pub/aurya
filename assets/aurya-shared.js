@@ -4,8 +4,8 @@
    utilisées par toutes les pages (index, connexion, app, admin)
    ============================================================ */
 
-/* À COMPLÉTER : config de ton projet Firebase
-   (Console Firebase → Paramètres du projet → Tes applications → App Web) */
+/* À COMPLÉTER : config du projet Firebase
+   (Console Firebase → Paramètres du projet → Vos applications → App Web) */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAh-Lua5jDvzMWoEK4ZIn-tmd7pL00AP0k",
   authDomain: "aurya-hla.firebaseapp.com",
@@ -56,13 +56,11 @@ const LOGO_HL_BADGE = `
   }
   link.href = LOGO_MARK;
 })();
-/* Génère un identifiant et un mot de passe par défaut, selon la règle
-   habituelle : identifiant = prenom.1erelettredunom, mot de passe =
-   3 premières lettres du prénom + 3 premières lettres du nom + JJMM
-   de la date de naissance. Modifiables ensuite par l'admin avant validation. */
 /* Bandeau fixe commun à toutes les pages publiques (logo complet à gauche,
    titres de pages cliquables à droite), même principe que le site du club canin.
    Utilisation : document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("histoire"); */
+/* Livre d'or absent du menu tant qu'il a moins de 3 avis (Hélène, 24/12/2026).
+   Pour le remettre : {id:"livre-or", href:"livre-or.html", label:"Livre d'or"} */
 const SITE_NAV_PAGES = [
   {id:"index", href:"index.html", label:"Accueil"},
   {id:"histoire", href:"histoire.html", label:"Notre histoire"},
@@ -71,7 +69,6 @@ const SITE_NAV_PAGES = [
   {id:"simulateur", href:"simulateur-couple.html", label:"Simulateur"},
   {id:"reservation", href:"reservation.html", label:"Réserver un RDV"},
   {id:"contact", href:"contact.html", label:"Contact"},
-  {id:"livre-or", href:"livre-or.html", label:"Livre d'or"},
 ];
 /* Ligne de liens légaux du footer, commune à toutes les pages — chaque lien et son
    séparateur restent collés ensemble (white-space:nowrap) pour que le retour à la
@@ -105,8 +102,8 @@ function renderSiteTopbar(activeId){
     <div class="topbar-menu">
       <nav>${links}</nav>
       <div class="topbar-auth">
-        <a href="connexion.html" class="btn btn-primary">Se connecter</a>
-        <a href="connexion.html#creer-compte" class="btn btn-ghost">Créer un compte</a>
+        <a href="connexion.html" class="btn btn-ghost">Se connecter</a>
+        <a href="connexion.html#creer-compte" class="btn btn-primary">Créer un compte</a>
       </div>
     </div>
   </div>
@@ -123,15 +120,11 @@ function genererIdentifiant(prenom, nom){
   const n = slugifyId(nom).replace(/\./g,"");
   return `${p}.${n.charAt(0)||"x"}`;
 }
-function genererMotDePasse(prenom, nom, naissance){
-  const p3 = (prenom||"xxx").trim().toLowerCase().replace(/[^a-z]/g,"").padEnd(3,"x").slice(0,3);
-  const n3 = (nom||"xxx").trim().toLowerCase().replace(/[^a-z]/g,"").padEnd(3,"x").slice(0,3);
-  let jjmm = "0101";
-  if(naissance){
-    const d = new Date(naissance+"T00:00:00");
-    if(!isNaN(d)) jjmm = String(d.getDate()).padStart(2,"0") + String(d.getMonth()+1).padStart(2,"0");
-  }
-  return p3+n3+jjmm;
+/* Mot de passe par défaut : tiré au hasard, à changer à la première connexion */
+function genererMotDePasse(){
+  const car = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", v = new Uint32Array(14);
+  crypto.getRandomValues(v);
+  return Array.from(v, x=> car[x % car.length]).join("");
 }
 
 /* Mot de passe : 12 caractères au moins, à changer chaque trimestre
@@ -201,9 +194,8 @@ function renderEnfantsRows(enfants, prefix){
   if(!enfants.length) return `<p class="muted-dark" style="font-size:13px;margin:6px 0;">Aucun enfant ajouté pour l'instant.</p>`;
   return enfants.map((e, idx) => `
     <div class="card-narrow" style="background:var(--bg-deep);border:1px solid var(--card-lighter);border-radius:14px;padding:12px;margin-bottom:10px;max-width:none;">
-      <div class="field" style="margin-bottom:8px;"><span>Prénom</span><input id="${prefix}-enfant-prenom-${idx}" value="${esc(e.prenom||'')}" placeholder="Ex : Léo" /></div>
       <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;">
-        <div class="field" style="flex:1;min-width:140px;"><span>Date de naissance</span><input type="date" id="${prefix}-enfant-naissance-${idx}" value="${esc(e.naissance||'')}" /></div>
+        <div class="field" style="flex:1;min-width:140px;"><span>Année de naissance (facultatif)</span><input type="number" inputmode="numeric" min="1990" max="2100" id="${prefix}-enfant-annee-${idx}" value="${esc(e.annee || String(e.naissance||'').slice(0,4))}" /></div>
         <div class="field" style="flex:1;min-width:160px;"><span>Niveau d'étude</span>
           <select id="${prefix}-enfant-niveau-${idx}">
             ${NIVEAUX_ETUDE.map(n=>`<option value="${n}" ${e.niveauEtude===n?'selected':''}>${n}</option>`).join("")}
@@ -216,10 +208,9 @@ function renderEnfantsRows(enfants, prefix){
 function readEnfantsRows(count, prefix){
   const enfants = [];
   for(let i=0; i<count; i++){
-    const prenom = document.getElementById(`${prefix}-enfant-prenom-${i}`);
-    const naissance = document.getElementById(`${prefix}-enfant-naissance-${i}`);
+    const annee = document.getElementById(`${prefix}-enfant-annee-${i}`);
     const niveau = document.getElementById(`${prefix}-enfant-niveau-${i}`);
-    if(naissance && niveau) enfants.push({ prenom: prenom? prenom.value : "", naissance: naissance.value, niveauEtude: niveau.value });
+    if(annee && niveau) enfants.push({ annee: annee.value.slice(0,4), niveauEtude: niveau.value });
   }
   return enfants;
 }
@@ -334,10 +325,10 @@ const SUGGESTIONS_DEPENSES = [
 ];
 const ENCOURAGEMENTS = [
   "Chaque euro trouve sa place, petit à petit",
-  "Tu avances avec clarté, ton toi du futur te dit merci",
-  "Une lumière à la fois, un budget qui s'éclaire",
-  "Mettre de côté, c'est t'offrir un peu de sérénité",
-  "Bravo d'avoir pris ce moment de clarté aujourd'hui",
+  "Vous avancez, un mois après l'autre",
+  "Un poste à la fois, le budget devient clair",
+  "Ce que vous mettez de côté vous servira",
+  "Bravo d'avoir pris ce moment pour votre budget",
 ];
 const ICONS = {
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -390,4 +381,16 @@ function birthdayInfo(naissance){
   const daysUntil = Math.round((next - new Date(today.getFullYear(), today.getMonth(), today.getDate()))/86400000);
   const age = today.getFullYear()-b.getFullYear() - ((today.getMonth()<b.getMonth()||(today.getMonth()===b.getMonth()&&today.getDate()<b.getDate()))?1:0);
   return {isToday, daysUntil, age, nextAge:isToday?age:age+1};
+}
+
+/* Formulaires publics : champ invisible et délai minimum, contre les envois automatiques */
+function protegerFormulaire(idBouton){
+  const btn = document.getElementById(idBouton), debut = Date.now();
+  const p = document.createElement("div"); p.className = "piege"; p.setAttribute("aria-hidden", "true");
+  p.innerHTML = '<label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label>';
+  btn.before(p);
+  btn.parentElement.addEventListener("click", (e)=>{
+    if(!btn.contains(e.target)) return;
+    if(p.querySelector("input").value || Date.now() - debut < 2500) e.stopPropagation();
+  }, true);
 }
