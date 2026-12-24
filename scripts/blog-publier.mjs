@@ -1,5 +1,5 @@
 // ===================================================================
-// Projet : Aurya — Version V01-038
+// Projet : Aurya — Version V01-039
 // Publication du blog, lancée par .github/workflows/blog-publier.yml.
 // 1. Lit dans Firestore les articles parus (lecture publique, sans clé secrète :
 //    la règle refuse un brouillon ou un article à venir).
@@ -71,10 +71,20 @@ for (const f of await readdir('blog')) if (f.endsWith('.html') && !attendus.has(
 
 // Liste du blog, écrite dans la page (lisible par Google sans JavaScript)
 const page = await readFile('blog.html', 'utf8');
-const liste = articles.length ? articles.map(carteHtml).join('\n') : '<div class="card"><p class="muted">Le premier article paraît bientôt.</p></div>';
+const liste = articles.length ? '<div class="blog-grille blog-liste">\n' + articles.map(carteHtml).join('\n') + '\n</div>' : '<div class="card"><p class="muted">Le premier article paraît bientôt.</p></div>';
 const motif = /<!--LISTE-->[\s\S]*<!--\/LISTE-->/;
 if (!motif.test(page)) throw new Error('blog.html : repères LISTE introuvables');
 await ecrire('blog.html', page.replace(motif, () => `<!--LISTE-->\n${liste}\n<!--/LISTE-->`));
+// Les 3 derniers articles sur l'accueil (rien du tout tant que le blog est vide)
+const accueil = await readFile('index.html', 'utf8'), motifAccueil = /<!--ACCUEIL-BLOG-->[\s\S]*<!--\/ACCUEIL-BLOG-->/;
+if (!motifAccueil.test(accueil)) throw new Error('index.html : repères ACCUEIL-BLOG introuvables');
+const derniers = articles.length ? `<section class="accueil-section">
+    <div class="between"><h2>Les derniers articles</h2><a href="blog.html">Tout le blog</a></div>
+    <div class="blog-grille">
+${articles.slice(0, 3).map(carteHtml).join('\n')}
+    </div>
+  </section>` : '';
+await ecrire('index.html', accueil.replace(motifAccueil, () => `<!--ACCUEIL-BLOG-->\n  ${derniers}\n  <!--/ACCUEIL-BLOG-->`));
 await ecrire('blog/articles.json', JSON.stringify(articles.map(a => ({ id: a.id, titre: a.titre, enBref: a.enBref, date: a.date.toISOString() })), null, 1) + '\n');
 
 // Flux RSS

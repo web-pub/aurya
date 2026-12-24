@@ -1,5 +1,5 @@
 // ==========================================================================
-// Projet : Aurya — Version V01-038
+// Projet : Aurya — Version V01-039
 // Mise en forme des articles du blog. Module partagé : navigateur (onglet Blog
 // de l'administration) et script GitHub qui fabrique les pages (scripts/).
 // Tout texte venant de la base est échappé. Seuls les liens internes écrits
@@ -16,6 +16,10 @@ export const THEMES = {
   monde: 'Le budget dans le monde',
   conseils: 'Conseils pratiques',
   epargne: 'Épargne et projets',
+  plaisir: 'Profiter de la vie',
+  mobilite: 'Mobilité et quotidien',
+  revenus: 'Salaires et revenus en Belgique',
+  fiscalite: 'Impôts et papiers en Belgique',
   aurya: 'Utiliser Aurya',
   enfants: 'L\'argent expliqué aux enfants'
 };
@@ -40,7 +44,7 @@ export function dateFr(d) {
 function liens(t) {
   return t.replace(/ ([:?!»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/\*\*([^*\n]{1,200})\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]\n]{1,120})\]\(((?:blog\/)?[a-z0-9-]+\.html(?:#[a-z0-9-]+)?)\)/g, '<a href="$2">$1</a>')
-    .replace(/\[([^\]\n]{1,200})\]\((https:\/\/[a-z0-9.-]+\/[A-Za-z0-9\/._-]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\[([^\]\n]{1,200})\]\((https:\/\/[a-z0-9.-]+\/(?:[A-Za-z0-9\/._-]|%[0-9A-F]{2})*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/(\d) (\d{3})(?!\d)/g, '$1&#8239;$2').replace(/(\d) ([€%])/g, '$1&nbsp;$2');
 }
 const ligne = t => liens(esc(t));
@@ -107,7 +111,7 @@ ${autres.map(o => `<a class="card article-carte" href="blog/${o.id}.html"><h3 cl
 }
 
 export function carteHtml(a) {
-  return `<a class="card article-carte${imageSure(a.image) ? ' avec-photo' : ''}" href="blog/${a.id}.html">
+  return `<a class="card relief article-carte${imageSure(a.image) ? ' avec-photo' : ''}" href="blog/${a.id}.html">
   ${imageSure(a.image) ? `<img src="${imageSure(a.image)}" width="1200" height="630" alt="" loading="lazy"><div>` : '<div>'}
   <p class="article-serie">${esc(THEMES[a.theme] || 'Blog')} · <time datetime="${a.date.toISOString()}">${esc(dateFr(a.date))}</time></p>
   <h2 class="display">${ligne(a.titre)}</h2>

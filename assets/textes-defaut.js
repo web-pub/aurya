@@ -29,8 +29,6 @@ Comme souvent, il y a aussi un niveau de lecture caché : AUR pour l'or, la vale
 
 « Aurya, révélez la valeur de chaque euro. »
 
-Mais il y a une autre raison, plus personnelle, à la naissance d'Aurya. On apprend à lire, à écrire, à compter. On apprend l'histoire, les sciences, le sport — parfois même la religion. Mais personne ne nous apprend vraiment à gérer notre argent. Pourtant, contrairement à beaucoup de ces matières, tout le monde, un jour, devra établir un budget, payer ses factures, épargner pour ses projets et prendre des décisions financières importantes. Ouvrier, enseignant, indépendant, infirmier, employé ou entrepreneur : personne n'y échappe.
-
 Chez Aurya, nous pensons que l'éducation financière n'est pas un privilège réservé aux experts-comptables ou aux financiers. C'est une compétence essentielle de la vie quotidienne, au même titre que lire ou écrire.
 
 Notre mission est simple : rendre la gestion du budget accessible à tous, pour que chacun puisse comprendre ses finances, reprendre le contrôle de son avenir, et avancer sereinement vers ses projets de vie. Parce que tout le monde mérite de savoir gérer son argent — pas seulement les comptables, pas seulement les financiers. Tout le monde.`;

@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://web-pub.github.io/aurya/assets/og-aurya.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aurya","url":"https://web-pub.github.io/aurya/","inLanguage":"fr-BE","publisher":{"@type":"Person","name":"Hélène Laruelle"}}</script>
-<link rel="stylesheet" href="assets/style.css?v=V01-038" />
+<link rel="stylesheet" href="assets/style.css?v=V01-039" />
 </head>
 <body data-page="index">
   <div id="site-topbar-mount"></div>
@@ -41,23 +41,61 @@
   <section class="accueil-section">
     <h2>1 800 € de factures par an, ou 150 € par mois ?</h2>
     <p>C'est le même argent. Mais 150 € se prévoient, alors qu'une facture de 900 € peut vider un compte.</p>
-    <div class="card douzieme">
-      <ul><li><span>Précompte immobilier</span><strong>900 €</strong></li><li><span>Assurance auto</span><strong>600 €</strong></li><li><span>Taxe de circulation</span><strong>300 €</strong></li></ul>
+    <form class="card douzieme" id="douzieme" autocomplete="off">
+      <ul>
+        <li><label for="f1">Précompte immobilier</label><span><input id="f1" inputmode="decimal" value="900" maxlength="8" /> €</span></li>
+        <li><label for="f2">Assurance auto</label><span><input id="f2" inputmode="decimal" value="600" maxlength="8" /> €</span></li>
+        <li><label for="f3">Taxe de circulation</label><span><input id="f3" inputmode="decimal" value="300" maxlength="8" /> €</span></li>
+      </ul>
       <div class="divise">÷ 12</div>
-      <div class="resultat"><strong>150 €</strong>à mettre de côté par mois</div>
+      <div class="resultat"><strong id="douzieme-total" aria-live="polite">150 €</strong>à mettre de côté par mois
+        <div class="pieces-mois" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </form>
+    <p class="petit">Montants d'exemple : remplacez-les par les vôtres. Le calcul se fait sur votre appareil, rien n'est envoyé.</p>
+  </section>
+
+  <section class="bande-couple">
+    <div class="bande-dedans">
+      <div>
+        <h2>À deux, payez selon vos revenus</h2>
+        <p>Camille gagne 2&#8239;400&nbsp;€, Alex 1&#8239;600&nbsp;€. À parts égales sur 2&#8239;000&nbsp;€ de dépenses communes, il resterait 600&nbsp;€ à Alex et 1&#8239;400&nbsp;€ à Camille. En proportion, chacun donne la moitié de son salaire.</p>
+        <a href="simulateur-couple.html" class="btn btn-clair">Faire le calcul pour nous deux</a>
+      </div>
+      <div class="parts" role="img" aria-label="Exemple : Camille paie 1 200 €, soit 60 %. Alex paie 800 €, soit 40 %.">
+        <div class="part part-a"><span>Camille</span><strong>1&#8239;200&nbsp;€</strong><em>60&nbsp;%</em></div>
+        <div class="part part-b"><span>Alex</span><strong>800&nbsp;€</strong><em>40&nbsp;%</em></div>
+      </div>
     </div>
-    <p style="font-size:13px;">Montants d'exemple. Aurya fait le calcul avec les vôtres.</p>
   </section>
 
   <section class="accueil-section">
     <h2>Ce que vous faites avec Aurya</h2>
     <p>Une dizaine de lignes suffisent pour commencer.</p>
-    <div class="features" style="padding:0 0 24px;">
-      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Encoder votre budget</h3><p>Choisissez vos postes dans une liste de plus de 60 (loyer, crèche, mutuelle, animaux…) et indiquez vos montants.</p></div>
-      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div><h3>Voir ce qu'il vous reste</h3><p>Comparez le prévu et le réel, mois par mois, et repérez le poste qui dépasse.</p></div>
-      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Épargner pour un projet</h3><p>Fixez un objectif, vacances ou nouvelle voiture, et suivez ce que vous mettez vraiment de côté.</p></div>
+    <div class="features" style="padding:0;max-width:none;">
+      <div class="feature-card relief"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Encoder votre budget</h3><p>Choisissez vos postes dans une liste de plus de 60 (loyer, crèche, mutuelle, animaux…) et indiquez vos montants.</p></div>
+      <div class="feature-card relief"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div><h3>Voir ce qu'il vous reste</h3><p>Comparez le prévu et le réel, mois par mois, et repérez le poste qui dépasse.</p></div>
+      <div class="feature-card relief"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Épargner pour un projet</h3><p>Fixez un objectif, vacances ou nouvelle voiture, et suivez ce que vous mettez vraiment de côté.</p></div>
     </div>
-    <div class="card article-appel"><p>Votre premier budget peut être prêt ce soir.</p><a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte gratuit</a> <a href="blog.html" class="btn btn-ghost">Lire le blog</a></div>
+  </section>
+  <section class="accueil-section">
+    <div class="card auteure">
+      <img src="assets/helene-photo.webp" width="480" height="480" alt="Hélène Laruelle" loading="lazy" />
+      <div>
+        <h2>Qui est derrière Aurya ?</h2>
+        <p>Je m'appelle Hélène Laruelle. Je suis comptable de formation et je travaille dans la finance depuis vingt ans.</p>
+        <p>On apprend à lire et à compter, rarement à gérer son argent. J'ai créé Aurya pour ça, et je publie un article chaque dimanche sur le blog.</p>
+        <a href="histoire.html">Lire mon histoire</a>
+      </div>
+    </div>
+  </section>
+
+  <!--ACCUEIL-BLOG-->
+  <!--/ACCUEIL-BLOG-->
+
+  <section class="appel-final">
+    <h2>Votre premier budget peut être prêt ce soir</h2>
+    <p>Gratuit, sans publicité, sans accès à votre banque.</p>
+    <a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte gratuit</a>
   </section>
   </main>
 
@@ -70,7 +108,9 @@
     </div>
   </footer>
   <div class="hl-badge-wrap"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" title="Un site d'Hélène Laruelle, Hexelya"><img class="hl-logo" src="assets/hl-logo.png" alt="HL" width="50" height="50" /></a></div>
-<script src="assets/aurya-shared.js?v=V01-038"></script>
-<script src="assets/page-publique.js?v=V01-038"></script>
+<script src="assets/aurya-shared.js?v=V01-039"></script>
+<script src="assets/page-publique.js?v=V01-039"></script>
+<script src="assets/effets.js?v=V01-039"></script>
+<script src="assets/accueil.js?v=V01-039"></script>
 </body>
 </html>

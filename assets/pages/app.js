@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-038. Script de la page app.html */
+/* Projet : Aurya — Version V01-039. Script de la page app.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let profile = null;
 let items = [];
@@ -1907,7 +1907,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${situation}</span>
-          <span class="version-tag">V01-038</span>
+          <span class="version-tag">V01-039</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">

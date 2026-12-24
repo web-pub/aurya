@@ -29,5 +29,5 @@ jobs:
         run: |
           git config user.name "blog-publier"
           git config user.email "actions@users.noreply.github.com"
-          git add -A blog blog.html sitemap.xml scripts
+          git add -A blog blog.html index.html sitemap.xml scripts
           if git diff --cached --quiet; then echo "Aucun changement."; else git commit -m "Blog : pages des articles parus et sitemap" && git pull --rebase && git push; fi
