@@ -59,6 +59,8 @@ const T=[
 ['compte actif : suppression refusée à l’admin',()=>non(deleteDoc(doc(adm,'auryaUsers/m2')))],
 ['coffre lu par le membre : refusé',()=>non(getDoc(doc(m1,'mots_de_passe/m1')))],
 ['coffre écrit par le membre : refusé',()=>non(setDoc(doc(m1,'mots_de_passe/m1'),{mdp:'y'}))],
+['compte à identifiant : dépose sa copie au coffre, sans la relire ni toucher à une autre',async()=>{const i=ctx('i1',{email:'lea@membres.aurya-app.local'}); const v={identifiant:'lea',mdp:'dixcaract1',majLe:''}; await ok(setDoc(doc(i,'mots_de_passe/i1'),v)); await non(getDoc(doc(i,'mots_de_passe/i1'))); await non(setDoc(doc(i,'mots_de_passe/i2'),v)); await non(setDoc(doc(i,'mots_de_passe/i1'),{...v,autre:1}));}],
+['compte avec adresse e-mail : rien au coffre',()=>non(setDoc(doc(ctx('e1',{email:'x@exemple.be',email_verified:true}),'mots_de_passe/e1'),{identifiant:'x',mdp:'y',majLe:''}))],
 ['photo extérieure refusée',()=>non(setDoc(doc(adm,'articles_blog/n'),{...art(demain,true),image:'https://x/y.png'}))],
 ['membre supprime la fiche d’un autre : refusé',()=>non(deleteDoc(doc(m1,'auryaUsers/m2')))],
 ['membre supprime ses messages, son coffre, sa fiche et son budget',async()=>{for(const x of ['chats/m1/messages/a','mots_de_passe/m1','membres_fiches/m1','auryaUsers/m1']) await ok(deleteDoc(doc(m1,x)));}],

@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-041
+// Projet : Aurya — Version V01-042
 // Articles préparés, ajoutés depuis l'onglet Blog de l'administration.
 export const ARTICLES_DEPART = [
 // Conseils déjà publiés sur le site depuis septembre 2026, relus et complétés.
@@ -3447,6 +3447,633 @@ C'est lui donner les outils qui lui permettront, plus tard, de faire ses propres
 - [Wikifin (FSMA), Faut-il donner de l'argent de poche ?](https://www.wikifin.be/fr/famille/education-financiere/faut-il-donner-de-largent-de-poche)
 - [Wikifin (FSMA), Quelle éducation financière à quel âge ?](https://www.wikifin.be/fr/famille/education-financiere/quelle-education-financiere-quel-age)
 - [Wikifin (FSMA), Conseils pour apprendre aux plus jeunes à épargner](https://www.wikifin.be/fr/famille/conseils-pour-apprendre-aux-plus-jeunes-epargner)
+
+Sources consultées le 24/12/2026.` },
+// Lot 06 d'Hélène (articles 26 à 30), reçu le 24/12/2026 : vouvoiement, relecture, montants recalculés.
+{ id: "bilan-budgetaire-mi-annee-ajuster-budget", date: "2027-06-27T18:00", theme: 'budget',
+titre: "Bilan budgétaire de mi-année : que faut-il ajuster ?",
+titreSeo: "Bilan budgétaire de mi-année : que faut-il ajuster ?",
+description: "Comment faire un bilan budgétaire de mi-année ? Analysez vos dépenses, vérifiez vos provisions et adaptez vos objectifs financiers pour le second semestre.",
+enBref: "À mi-année, comparez vos prévisions à vos dépenses réelles, identifiez les écarts et ajustez votre budget pour les six mois à venir, sans culpabiliser.",
+motsCles: "bilan budgétaire de mi-année, suivi budget personnel, analyse dépenses, ajustement budget mensuel, bilan financier personnel, objectifs épargne, gestion budget Belgique",
+image: "assets/blog/bilan-budgetaire-mi-annee-2027.webp", imageAlt: "Un ordinateur portable affiche des graphiques.",
+contenu: `Nous voilà déjà à la fin du mois de juin. En janvier, vous aviez peut-être décidé d'épargner davantage, de mieux anticiper certaines dépenses ou simplement d'arrêter de découvrir votre solde bancaire avec une certaine appréhension. Six mois plus tard, où en êtes-vous ?
+
+Le bilan budgétaire de mi-année constitue une excellente occasion de vérifier si les objectifs fixés en début d'année correspondent toujours à votre réalité. Il ne s'agit pas de distribuer les bons et les mauvais points.
+
+Il s'agit de comprendre ce qui s'est passé et d'utiliser cette expérience pour mieux préparer les six prochains mois.
+
+## 1. Comparez vos prévisions à vos dépenses réelles
+
+Un budget établi en janvier repose nécessairement sur des estimations. Certaines se révéleront correctes. D'autres devront être ajustées. Les prix peuvent évoluer, les habitudes changent et certaines dépenses sont parfois plus importantes que prévu.
+
+Prenons l'exemple fictif d'une personne disposant de 2 500 € par mois, soit 15 000 € sur les six premiers mois de l'année.
+
+| Poste budgétaire | Prévisions | Réel | Écart |
+|---|---:|---:|---:|
+| Logement et charges associées | 6 000 € | 6 240 € | +240 € |
+| Alimentation | 3 000 € | 3 360 € | +360 € |
+| Transport | 1 500 € | 1 620 € | +120 € |
+| Autres dépenses essentielles | 1 200 € | 1 260 € | +60 € |
+| Loisirs | 900 € | 780 € | −120 € |
+| Provisions annuelles | 1 200 € | 1 020 € | −180 € |
+| Épargne | 1 200 € | 720 € | −480 € |
+| **Total des affectations** | **15 000 €** | **15 000 €** | **0 €** |
+
+Le budget total est équilibré. Pourtant, les objectifs initiaux n'ont pas tous été atteints. L'augmentation des dépenses essentielles a notamment réduit la capacité d'épargne et les montants réservés aux futures factures. Sans analyser chaque catégorie, cette évolution pourrait passer inaperçue.
+
+## 2. Identifiez la nature des écarts
+
+Une différence entre votre budget et la réalité peut avoir plusieurs origines. Elle peut provenir :
+
+- D'une augmentation permanente des prix.
+- D'une dépense exceptionnelle.
+- D'une estimation initiale trop optimiste.
+- D'un changement dans votre situation familiale.
+- D'un nouveau besoin.
+- D'une modification de vos revenus.
+
+Il faut distinguer les dépenses qui vont se répéter de celles qui ne se reproduiront probablement pas. Une réparation automobile exceptionnelle de 300 € ne doit pas nécessairement entraîner une augmentation de 300 € de votre budget mensuel.
+
+En revanche, si vos courses coûtent systématiquement 60 € de plus chaque mois, il est probablement nécessaire de revoir durablement cette estimation.
+
+## 3. Vérifiez vos provisions pour les dépenses annuelles
+
+À la fin du mois de juin, certaines dépenses importantes sont encore à venir. Il peut notamment s'agir :
+
+- Des vacances.
+- De la rentrée scolaire.
+- Des taxes et assurances.
+- Des entretiens du logement.
+- Des fêtes de fin d'année.
+- Des frais de chauffage.
+
+Dans notre exemple, 1 200 € de provisions étaient prévus au cours du premier semestre, mais seulement 1 020 € ont été constitués. Il manque donc 180 €.
+
+Si ces réserves restent nécessaires et que les prochaines échéances le permettent, il faudrait prévoir 30 € supplémentaires par mois pendant les six prochains mois. Vous éviterez ainsi de découvrir en novembre qu'une facture connue depuis janvier n'a finalement pas été anticipée.
+
+## 4. Revoyez vos objectifs d'épargne
+
+Dans notre exemple, la personne souhaitait initialement épargner 200 € par mois. Elle n'a finalement pu mettre de côté que 720 € en six mois, soit une moyenne de 120 € par mois. Ce résultat doit être analysé avec honnêteté. Est-elle déçue ? Peut-être.
+
+Mais 720 € représentent tout de même une réserve constituée. Il serait contre-productif de lui imposer un double effort pendant les prochains mois uniquement pour rattraper un objectif devenu irréaliste. Mieux vaut déterminer ce qui est réellement possible pour la seconde partie de l'année.
+
+Si une difficulté financière empêche momentanément toute épargne, la priorité peut simplement être de stabiliser les dépenses et de préserver les besoins essentiels.
+
+## 5. Reconstruisez votre budget pour le second semestre
+
+À partir des dépenses observées, notre personne fictive pourrait établir le budget mensuel suivant :
+
+| Poste budgétaire | Budget ajusté |
+|---|---:|
+| Logement et charges associées | 1 040 € |
+| Alimentation | 560 € |
+| Transport | 270 € |
+| Autres dépenses essentielles | 210 € |
+| Loisirs | 130 € |
+| Provisions annuelles et rattrapage | 230 € |
+| Épargne | 60 € |
+| **Total mensuel** | **2 500 €** |
+
+Ce budget prévoit un rattrapage des provisions manquantes. Il est moins ambitieux concernant l'épargne immédiate, mais davantage adapté aux dépenses réellement observées.
+
+Il reste toutefois très serré, sans marge libre supplémentaire. Il faudra donc vérifier les échéances et ajuster régulièrement les dépenses. Un budget réaliste n'est pas nécessairement plus agréable à regarder. Mais il est beaucoup plus utile.
+
+## 6. Reconnaissez également les progrès réalisés
+
+Le bilan de mi-année ne doit pas uniquement identifier les difficultés. Prenez aussi le temps de reconnaître ce qui a fonctionné. Vous avez peut-être :
+
+- Supprimé un abonnement inutile.
+- Anticipé une facture importante.
+- Remboursé une partie d'une dette.
+- Commencé à constituer une réserve.
+- Évité un découvert bancaire.
+- Amélioré la répartition des dépenses dans votre couple.
+
+Ces progrès ne sont pas toujours spectaculaires lorsqu'ils sont pris individuellement. Mais la stabilité financière se construit généralement à partir d'une accumulation de petites décisions cohérentes.
+
+## Le défi Aurya de la semaine
+
+Consacrez un moment à votre bilan des six premiers mois. Identifiez trois éléments :
+
+1. Les dépenses que vous aviez correctement anticipées.
+2. Les catégories que vous devez ajuster.
+3. Les améliorations que vous souhaitez poursuivre jusqu'en décembre.
+
+Mettez ensuite votre budget à jour dans Aurya. Vous n'avez pas besoin de recommencer entièrement chaque année. Un budget évolue avec vous, avec votre foyer et avec les circonstances de la vie. L'objectif n'est pas d'avoir raison en janvier.
+
+C'est de disposer, en décembre, d'une situation mieux maîtrisée.
+
+## Pour aller plus loin
+
+- [Budget mensuel : comment organiser son argent en 2027 ?](blog/budget-mensuel-organiser-argent-2027.html)
+- [Charges annuelles : comment les mensualiser sans stress ?](blog/mensualiser-charges-annuelles-budget.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+- [Abonnements : 7 vérifications pour ne pas payer trop cher](blog/abonnements-7-verifications-economies.html)
+- [Épargner avec un petit salaire : des pistes réalistes](blog/epargner-petit-salaire-belgique.html)
+
+## Sources
+
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+- [Wikifin (FSMA), La mise en ordre de ton budget](https://www.wikifin.be/fr/la-mise-en-ordre-de-ton-budget)
+- [Wikifin (FSMA), Checklist : Épargne](https://www.wikifin.be/fr/epargner-et-investir/compte-depargne/checklist-epargne)
+
+Sources consultées le 24/12/2026.` },
+{ id: "sorties-province-liege-petit-budget", date: "2027-07-04T18:00", theme: 'plaisir',
+titre: "Sorties en province de Liège : 10 idées à petit budget",
+titreSeo: "Sorties en province de Liège : 10 idées à petit budget",
+description: "Que faire en province de Liège avec un petit budget ? Découvrez 10 idées de balades et de sorties en famille, avec des conseils pour maîtriser vos frais.",
+enBref: "Découvrez dix idées de sorties en province de Liège pour profiter de l'été en famille ou en couple, sans oublier les frais de déplacement et de repas.",
+motsCles: "sorties province de Liège petit budget, activités gratuites Liège, sorties famille Liège, balades province Liège, vacances en Wallonie, loisirs petit budget, que faire en province de Liège",
+image: "assets/blog/sorties-famille-province-liege-petit-budget.webp", imageAlt: "Une personne se promène en pleine nature, sac au dos.",
+contenu: `Les vacances ne nécessitent pas forcément de prendre l'avion, de réserver un hôtel ou de parcourir plusieurs centaines de kilomètres. Nous avons parfois tendance à oublier tout ce qui se trouve à proximité de chez nous.
+
+En province de Liège, où je suis installée, les possibilités de promenades, de découvertes et de sorties familiales sont nombreuses. Et certaines activités permettent de passer une excellente journée sans dépenser énormément.
+
+Voici dix idées pour profiter de notre belle région tout en respectant son budget.
+
+## 1. Se promener au parc de la Boverie à Liège
+
+Situé entre la Meuse et la Dérivation, le parc de la Boverie permet de profiter d'un espace vert au cœur de la Cité ardente. Une promenade, un pique-nique dans les espaces autorisés, quelques photos ou simplement un moment de détente peuvent parfaitement constituer une sortie.
+
+Le musée situé dans le parc constitue une activité complémentaire, dont les conditions tarifaires doivent être vérifiées séparément. **Conseil budget :** préparez votre pique-nique et profitez de la promenade sans prévoir systématiquement une consommation supplémentaire.
+
+## 2. Découvrir les Coteaux de la Citadelle
+
+Les Coteaux de la Citadelle offrent une autre manière de découvrir Liège. Les itinéraires permettent notamment de profiter de perspectives sur la ville et de traverser différents espaces historiques et naturels.
+
+La Montagne de Bueren constitue l'un des passages les plus connus de cette partie de Liège. Attention toutefois : certains parcours comportent des escaliers et des dénivelés importants. Il faut donc choisir un itinéraire adapté aux capacités des participants.
+
+**Conseil budget :** une promenade et un appareil photo peuvent suffire à organiser une activité familiale originale.
+
+## 3. Parcourir le RAVeL le long de la Meuse
+
+Le réseau RAVeL constitue une belle possibilité de découvrir la région à vélo ou à pied sur les tronçons accessibles aux piétons. L'itinéraire de la Meuse entre Huy et Liège permet notamment de traverser plusieurs localités et de découvrir le patrimoine des bords de fleuve.
+
+Il n'est évidemment pas nécessaire de parcourir toute l'étape. Choisissez plutôt une portion adaptée à votre niveau, aux enfants et au temps disponible. Certains tronçons empruntent des voiries partagées. Consultez les informations officielles avant de partir.
+
+**Conseil budget :** si vous possédez déjà un vélo en bon état, vous pouvez organiser une sortie sans devoir financer la location d'un équipement.
+
+## 4. Profiter du site du barrage de la Gileppe
+
+Le barrage de la Gileppe, à Jalhay, offre un cadre particulièrement agréable pour découvrir la nature et les paysages environnants. Le célèbre lion, les promenades balisées et les différents points de vue permettent de composer une sortie selon ses envies.
+
+Certaines activités ou prestations complémentaires peuvent être payantes. **Conseil budget :** privilégiez les promenades accessibles et vérifiez à l'avance les éventuels frais de stationnement et d'activités.
+
+## 5. Flâner dans le parc de Sept Heures à Spa
+
+Ce parc public fait partie du patrimoine de la ville de Spa. Il permet de profiter d'un moment de détente, éventuellement complété par une promenade dans le centre-ville. Les adultes peuvent apprécier le patrimoine architectural pendant que les enfants profitent d'un changement d'environnement.
+
+**Conseil budget :** prévoyez éventuellement une petite enveloppe pour une glace ou une consommation, plutôt que de multiplier les dépenses imprévues.
+
+## 6. Se perdre agréablement dans les ruelles du vieux Huy
+
+Le centre historique de Huy propose de nombreuses découvertes architecturales accessibles lors d'une simple promenade dans les rues publiques. Les petites places, les anciennes maisons et les ruelles pavées permettent de redécouvrir la ville à son rythme.
+
+Les visites de monuments ou d'espaces intérieurs peuvent avoir leurs propres horaires et conditions tarifaires. **Conseil budget :** transformez la promenade en jeu de découverte avec les enfants : retrouver un bâtiment, une date ou un détail architectural.
+
+## 7. Découvrir le parc de Séroule à Verviers
+
+Le parc de Séroule est issu d'un ancien domaine et constitue aujourd'hui un espace de promenade et de détente. Les paysages naturels et les étangs offrent un autre cadre que celui du centre-ville. Il est possible d'y organiser une sortie simple, sans multiplier les activités payantes.
+
+**Conseil budget :** emportez de quoi boire et une collation pour éviter de devoir systématiquement acheter sur place.
+
+## 8. Partir à la découverte des Hautes Fagnes
+
+Les Hautes Fagnes constituent l'un des paysages naturels les plus remarquables de notre province. Une randonnée sur les sentiers autorisés permet de découvrir un environnement très différent de celui de nombreuses autres régions belges.
+
+Les conditions d'accès peuvent varier en fonction de la météo, des restrictions de protection de la nature et des fermetures temporaires. Il faut impérativement consulter les informations locales et respecter les interdictions ainsi que les consignes affichées.
+
+**Conseil budget :** privilégiez une balade adaptée à votre équipement et à votre niveau. Une sortie en pleine nature ne nécessite pas systématiquement une activité commerciale supplémentaire.
+
+## 9. Explorer le Wachnet à Grand-Axhe
+
+À proximité de Waremme, le site naturel du Wachnet propose une promenade didactique permettant de découvrir les zones humides de la vallée du haut-Geer. Les passerelles et les différents espaces naturels peuvent constituer une belle occasion d'observer la flore et la faune.
+
+Respectez les chemins aménagés et les conditions d'accès au site. **Conseil budget :** proposez aux enfants un petit carnet d'observation ou un défi photographique à réaliser pendant la balade.
+
+## 10. Redécouvrir le centre historique de Stavelot
+
+La place Saint-Remacle, les ruelles du centre historique et les abords de l'ancienne abbaye permettent d'organiser une découverte de la ville sans devoir nécessairement visiter tous les musées. L'intérêt est de prendre le temps de regarder ce que nous traversons parfois trop rapidement.
+
+**Conseil budget :** renseignez-vous auprès de l'office du tourisme sur les possibilités de promenades libres et les éventuels parcours de découverte.
+
+## Combien coûte réellement une sortie à petit budget ?
+
+Une activité gratuite ne signifie pas nécessairement une journée gratuite. Prenons un exemple fictif pour une famille de quatre personnes.
+
+| Dépense | Montant estimé |
+|---|---:|
+| Carburant pour 40 km aller-retour | 5 € |
+| Stationnement éventuel | 5 € |
+| Pique-nique | 18 € |
+| Glaces | 12 € |
+| **Budget de la journée** | **40 €** |
+
+Ce calcul ne tient compte que des dépenses directement associées à la sortie, et non du coût complet de possession du véhicule. À chacun d'adapter les montants selon la distance et les activités choisies.
+
+Prévoir plusieurs sorties de ce type peut permettre de profiter des vacances sans déséquilibrer le budget familial.
+
+## Le défi Aurya de la semaine
+
+Choisissez trois activités que vous aimeriez réaliser cet été à proximité de chez vous. Estimez le coût complet de chacune :
+
+- Transport.
+- Stationnement.
+- Repas.
+- Entrées éventuelles.
+- Dépenses plaisir.
+
+Créez ensuite une enveloppe « Sorties estivales » dans Aurya. Nous n'avons pas toujours besoin d'aller loin pour passer de bons moments. Il suffit parfois de regarder autrement ce que nous avons à quelques kilomètres de chez nous.
+
+## Pour aller plus loin
+
+- [Budget à un seul revenu : exemple concret pour une famille](blog/budget-famille-un-seul-revenu-belgique.html)
+- [Stages d'été : comment anticiper le budget des enfants ?](blog/stages-ete-enfants-budget-belgique.html)
+- [Budget restaurant : se faire plaisir sans tout dépenser](blog/budget-restaurant-plaisir-sans-trop-depenser.html)
+- [Budget loisirs : profiter de l'été sans culpabiliser](blog/budget-loisirs-ete-sans-culpabiliser.html)
+
+## Sources
+
+- [Office du tourisme de Liège, Les Coteaux de la Citadelle](https://www.visitezliege.be/fr/offre/les-coteaux-de-la-citadelle)
+- [Service public de Wallonie, RAVeL de Huy à Liège, incluant la Boverie](https://ravel.wallonie.be/home/itineraires/international/la-meuse-a-velo/de-huy-a-liege.html)
+- [Office du tourisme de Jalhay-Sart, Barrage de la Gileppe](https://www.tourismejalhaysart.be/patrimoine/barrage-la-gileppe-jalhay/)
+- [Parcs et Jardins de Wallonie, Parc de Sept Heures](https://www.pajawa.be/fr/parcs-et-jardins/parc-de-sept-heures-spa)
+- [Parcs et Jardins de Wallonie, Parc de Séroule](https://www.pajawa.be/fr/parcs-et-jardins/parc-de-seroule-verviers)
+- [VisitHuy, Le vieux Huy](https://www.visithuy.be/tourisme/le-vieux-huy)
+- [Tourisme de Waimes, Les Hautes Fagnes](https://www.waimeshautesfagnes.be/fr/decouvrir/incontournables/les-hautes-fagnes.htm)
+- [Maison du Tourisme Terres-de-Meuse, Promenade du Wachnet](https://terres-de-meuse.be/decouvrir/ma-plus-jolie-balade/ils-ont-teste-pour-vous/promenade-du-wachnet/)
+- [Tourisme Stavelot, Cœur historique](https://tourismestavelot.be/fr/coeur-historique)
+
+Sources consultées le 24/12/2026.` },
+{ id: "budget-voyage-suivi-depenses-vacances", date: "2027-07-11T18:00", theme: 'plaisir',
+titre: "Budget voyage : suivre ses dépenses pendant les vacances",
+titreSeo: "Budget voyage : suivre ses dépenses pendant les vacances",
+description: "Comment suivre son budget voyage pendant les vacances ? Une méthode pour gérer ses dépenses quotidiennes, anticiper les frais et éviter les surprises.",
+enBref: "Profitez de vos vacances sans perdre de vue votre budget : distinguez les dépenses déjà payées, suivez vos frais quotidiens et prévoyez une marge de sécurité.",
+motsCles: "budget voyage, budget vacances, dépenses voyage, gérer son argent à l'étranger, enveloppe vacances, frais bancaires voyage, budget vacances famille",
+image: "assets/blog/budget-voyage-suivi-depenses-vacances.webp", imageAlt: "Un van jaune sur une route de vacances.",
+contenu: `Les vacances sont enfin arrivées. Les valises sont prêtes, l'hébergement est réservé et, idéalement, le budget a été prévu depuis plusieurs mois.
+
+Puis viennent les premiers jours : un restaurant, une excursion, une petite glace, un souvenir, un autre restaurant et une activité que personne n'avait prévue. Pris individuellement, ces achats ne semblent pas particulièrement inquiétants.
+
+Mais au moment de rentrer, le budget initial paraît parfois étonnamment optimiste. Comment profiter pleinement de son voyage sans devoir passer ses vacances à surveiller chaque centime ?
+
+## 1. Distinguez les dépenses déjà payées de celles à venir
+
+Avant de partir, reprenez le budget complet de votre voyage. Il faut distinguer :
+
+- Les frais déjà payés.
+- Les dépenses réservées mais pas encore débitées.
+- Les frais quotidiens à financer.
+- Les éventuels suppléments.
+- Une marge pour les imprévus.
+
+Prenons l'exemple fictif d'un couple qui dispose de 1 600 € pour sept jours de vacances.
+
+| Poste budgétaire | Montant |
+|---|---:|
+| Hébergement | 600 € |
+| Transport | 250 € |
+| Repas | 350 € |
+| Activités | 180 € |
+| Dépenses diverses | 120 € |
+| Marge pour imprévus | 100 € |
+| **Budget total** | **1 600 €** |
+
+Si l'hébergement et le transport ont déjà été financés, il reste 750 € à gérer pendant le séjour. Mais parmi ces 750 €, 100 € sont réservés aux imprévus. Le budget ordinaire disponible pour les dépenses sur place est donc de 650 €.
+
+## 2. Calculez une moyenne quotidienne
+
+Dans notre exemple :
+
+**650 € ÷ 7 jours = environ 92,86 € par jour.**
+
+Cette moyenne ne signifie pas qu'il faut systématiquement dépenser moins de 92,86 € chaque journée. Il est parfaitement possible de consacrer davantage à une excursion et de prévoir une journée plus calme ensuite. Par exemple :
+
+| Journée | Dépenses |
+|---|---:|
+| Jour 1 | 105 € |
+| Jour 2 | 65 € |
+| **Total des deux premiers jours** | **170 €** |
+
+Il reste donc 480 € pour les cinq jours suivants, soit une nouvelle moyenne de 96 € par jour. Le budget évolue selon les dépenses effectivement réalisées. Cette méthode permet de conserver une vision d'ensemble sans devoir transformer les vacances en exercice permanent de comptabilité.
+
+## 3. Vérifiez ce que comprennent réellement les réservations
+
+Certaines dépenses apparaissent seulement lorsque l'on arrive à destination. Il peut notamment s'agir :
+
+- Des taxes de séjour.
+- Des suppléments de stationnement.
+- Des frais de ménage.
+- Des bagages supplémentaires.
+- Des péages.
+- Des frais liés à une location de véhicule.
+- Des activités non comprises.
+- Des équipements à louer.
+
+Certains hébergements ou loueurs peuvent également demander une garantie. Cette garantie ne constitue pas nécessairement une dépense définitive, mais elle peut diminuer temporairement les fonds disponibles.
+
+Il faut donc vérifier les conditions et prévoir suffisamment de trésorerie pour éviter une mauvaise surprise.
+
+## 4. Attention aux frais bancaires à l'étranger
+
+Lorsque vous voyagez hors de Belgique, les conditions d'utilisation de vos moyens de paiement peuvent différer. Avant de partir, renseignez-vous auprès de votre banque concernant :
+
+- Les frais de paiement à l'étranger.
+- Les frais de retrait d'argent.
+- Les taux et commissions de conversion.
+- Les limites de paiement.
+- Les éventuelles restrictions géographiques.
+- Les garanties ou assurances liées à votre carte.
+
+Lorsque vous payez dans une devise étrangère, certains terminaux proposent une conversion immédiate en euros. Comparez les conditions lorsqu'elles sont affichées. Il est souvent intéressant d'examiner l'option de paiement dans la devise locale, mais le coût réel dépend des conditions appliquées.
+
+Vérifiez également la date de débit des dépenses réalisées avec une carte de crédit. Le fait qu'une dépense n'apparaisse pas immédiatement sur votre compte courant ne signifie pas qu'elle n'a pas été effectuée.
+
+## 5. Préservez une marge de sécurité
+
+Les vacances comportent leur part d'imprévus. Une activité annulée, une modification de trajet, une dépense médicale ou un équipement à remplacer peuvent générer des frais supplémentaires.
+
+Avant le départ, vérifiez les couvertures dont vous disposez auprès de votre mutualité et, le cas échéant, de vos assureurs. La réserve de 100 € prévue dans notre exemple sert uniquement à illustrer le principe. Elle ne constitue pas nécessairement une protection suffisante pour tous les voyages.
+
+Le montant dépend notamment de la destination, de la durée du séjour, du nombre de voyageurs et des possibilités d'assistance. Il faut aussi distinguer la marge consacrée aux imprévus du voyage de votre réserve financière destinée aux charges habituelles du foyer.
+
+## 6. Évitez de mettre en difficulté le mois qui suit votre retour
+
+Partir en vacances ne suspend pas les charges habituelles de votre logement. Le loyer, le crédit hypothécaire, les assurances et les abonnements continuent généralement à être dus. Il faut également anticiper les dépenses liées au retour :
+
+- Les courses alimentaires.
+- Les frais de déplacement.
+- La rentrée scolaire.
+- Les factures attendues.
+
+C'est particulièrement important lorsque vos revenus diminuent pendant vos vacances, comme cela peut être le cas pour les ouvriers prenant des jours de vacances annuelles légales en Belgique. Votre budget voyage ne doit donc pas être construit indépendamment de votre budget mensuel.
+
+Les deux doivent fonctionner ensemble.
+
+## 7. Consacrez quelques minutes par jour au suivi
+
+Il ne s'agit pas de passer une heure chaque soir à analyser les dépenses. Quelques minutes peuvent suffire. Additionnez les frais réalisés, consultez le montant encore disponible et vérifiez les prochaines activités prévues.
+
+Si vous constatez un écart, vous pouvez éventuellement modifier certaines décisions pendant le séjour. Cette souplesse constitue précisément l'intérêt du suivi budgétaire. Une fois rentré, conservez le montant total dépensé. Il vous servira à préparer plus efficacement vos prochaines vacances.
+
+## Le défi Aurya de la semaine
+
+Avant votre départ :
+
+1. Calculez le budget complet du voyage.
+2. Distinguez les dépenses déjà payées.
+3. Réservez une marge adaptée aux imprévus.
+4. Déterminez le montant disponible pour chaque journée.
+5. Vérifiez les charges qui vous attendent au retour.
+
+Aurya peut vous aider à intégrer votre voyage dans l'ensemble de votre budget familial ou personnel. Le but n'est pas de compter chaque glace. C'est de pouvoir commander cette glace sans vous demander si vous venez de compromettre le paiement de votre facture d'électricité.
+
+## Pour aller plus loin
+
+- [Charges annuelles : comment les mensualiser sans stress ?](blog/mensualiser-charges-annuelles-budget.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+- [Pécule de vacances des ouvriers : comment le budgéter ?](blog/pecule-vacances-ouvriers-budget-belgique.html)
+- [Budget loisirs : profiter de l'été sans culpabiliser](blog/budget-loisirs-ete-sans-culpabiliser.html)
+
+## Sources
+
+- [Wikifin (FSMA), Cartes de débit et de crédit : démarches à faire avant votre départ](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/paiements-letranger/comment-payer-letranger/cartes-de-debit-et-0)
+- [Wikifin (FSMA), Pouvez-vous payer sans souci à l'étranger ?](https://www.wikifin.be/fr/famille/etudier/letranger/pouvez-vous-payer-sans-souci-letranger)
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+
+Sources consultées le 24/12/2026.` },
+{ id: "budget-loisirs-ete-sans-culpabiliser", date: "2027-07-18T18:00", theme: 'plaisir',
+titre: "Budget loisirs : profiter de l'été sans culpabiliser",
+titreSeo: "Budget loisirs : profiter de l'été sans culpabiliser",
+description: "Comment profiter de l'été avec un budget loisirs maîtrisé ? Découvrez des conseils concrets pour organiser vos sorties selon vos moyens.",
+enBref: "Organisez vos loisirs d'été avec une enveloppe adaptée à vos revenus et conservez une place pour les sorties, les découvertes et les moments partagés.",
+motsCles: "budget loisirs, budget été, activités estivales, loisirs famille Belgique, sorties petit budget, dépenses plaisir, vacances sans se ruiner",
+image: "assets/blog/budget-loisirs-ete-famille.webp", imageAlt: "Des amis partagent un repas autour d'une grande table.",
+contenu: `L'été est une période particulièrement propice aux dépenses plaisir. Les terrasses se remplissent, les invitations se multiplient, les enfants sont en vacances et chaque rayon de soleil semble constituer une excellente justification pour organiser une sortie. Et puis, il y a les réseaux sociaux.
+
+À les regarder, tout le monde semble partir régulièrement en voyage, profiter de restaurants magnifiques et participer à des activités extraordinaires. Sauf qu'un budget ne se construit pas à partir des photographies publiées par les autres.
+
+Il se construit à partir de vos propres moyens et de vos propres envies.
+
+## 1. Arrêtez de considérer les loisirs comme des dépenses interdites
+
+Lorsque je parle de budget, j'insiste régulièrement sur l'importance de prévoir les besoins essentiels et les charges futures. Mais je considère également qu'un budget doit laisser une place à la vie.
+
+Si vos moyens le permettent, il est parfaitement légitime de consacrer une partie de votre argent à des activités qui vous font plaisir. Il ne faut pas attendre d'avoir atteint tous ses objectifs financiers pour commencer à profiter de son existence.
+
+L'équilibre consiste à préserver ses finances tout en conservant une certaine qualité de vie.
+
+## 2. Déterminez votre enveloppe estivale
+
+Plutôt que de décider chaque semaine combien vous pouvez consacrer à une sortie, vous pouvez construire un budget global pour la période estivale. Imaginons une famille disposant de 240 € pour huit semaines de loisirs complémentaires. Cette somme représente une moyenne de 30 € par semaine.
+
+Voici une répartition possible :
+
+| Activité | Budget |
+|---|---:|
+| Deux sorties en famille | 80 € |
+| Restaurants et terrasses | 60 € |
+| Activités des enfants | 40 € |
+| Pique-niques et petites sorties | 30 € |
+| Marge complémentaire | 30 € |
+| **Total** | **240 €** |
+
+Il ne s'agit pas de déterminer à l'avance chaque moment de l'été. Il s'agit de connaître le montant disponible et de choisir les activités qui correspondent le mieux aux envies de la famille.
+
+## 3. Ne dépense pas uniquement parce que c'est l'été
+
+Les dépenses peuvent parfois devenir davantage liées aux circonstances qu'aux envies réelles. On accepte une sortie parce que les autres y participent. On achète quelque chose parce que l'on est en vacances. On commande une consommation supplémentaire parce que l'on se trouve sur une terrasse.
+
+Ce sont de petits plaisirs parfaitement légitimes lorsqu'ils sont choisis. Mais il est utile de distinguer les dépenses qui nous apportent une réelle satisfaction de celles que l'on réalise simplement par automatisme.
+
+Posez-vous cette question : si je devais choisir une seule activité parmi plusieurs propositions, laquelle me ferait réellement le plus plaisir ?
+
+## 4. Prévoyez des loisirs en fonction de leur valeur, pas uniquement de leur prix
+
+Une journée coûteuse peut être extraordinaire. Mais une activité presque gratuite peut l'être également. Les souvenirs les plus agréables ne correspondent pas nécessairement aux dépenses les plus importantes.
+
+Une promenade, un barbecue entre amis, une soirée de jeux ou un pique-nique improvisé peuvent constituer de très bons moments. Cela ne signifie pas que les activités payantes doivent disparaître.
+
+Une famille passionnée par un parc d'attractions pourrait décider de consacrer une grande partie de son budget estival à cette expérience, tout en organisant des sorties moins coûteuses le reste du temps. C'est une manière de concentrer les ressources disponibles sur ce qui compte réellement.
+
+## 5. Apprenez à dire non à certaines dépenses, sans vous justifier
+
+Il arrive que les loisirs proposés par l'entourage ne correspondent pas à votre budget. Il n'est pas nécessaire de dévoiler l'ensemble de votre situation financière pour refuser une activité trop coûteuse. Vous pouvez simplement proposer une alternative. Par exemple :
+
+- Organiser un repas chez vous.
+- Choisir une promenade plutôt qu'une sortie payante.
+- Prévoir un restaurant plus accessible.
+- Reporter une activité à une autre période.
+- Participer uniquement à une partie du programme.
+
+Il est possible d'entretenir une vie sociale riche sans accepter systématiquement toutes les dépenses proposées.
+
+## 6. Faites attention au cumul des petites dépenses estivales
+
+Reprenons un exemple fictif :
+
+- Deux cafés par semaine : 6 €.
+- Deux sorties glace : 12 €.
+- Une livraison de repas : 25 €.
+- Une activité improvisée : 17 €.
+
+Cela représente 60 € par semaine. Sur huit semaines, le montant atteint 480 €. Aucune de ces dépenses ne semble excessive lorsqu'elle est analysée séparément. C'est leur accumulation qu'il faut intégrer au budget. Si ces 480 € sont compatibles avec vos moyens et vos priorités, aucun problème.
+
+Si votre enveloppe disponible est de 240 €, il faudra choisir les activités que vous souhaitez privilégier.
+
+## 7. Préparez la rentrée sans sacrifier entièrement l'été
+
+Les dépenses estivales ne doivent pas faire oublier les prochaines échéances. La rentrée scolaire, les activités sportives, certaines assurances ou les premières dépenses de la saison de chauffage peuvent arriver rapidement.
+
+Si elles sont déjà anticipées, vous pourrez mieux profiter du budget consacré à l'été. Sinon, vérifiez les montants encore nécessaires avant de décider combien consacrer aux activités. Prévoir ces charges à l'avance est probablement l'une des meilleures manières de dépenser sans culpabiliser.
+
+Vous savez que l'argent utilisé pour les loisirs ne devra pas être récupéré ailleurs quelques semaines plus tard.
+
+## Le défi Aurya de la semaine
+
+Préparez une liste de cinq activités que vous souhaitez réaliser cet été. Pour chacune, notez :
+
+1. Son coût complet.
+2. Les personnes avec lesquelles vous souhaitez la partager.
+3. L'importance que vous lui accordez.
+4. Les éventuelles alternatives.
+5. La période durant laquelle vous souhaitez la réaliser.
+
+Inscrivez ensuite votre enveloppe estivale dans Aurya. Un budget n'a pas pour vocation de supprimer les bons moments. Il doit vous aider à les choisir, à les financer et à en profiter réellement.
+
+## Pour aller plus loin
+
+- [La règle 50/30/20 est-elle réaliste pour tous les budgets ?](blog/regle-50-30-20-budget-belgique.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+- [Budget restaurant : se faire plaisir sans tout dépenser](blog/budget-restaurant-plaisir-sans-trop-depenser.html)
+- [Sorties en province de Liège : 10 idées à petit budget](blog/sorties-province-liege-petit-budget.html)
+- [Budget voyage : suivre ses dépenses pendant les vacances](blog/budget-voyage-suivi-depenses-vacances.html)
+
+## Sources
+
+- [Wikifin (FSMA), Qu'est-ce qu'un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/quest-ce-quun-budget)
+- [Wikifin (FSMA), Comment établir un budget ?](https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/budget-et-gestion-de-budget/comment-etablir-un-budget)
+- [Statbel, Enquête sur le budget des ménages 2024](https://statbel.fgov.be/fr/nouvelles/le-logement-premier-poste-de-depenses-des-belges)
+
+Sources consultées le 24/12/2026.` },
+{ id: "epargner-petit-salaire-belgique", date: "2027-07-25T18:00", theme: 'epargne',
+titre: "Épargner avec un petit salaire : des pistes réalistes",
+titreSeo: "Épargner avec un petit salaire : des pistes réalistes",
+description: "Comment épargner avec un petit salaire en Belgique ? Découvrez des pistes réalistes, des exemples chiffrés et des conseils qui respectent vos contraintes.",
+enBref: "Même avec un petit salaire, apprenez à identifier votre marge financière et à construire une épargne progressive lorsque votre situation vous le permet.",
+motsCles: "épargner avec un petit salaire, épargner petit revenu, économies petit budget, épargne mensuelle Belgique, gestion budget serré, réserve financière, premier salaire",
+image: "assets/blog/epargner-petit-salaire-budget-belgique.webp", imageAlt: "Des pièces sortent d'un bocal en verre.",
+contenu: `« Il suffit de mettre 20 % de son salaire de côté. » Ce conseil revient régulièrement dans les articles consacrés aux finances personnelles. Sur le papier, il semble simple.
+
+Dans la réalité, lorsqu'une personne gagne un salaire modeste et doit financer son logement, ses déplacements, ses courses et éventuellement les besoins de ses enfants, la situation est souvent beaucoup plus complexe.
+
+Il n'existe pas de formule magique permettant de transformer un revenu insuffisant en revenu confortable. En revanche, lorsque certaines marges existent, il est possible de les identifier et de construire progressivement une petite réserve.
+
+## 1. Commencez par déterminer votre capacité réelle d'épargne
+
+Il ne faut pas commencer par choisir un montant arbitraire. Il faut d'abord comprendre sa situation. Prenons l'exemple fictif d'une personne disposant de 1 600 € nets par mois.
+
+| Poste de dépense | Montant |
+|---|---:|
+| Logement | 650 € |
+| Énergie, eau et télécommunications | 150 € |
+| Assurances | 50 € |
+| Alimentation et produits ménagers | 300 € |
+| Transport | 90 € |
+| Santé et autres besoins essentiels | 30 € |
+| Provisions annuelles | 180 € |
+| **Total des besoins et provisions** | **1 450 €** |
+
+Il reste 150 € après ces affectations. Cette personne pourrait éventuellement choisir de répartir sa marge ainsi :
+
+- 40 € pour les loisirs.
+- 30 € pour une réserve d'épargne.
+- 80 € pour les variations et dépenses imprévues.
+
+L'objectif de 30 € d'épargne mensuelle correspond davantage à la situation financière présentée qu'un objectif automatique de 320 €, soit 20 % du salaire. Cet exemple reste fictif. Il suppose notamment des frais de logement accessibles à ce montant et l'absence d'autres engagements importants.
+
+## 2. Ne sous-estime pas les petits montants
+
+Une personne qui met 20 € de côté chaque mois aura constitué 240 € après douze mois, sans tenir compte des éventuels intérêts. Voici quelques exemples :
+
+| Épargne mensuelle | Après 6 mois | Après 12 mois | Après 24 mois |
+|---|---:|---:|---:|
+| 10 € | 60 € | 120 € | 240 € |
+| 20 € | 120 € | 240 € | 480 € |
+| 30 € | 180 € | 360 € | 720 € |
+| 50 € | 300 € | 600 € | 1 200 € |
+
+Ces sommes ne permettront pas de financer tous les imprévus. Mais elles peuvent, selon la situation, éviter de devoir recourir à un crédit pour certaines petites dépenses urgentes. Ce qui compte au départ, c'est de créer progressivement une capacité d'anticipation.
+
+## 3. Donnez un premier objectif à votre épargne
+
+Lorsqu'on dispose de peu de moyens, un objectif trop important peut sembler décourageant. Plutôt que de se fixer immédiatement un objectif de plusieurs milliers d'euros, il peut être intéressant de commencer par une petite étape. Par exemple, constituer une première réserve de 100 €.
+
+Ensuite, si les possibilités financières le permettent, atteindre 250 €, puis éventuellement 500 €. Ces montants ne sont pas des seuils de sécurité universels. Ils constituent simplement des étapes intermédiaires qui permettent de mesurer les progrès réalisés.
+
+Le montant de précaution nécessaire dépend de vos propres charges, de vos responsabilités et de la stabilité de vos revenus.
+
+## 4. Réexaminez les dépenses récurrentes
+
+Lorsque les revenus sont modestes, une économie durable de 10 € ou 20 € par mois peut avoir un impact intéressant. Commencez par examiner :
+
+- Les abonnements inutilisés.
+- Les contrats de télécommunication.
+- Les frais bancaires.
+- Les options payantes inutiles.
+- Les dépenses devenues automatiques.
+- Les coûts liés aux déplacements, lorsqu'une alternative existe.
+
+Il faut toutefois rester réaliste. Toutes les charges ne peuvent pas être supprimées. Une personne vivant dans une commune rurale ne peut pas nécessairement renoncer à sa voiture. Un logement moins cher n'est pas toujours disponible. Certaines dépenses de santé ne peuvent pas être reportées.
+
+L'économie doit être adaptée aux possibilités concrètes. Il ne faut jamais compromettre un besoin essentiel ou une protection indispensable pour atteindre artificiellement un objectif d'épargne.
+
+## 5. Utilisez les revenus exceptionnels sans compter sur eux
+
+Lorsqu'un revenu exceptionnel est effectivement perçu, il peut parfois permettre de renforcer une réserve. Cela peut concerner un cadeau d'argent, une prime ou un remboursement déjà reçu. Mais avant de décider combien épargner, vérifiez si cette somme doit couvrir des dépenses imminentes.
+
+Prenons l'exemple d'une rentrée exceptionnelle de 300 €. Si 240 € sont nécessaires pour payer une facture annuelle, la somme potentiellement disponible ne représente plus que 60 €. Il ne faut pas afficher 300 € d'épargne supplémentaire si l'argent est déjà destiné à une obligation financière.
+
+## 6. Lorsque vous ne pouvez rien épargner
+
+Certaines périodes de la vie ne permettent tout simplement pas de mettre de l'argent de côté. C'est une réalité qu'il faut reconnaître. Si vos ressources ne suffisent pas à financer les besoins essentiels du foyer, la priorité consiste à analyser le déséquilibre et à rechercher des solutions.
+
+Il peut être pertinent de vérifier vos droits sociaux, de contacter votre CPAS ou de solliciter un accompagnement adapté. Si des dettes s'accumulent, un service agréé de médiation de dettes peut également vous aider à examiner votre situation.
+
+N'attendez pas que les difficultés deviennent insurmontables. Faire l'autruche ne réduit pas les factures. Et emprunter régulièrement de l'argent uniquement pour afficher une épargne sur un autre compte ne constitue pas une amélioration réelle de sa situation financière.
+
+## 7. Apprenez à adapter votre épargne lorsque vos revenus évoluent
+
+Ce principe est particulièrement intéressant pour les jeunes adultes qui commencent à travailler. Lorsqu'on reçoit son premier salaire, il est tentant d'augmenter immédiatement ses dépenses pour profiter de cette nouvelle autonomie. C'est parfaitement compréhensible.
+
+Il est néanmoins utile d'identifier une petite partie du revenu que l'on pourrait réserver aux futurs projets, une fois les besoins essentiels financés. Plus tard, si le salaire augmente ou qu'une charge disparaît, vous pourrez réexaminer cette répartition. L'épargne doit évoluer avec vos moyens.
+
+Elle ne doit pas devenir une obligation identique chaque mois, indépendamment de votre situation.
+
+## Le défi Aurya de la semaine
+
+Identifiez le montant que vous pourriez épargner sans déséquilibrer votre budget. Même si ce montant est actuellement de zéro, ce travail n'est pas inutile. Il permet de comprendre ce qui limite votre capacité financière et d'identifier les éléments sur lesquels vous pourriez éventuellement agir.
+
+Si une marge existe, choisissez un objectif progressif et intégrez-le dans Aurya. Il n'y a pas de honte à commencer avec quelques euros. Il n'y a pas non plus de honte à devoir attendre que la situation le permette. Un budget se construit dans la durée.
+
+Et chaque amélioration compte, quelle que soit sa taille.
+
+## Pour aller plus loin
+
+- [Reste à vivre : comment calculer son budget disponible ?](blog/reste-a-vivre-calcul-budget-disponible.html)
+- [La règle 50/30/20 est-elle réaliste pour tous les budgets ?](blog/regle-50-30-20-budget-belgique.html)
+- [Épargne de précaution : combien mettre de côté en Belgique ?](blog/epargne-precaution-belgique.html)
+- [Épargner pour un projet : comment fixer un objectif ?](blog/epargner-projet-objectifs-epargne.html)
+- [Budget à un seul revenu : exemple concret pour une famille](blog/budget-famille-un-seul-revenu-belgique.html)
+
+## Sources
+
+- [Wikifin (FSMA), Checklist : Épargne](https://www.wikifin.be/fr/epargner-et-investir/compte-depargne/checklist-epargne)
+- [Wikifin (FSMA), Pourquoi épargner ?](https://www.wikifin.be/fr/epargner-et-investir/compte-depargne/pourquoi-epargner)
+- [Service public de Wallonie, Services de médiation de dettes](https://actionsociale.wallonie.be/home/thematiques/mediation-de-dettes/service-de-mediation-de-dettes.html)
+- [Service public de Wallonie, Mon budget, portail des familles monoparentales](https://famillemonoparentale.wallonie.be/home/droits-et-soutiens-aux-familles/mon-budget.html)
 
 Sources consultées le 24/12/2026.` },
 ];

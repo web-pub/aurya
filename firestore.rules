@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-041
+// Projet : Aurya — Version V01-042
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -47,7 +47,7 @@ service cloud.firestore {
         || get(/databases/$(database)/documents/membres_fiches/$(userId)).data.vuLe < request.time - duration.value(365, 'd'))));
     }
 
-    // Fiche du membre vue par l'admin : aucun montant (V01-041)
+    // Fiche du membre vue par l'admin : aucun montant (V01-042)
     function ficheValide() {
       let d = request.resource.data;
       return d.prenom is string && d.prenom.size() <= 100 && d.email is string && d.email.size() <= 200
@@ -64,11 +64,17 @@ service cloud.firestore {
       allow delete: if estAdmin() || (authOK() && request.auth.uid == userId);
     }
 
-    // Coffre des mots de passe par défaut : lu par le super admin seul.
-    // Le membre peut seulement effacer sa ligne (après un changement).
+    // Coffre des mots de passe : lu par le super admin seul. Un compte à identifiant (sans
+    // vraie adresse e-mail) y met sa copie à jour quand il change de mot de passe, sans la relire.
     match /mots_de_passe/{userId} {
       allow read: if estSuper();
       allow create, update: if estAdmin(); // l'admin qui crée un compte y dépose le mot de passe, sans pouvoir relire
+      allow create, update: if authOK() && request.auth.uid == userId
+        && request.auth.token.email.matches('.*@membres[.]aurya-app[.]local')
+        && request.resource.data.keys().hasOnly(['identifiant','mdp','majLe'])
+        && request.resource.data.identifiant is string && request.resource.data.identifiant.size() <= 200
+        && request.resource.data.mdp is string && request.resource.data.mdp.size() <= 200
+        && request.resource.data.majLe is string && request.resource.data.majLe.size() <= 40;
       allow delete: if estAdmin() || (authOK() && request.auth.uid == userId);
     }
 

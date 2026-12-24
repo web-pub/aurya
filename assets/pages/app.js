@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-041. Script de la page app.html */
+/* Projet : Aurya — Version V01-042. Script de la page app.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let profile = null;
 let items = [];
@@ -187,7 +187,7 @@ async function doChangePassword(oldPwd, newPwd){
   saveProfile();
   // Retire aussi le champ côté Firestore (saveProfile ne fait que fusionner, il n'efface pas les champs absents)
   if(currentUser) userDocRef().update({ "profile._pwdPlain": firebase.firestore.FieldValue.delete(), "profile.mdpDefaut": firebase.firestore.FieldValue.delete() }).catch(()=>{});
-  fbDb.collection("mots_de_passe").doc(currentUser.uid).delete().catch(()=>{}); // la copie du coffre n'est plus valable
+  await copieCoffre(fbDb, currentUser, newPwd);
 }
 
 /* ---------------------------------- ROI (Règlement d'Ordre Intérieur) — validation obligatoire ---------------------------------- */
@@ -248,11 +248,12 @@ function renderPwdExpired(){
       <div class="card">
         <h2 class="display" style="font-size:18px;margin-bottom:8px;">Mot de passe à renouveler</h2>
         <p class="muted" style="font-size:14px;margin-bottom:16px;">Pour la sécurité de vos données, le mot de passe change chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Choisissez-en un nouveau pour continuer.</p>
+        <p class="muted" style="font-size:14px;margin-bottom:16px;">${avisMotDePasse(currentUser)}</p>
         <div class="field"><span>Mot de passe actuel</span>
           <div class="pwd-field"><input id="pwd-current" type="password" autocomplete="current-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-current"></button></div>
         </div>
         <div style="height:10px;"></div>
-        <div class="field"><span>Nouveau mot de passe (12 caractères minimum)</span>
+        <div class="field"><span>Nouveau mot de passe (10 caractères minimum)</span>
           <div class="pwd-field"><input id="pwd-new" type="password" autocomplete="new-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-new"></button></div>
         </div>
         <p id="pwd-feedback" style="display:none;font-size:13px;margin-top:8px;"></p>
@@ -278,7 +279,7 @@ function attachPwdExpiredListeners(){
     const feedback = document.getElementById("pwd-feedback");
     feedback.style.display = "none";
     if(!oldPwd || newPwd.length < PWD_MIN){
-      feedback.textContent = "Indiquez votre mot de passe actuel et un nouveau mot de passe d'au moins 12 caractères.";
+      feedback.textContent = "Indiquez votre mot de passe actuel et un nouveau mot de passe d'au moins 10 caractères.";
       feedback.style.color = "var(--coral)"; feedback.style.display = "block";
       return;
     }
@@ -1600,12 +1601,12 @@ function renderProfil(){
 
     <div class="card card-narrow">
       <h3 class="display" style="font-size:16px;margin-bottom:6px;">Changer mon mot de passe</h3>
-      <p class="muted-dark" style="font-size:12px;margin-bottom:14px;">Choisissez un mot de passe que vous êtes seul(e) à connaître.</p>
+      <p class="muted-dark" style="font-size:12px;margin-bottom:14px;">${avisMotDePasse(currentUser)}</p>
       <div class="field"><span>Mot de passe actuel</span>
         <div class="pwd-field"><input id="pwd-current" type="password" autocomplete="current-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-current"></button></div>
       </div>
       <div style="height:10px;"></div>
-      <div class="field"><span>Nouveau mot de passe (12 caractères minimum)</span>
+      <div class="field"><span>Nouveau mot de passe (10 caractères minimum)</span>
         <div class="pwd-field"><input id="pwd-new" type="password" autocomplete="new-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-new"></button></div>
       </div>
       <p id="pwd-feedback" style="display:none;font-size:13px;margin-top:8px;"></p>
@@ -1752,7 +1753,7 @@ function attachProfilListeners(){
     const feedback = document.getElementById("pwd-feedback");
     feedback.style.display = "none";
     if(!oldPwd || newPwd.length < PWD_MIN){
-      feedback.textContent = "Indiquez votre mot de passe actuel et un nouveau mot de passe d'au moins 12 caractères.";
+      feedback.textContent = "Indiquez votre mot de passe actuel et un nouveau mot de passe d'au moins 10 caractères.";
       feedback.style.color = "var(--coral)"; feedback.style.display = "block";
       return;
     }
@@ -1907,7 +1908,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${situation}</span>
-          <span class="version-tag">V01-041</span>
+          <span class="version-tag">V01-042</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">

@@ -127,9 +127,9 @@ function genererMotDePasse(){
   return Array.from(v, x=> car[x % car.length]).join("");
 }
 
-/* Mot de passe : 12 caractères au moins, à changer chaque trimestre
+/* Mot de passe : 10 caractères au moins, à changer chaque trimestre
    (1er janvier, 1er avril, 1er juillet, 1er octobre), comme sur le site des Cabots. */
-const PWD_MIN = 12;
+const PWD_MIN = 10;
 function debutTrimestre(d = new Date()){ return new Date(d.getFullYear(), Math.floor(d.getMonth()/3)*3, 1); }
 function motDePasseExpire(profile){
   const d = new Date((profile && profile.pwdChangedAt) || NaN);
@@ -151,12 +151,27 @@ async function dateMdpFirebase(user){
     return ms ? new Date(ms).toISOString() : null;
   }catch(e){ return null; }
 }
+/* COFFRE (règle d'Hélène, ne pas retirer) : le super admin voit le mot de passe actuel des comptes
+   à identifiant (créés par lui ou par l'admin, sans adresse e-mail pour les dépanner). La copie est
+   faite à chaque changement, et la personne le lit avant de choisir son mot de passe.
+   Un compte créé avec une adresse e-mail n'est jamais copié : il se dépanne seul par e-mail. */
+const AVIS_COFFRE = "Votre identifiant n'a pas d'adresse e-mail. Pour pouvoir vous dépanner, Hélène Laruelle (super admin) garde une copie de ce mot de passe, visible par elle seule. Choisissez-en un que vous n'utilisez nulle part ailleurs.";
+function avisMotDePasse(user){ return compteAvecEmail(user) ? "Choisissez un mot de passe que vous êtes seul(e) à connaître." : AVIS_COFFRE; }
+async function copieCoffre(db, user, mdp, identifiant){
+  const ligne = db.collection("mots_de_passe").doc(user.uid);
+  if(compteAvecEmail(user)) return ligne.delete().catch(()=>{});
+  const donnees = { identifiant: identifiant || user.email.split("@")[0], mdp, majLe: new Date().toISOString() };
+  for(let i = 0; i < 3; i++){ try{ return await ligne.set(donnees); }catch(e){ if(i === 2) console.error("Coffre", e.code || e); else await new Promise(r=> setTimeout(r, 600)); } }
+}
 /* Rôle de la fiche admins : le compte d'origine porte « super_admin » (ou rien) */
 function estRoleSuper(fiche){ return ["superadmin", "super_admin"].includes((fiche && fiche.role) || "superadmin"); }
 /* Compte créé avec une vraie adresse e-mail (et non un identifiant attribué) */
 function compteAvecEmail(user){ return !!(user && user.email && !user.email.endsWith("@"+AURYA_AUTH_DOMAIN)); }
 /* Connexion : une adresse e-mail est prise telle quelle, un identifiant est converti */
-function loginToEmail(v){ v = (v||"").trim(); return v.includes("@") ? v.toLowerCase() : identifiantToEmail(v); }
+/* « HeleneL » est le nom de connexion du super admin, comme sur ses autres sites.
+   Firebase garde l'identifiant d'origine : la protection des adresses empêche de le renommer. */
+const NOMS_DE_CONNEXION = { "helenel": "helene2406" };
+function loginToEmail(v){ v = (v||"").trim(); v = NOMS_DE_CONNEXION[v.toLowerCase()] || v; return v.includes("@") ? v.toLowerCase() : identifiantToEmail(v); }
 
 function initFirebaseApp(){
   if(!FIREBASE_READY) return false;
@@ -178,8 +193,8 @@ function translateAuthError(code){
   const map = {
     "auth/email-already-in-use": "Cette adresse ou cet identifiant a déjà un compte. Connectez-vous, ou utilisez « Mot de passe oublié ».",
     "auth/invalid-email": "Adresse e-mail ou identifiant invalide.",
-    "auth/weak-password": "Mot de passe trop court : 12 caractères au minimum.",
-    "auth/password-does-not-meet-requirements": "Mot de passe trop faible : 12 caractères au minimum.",
+    "auth/weak-password": "Mot de passe trop court : 10 caractères au minimum.",
+    "auth/password-does-not-meet-requirements": "Mot de passe trop faible : 10 caractères au minimum.",
     "auth/wrong-password": "Identifiant ou mot de passe incorrect.",
     "auth/user-not-found": "Identifiant ou mot de passe incorrect.",
     "auth/invalid-credential": "Identifiant ou mot de passe incorrect.",

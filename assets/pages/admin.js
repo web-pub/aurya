@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-041. Script de la page admin.html */
+/* Projet : Aurya — Version V01-042. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -80,9 +80,9 @@ function render(){
 function renderMdpAdmin(app){
   app.innerHTML = `<div class="center-screen"><div class="card" style="max-width:420px;width:100%;">
     <h2 class="display" style="font-size:18px;margin-bottom:8px;">Mot de passe à changer</h2>
-    <p class="muted" style="font-size:14px;line-height:1.6;">À la première connexion, puis chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre).</p>
+    <p class="muted" style="font-size:14px;line-height:1.6;">À la première connexion, puis chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Le super admin garde une copie de ce mot de passe dans le coffre.</p>
     <div class="field"><label for="am-ancien">Mot de passe actuel</label><input id="am-ancien" type="password" autocomplete="current-password" /></div><div style="height:10px;"></div>
-    <div class="field"><label for="am-nouveau">Nouveau mot de passe (12 caractères minimum)</label><input id="am-nouveau" type="password" autocomplete="new-password" /></div>
+    <div class="field"><label for="am-nouveau">Nouveau mot de passe (10 caractères minimum)</label><input id="am-nouveau" type="password" autocomplete="new-password" /></div>
     <p class="compte-info" id="am-info" role="status" hidden></p><div style="height:14px;"></div>
     <button class="btn btn-primary" id="am-ok" style="width:100%;">Changer et continuer</button>
     <button class="btn btn-ghost" id="am-sortir" style="width:100%;margin-top:8px;">Se déconnecter</button></div></div>`;
@@ -90,11 +90,11 @@ function renderMdpAdmin(app){
   document.getElementById("am-sortir").addEventListener("click", logout);
   document.getElementById("am-ok").addEventListener("click", async ()=>{
     const ancien = document.getElementById("am-ancien").value, nouveau = document.getElementById("am-nouveau").value;
-    if(nouveau.length < PWD_MIN || nouveau === ancien){ info("Choisissez un nouveau mot de passe d'au moins 12 caractères, différent de l'actuel."); return; }
+    if(nouveau.length < PWD_MIN || nouveau === ancien){ info("Choisissez un nouveau mot de passe d'au moins 10 caractères, différent de l'actuel."); return; }
     try{
       await currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(currentUser.email, ancien));
       await currentUser.updatePassword(nouveau);
-      fbDb.collection("mots_de_passe").doc(currentUser.uid).delete().catch(()=>{});
+      await copieCoffre(fbDb, currentUser, nouveau);
       appStage = "app"; purgerFormulaires(); render();
     }catch(e){ info(translateAuthError(e.code)); }
   });
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-041</span>
+          <span class="version-tag">V01-042</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -643,7 +643,7 @@ function attachDemandesListeners(){
       const feedback = document.getElementById("create-feedback");
       feedback.style.display = "none";
       if(!identifiant || password.length < PWD_MIN){
-        feedback.textContent = "Identifiant requis, mot de passe de 12 caractères minimum.";
+        feedback.textContent = "Identifiant requis, mot de passe de 10 caractères minimum.";
         feedback.style.color = "var(--coral)"; feedback.style.display = "block";
         return;
       }
@@ -1032,8 +1032,8 @@ let adminsList = null, adminCree = null;
 function renderAdmins(){
   if(adminsList === null) return "";
   return `
-    ${adminsList.map(a=>`<div class="card between"><strong>${esc(a.identifiant || (a.id===currentUser.uid? "Super admin" : "Compte admin"))}</strong><span class="status-badge">${estRoleSuper(a)? "Super Admin" : "Admin"}</span></div>`).join("")}
-    ${adminCree? `<div class="card dashed"><p style="margin:0 0 6px;"><strong>Compte créé.</strong> À noter maintenant :</p><p style="margin:0;">Identifiant : <strong>${esc(adminCree.identifiant)}</strong><br>Mot de passe par défaut : <strong>${esc(adminCree.mdp)}</strong></p><p class="muted" style="font-size:13px;margin:8px 0 0;">Il est à changer à la première connexion. Il reste visible dans l'onglet « Mots de passe » jusque-là.</p></div>` : ""}
+    ${adminsList.map(a=>`<div class="card between"><strong>${esc(a.identifiant || (a.id===currentUser.uid? "HeleneL" : "Compte admin"))}</strong><span class="status-badge">${estRoleSuper(a)? "Super Admin" : "Admin"}</span></div>`).join("")}
+    ${adminCree? `<div class="card dashed"><p style="margin:0 0 6px;"><strong>Compte créé.</strong> À noter maintenant :</p><p style="margin:0;">Identifiant : <strong>${esc(adminCree.identifiant)}</strong><br>Mot de passe par défaut : <strong>${esc(adminCree.mdp)}</strong></p><p class="muted" style="font-size:13px;margin:8px 0 0;">Il est à changer à la première connexion. L'onglet « Mots de passe » garde toujours l'actuel.</p></div>` : ""}
     <div class="card"><h3 class="display" style="font-size:16px;margin-bottom:8px;">Créer un compte admin</h3>
       <p class="muted" style="font-size:14px;">Pour le travail courant : membres, messages, blog, conseils. Ce compte ne voit ni les mots de passe ni les comptes admin.</p>
       <div class="field"><label for="adm-id">Identifiant</label><input id="adm-id" value="${adminsList.some(a=>a.identifiant==="Admin")? "" : "Admin"}" /></div>
@@ -1072,7 +1072,7 @@ async function chargerCoffre(){
 function renderMotsDePasse(){
   if(coffre === null || !Array.isArray(membersList)) return "";
   if(coffre.length===0){
-    return `<div class="card"><p class="muted" style="text-align:center;margin:0;">Le coffre est vide. Il garde le mot de passe par défaut d'un compte que vous créez, jusqu'à ce que le membre le change.</p></div>`;
+    return `<div class="card"><p class="muted" style="text-align:center;margin:0;">Le coffre est vide. Il garde le mot de passe actuel des comptes à identifiant. Les comptes créés avec une adresse e-mail n'y sont pas : ils se dépannent par e-mail.</p></div>`;
   }
   const withPwd = coffre.map(c=>({ ...c, profile:(membersList.find(m=>m.uid===c.uid)||{profile:{ prenom:c.identifiant }}).profile }));
   return `
@@ -1160,7 +1160,7 @@ function attachAjouterMembreListeners(){
       const pwdVal = document.getElementById("add-password").value;
       const feedback = document.getElementById("add-feedback");
       if(!idVal || pwdVal.length < PWD_MIN){
-        feedback.textContent = "Identifiant requis, mot de passe de 12 caractères minimum.";
+        feedback.textContent = "Identifiant requis, mot de passe de 10 caractères minimum.";
         feedback.style.color = "var(--coral)"; feedback.style.display="block";
         return;
       }
