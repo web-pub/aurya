@@ -43,6 +43,7 @@ const T=[
 ['admin ne peut pas donner l’accord à la place du membre',()=>non(updateDoc(doc(adm,'auryaUsers/m1'),{'profile.consentementAdmin':true}))],
 ['admin lit les fiches',()=>ok(getDocs(collection(adm,'membres_fiches')))],
 ['membre met à jour sa fiche',()=>ok(setDoc(doc(m1,'membres_fiches/m1'),{prenom:'A',email:'a',derniereConnexion:'x',consentementAdmin:false,suppressionDemandee:false,vuLe:serverTimestamp()},{merge:true}))],
+['fiche : en plus ou en moins accepté, montant refusé',async()=>{const v={prenom:'A',email:'a',derniereConnexion:'x',consentementAdmin:false,suppressionDemandee:false,vuLe:serverTimestamp()}, r=doc(m1,'membres_fiches/m1'); await ok(setDoc(r,{...v,etatBudget:'negatif'},{merge:true})); await non(setDoc(r,{...v,etatBudget:'-350'},{merge:true})); await non(setDoc(r,{...v,etatBudget:-350},{merge:true})); await non(setDoc(r,{...v,solde:-350},{merge:true}));}],
 ['membre antidate sa connexion : refusé',()=>non(updateDoc(doc(m1,'membres_fiches/m1'),{vuLe:Timestamp.fromMillis(1)}))],
 ['membre se désarchive : refusé',()=>non(updateDoc(doc(m1,'membres_fiches/m1'),{archived:false}))],
 ['membre lit une autre fiche : refusé',()=>non(getDoc(doc(m1,'membres_fiches/m2')))],

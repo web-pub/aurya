@@ -1,5 +1,5 @@
 // ===================================================================
-// Projet : Aurya — Version V01-048
+// Projet : Aurya — Version V01-049
 // Onglet « Blog » de l'administration (règle fixe d'Hélène, ne pas retirer).
 // Deux sous-onglets : « Blog public » (visible sans connexion) et « Infos
 // membres » (réservé aux membres connectés). Les pages publiques sont refaites
@@ -104,7 +104,7 @@ async function ecrire(id, donnees) {
 const versDonnees = a => ({ titre: a.titre, titreSeo: a.titreSeo || '', description: a.description || '', enBref: a.enBref, theme: a.theme, contenu: a.contenu, image: a.image || '', imageAlt: a.imageAlt || '', motsCles: a.motsCles || '', datePublication: a.date, brouillon: !!a.brouillon });
 
 async function ajouterDepart(liste) {
-  try { for (const a of liste) await ecrire(a.id, versDonnees({ ...a, date: depuisChamp(a.date), brouillon: !a.enLigne })); message = 'Articles ajoutés. Les anciens conseils sont en ligne à leur date ; les nouveaux sont en brouillon, à relire puis à programmer.'; }
+  try { for (const a of liste) await ecrire(a.id, versDonnees({ ...a, date: depuisChamp(a.date), brouillon: !a.enLigne && depuisChamp(a.date) <= new Date() })); message = 'Articles ajoutés et programmés à leur date. Ils paraîtront seuls. Pour en retenir un, touchez « Repasser en brouillon ».'; }
   catch (e) { echec('Ajout refusé', e); }
   listeArticles();
 }

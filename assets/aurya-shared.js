@@ -368,6 +368,14 @@ function fmt(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumF
 function fmtPrecise(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"; }
 function fmtNumberOnly(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function monthKey(y,m){ return `${y}-${String(m+1).padStart(2,"0")}`; }
+/* Même calcul pour le membre et pour l'admin : revenus prévus moins dépenses et épargne prévues */
+function etatDuBudget(postes, projets){
+  const actifs = postes.filter(i=> itemEstActif(i) && (i.type==="revenu" || i.type==="depense"));
+  if(!actifs.length) return "vide";
+  const solde = actifs.reduce((s,i)=> s + (i.type==="revenu" ? 1 : -1) * monthlyEquivalent(i), 0)
+    - projets.reduce((s,p)=> p.termine ? s : s + (Number(p.suggestionMensuelle)||0), 0);
+  return Math.round(solde*100) < 0 ? "negatif" : "positif";
+}
 function monthlyEquivalent(item){ const m=Number(item.montant)||0; return item.frequence==="annuel"? m/12 : m; }
 /* Un poste avec une date de fin (ex: fin de crédit) ne compte plus dans les totaux
    une fois cette date dépassée — utile pour les crédits, abonnements à durée limitée... */

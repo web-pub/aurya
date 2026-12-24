@@ -5,7 +5,7 @@ const DEFAULT_ROI = `En utilisant Aurya, vous acceptez le présent règlement d'
 
 2. Si vous indiquez avoir des enfants (année de naissance, niveau d'étude), vous le faites en tant que représentant légal, dans le seul but de personnaliser votre budget. Ces données bénéficient de la même confidentialité que le reste de votre profil.
 
-3. Hélène ne voit vos revenus, vos dépenses et vos projets que si vous l'y autorisez dans votre profil. Vous pouvez retirer cette autorisation à tout moment. Sans elle, Hélène voit seulement votre prénom, votre e-mail, votre dernière connexion et les messages que vous lui écrivez.
+3. Hélène ne voit vos revenus, vos dépenses et vos projets que si vous l'y autorisez dans votre profil. Vous pouvez retirer cette autorisation à tout moment. Sans elle, Hélène voit seulement votre prénom, votre e-mail, votre dernière connexion, les messages que vous lui écrivez et si votre budget prévu est en plus ou en moins, sans aucun montant. Cette dernière information lui sert à vous proposer son aide ; vous pouvez la masquer dans votre profil.
 
 4. Les conseils donnés par Hélène, que ce soit via le chat, un rendez-vous ou la page Conseils, sont donnés à titre purement informatif et indicatif. Ils ne remplacent pas l'avis d'un professionnel agréé (comptable, conseiller financier, avocat). Hélène Laruelle n'exerce pas la profession réglementée d'expert-comptable ni de conseiller en placements.
 

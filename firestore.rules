@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-047
+// Projet : Aurya — Version V01-049
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -47,20 +47,21 @@ service cloud.firestore {
         || get(/databases/$(database)/documents/membres_fiches/$(userId)).data.vuLe < request.time - duration.value(365, 'd'))));
     }
 
-    // Fiche du membre vue par l'admin : aucun montant (V01-047)
+    // Fiche du membre vue par l'admin : aucun montant, seulement « en plus » ou « en moins » (V01-049)
     function ficheValide() {
       let d = request.resource.data;
       return d.prenom is string && d.prenom.size() <= 100 && d.email is string && d.email.size() <= 200
         && d.derniereConnexion is string && d.derniereConnexion.size() <= 40
-        && d.consentementAdmin is bool && d.suppressionDemandee is bool && d.vuLe == request.time;
+        && d.consentementAdmin is bool && d.suppressionDemandee is bool
+        && d.get('etatBudget', '') in ['', 'positif', 'negatif', 'vide', 'masque'] && d.vuLe == request.time;
     }
     match /membres_fiches/{userId} {
       allow read: if estAdmin() || (authOK() && request.auth.uid == userId);
       allow create: if estAdmin() || (authOK() && request.auth.uid == userId && ficheValide()
         && exists(/databases/$(database)/documents/auryaUsers/$(userId))
-        && request.resource.data.keys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion','vuLe']));
+        && request.resource.data.keys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','etatBudget','derniereConnexion','vuLe']));
       allow update: if estAdmin() || (authOK() && request.auth.uid == userId && ficheValide()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion','vuLe']));
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','etatBudget','derniereConnexion','vuLe']));
       allow delete: if estAdmin() || (authOK() && request.auth.uid == userId);
     }
 

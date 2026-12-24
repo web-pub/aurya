@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-048. Script de la page admin.html */
+/* Projet : Aurya — Version V01-049. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-048</span>
+          <span class="version-tag">V01-049</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -215,7 +215,7 @@ async function loadMembers(){
     const list = [];
     fiches.forEach(doc=>{
       const f = doc.data(), d = budgets[doc.id];
-      list.push({ uid: doc.id, partage: !!d, archived: !!f.archived, vuLe: f.vuLe && f.vuLe.toDate ? +f.vuLe.toDate() : 0,
+      list.push({ uid: doc.id, partage: !!d, etat: d ? etatDuBudget(objets(d.items), objets(d.projects)) : f.etatBudget, archived: !!f.archived, vuLe: f.vuLe && f.vuLe.toDate ? +f.vuLe.toDate() : 0,
         profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
         items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
     });
@@ -264,6 +264,17 @@ function renderSuppressionsBlock(){
   </div>`;
 }
 
+/* Budget prévu en plus ou en moins : visible pour tous les membres, sans montant */
+const ETATS = { negatif:["− En négatif","pill-coral"], positif:["+ En positif","pill-green"], vide:["Budget vide","pill-neutre"], masque:["Masqué par le membre","pill-neutre"] };
+const etatMembre = m => ETATS.hasOwnProperty(m.etat) ? ETATS[m.etat] : ["Connu à sa prochaine connexion","pill-neutre"];
+const pillEtat = m => `<span class="pill ${etatMembre(m)[1]}">${etatMembre(m)[0]}</span>`;
+function renderAAiderBlock(actifs){
+  const n = e => actifs.filter(m=>m.etat===e).length, l = actifs.filter(m=>m.etat==="negatif"), reste = actifs.length - l.length - n("positif");
+  return `<div class="card" id="a-aider" style="margin-bottom:16px;${l.length?'border-color:var(--coral);':''}">
+    <h3 class="display" style="font-size:15px;margin-bottom:6px;">Membres à aider (${l.length})</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 ${l.length?10:0}px;">Budget prévu : ${l.length} en négatif, ${n("positif")} en positif, ${reste} sans information.</p>
+    ${l.map(m=>`<div class="between" style="margin-bottom:8px;"><span style="font-size:14px;">${esc(m.profile.prenom||"(sans prénom)")}</span><button class="btn btn-ghost" data-select-member="${esc(m.uid)}">Ouvrir et écrire</button></div>`).join("")}</div>`;
+}
 function renderMembres(){
   if(selectedMember) return renderMemberDetail(selectedMember);
   if(membersList === null || membersList === "loading"){
@@ -274,14 +285,15 @@ function renderMembres(){
   }
   const archives = membersList.filter(m=>m.archived);
   const actifs = membersList.filter(m=>!m.archived);
-  const visibles = showArchivedMembers ? membersList : actifs;
+  const rang = m => m.etat==="negatif" ? 0 : 1;
+  const visibles = [...(showArchivedMembers ? membersList : actifs)].sort((a,b)=> rang(a)-rang(b)); // les budgets en négatif d'abord
 
   const toggleRow = `
     <div class="row" style="justify-content:flex-end;margin-bottom:12px;">
       <button class="btn btn-ghost" id="btn-toggle-archived" style="font-size:12px;padding:6px 12px;">${showArchivedMembers? 'Masquer les archivés' : `Voir aussi les membres archivés (${archives.length})`}</button>
     </div>`;
 
-  return renderInactifsBlock() + renderAnniversairesBlock() + renderSuppressionsBlock() + (archives.length>0? toggleRow : "") + visibles.map(m=>{
+  return renderInactifsBlock() + renderAnniversairesBlock() + renderSuppressionsBlock() + renderAAiderBlock(actifs) + (archives.length>0? toggleRow : "") + visibles.map(m=>{
     const t = computeTotalsFor(m.items, m.projects);
     const consent = m.profile.consentementAdmin;
     return `
@@ -291,7 +303,8 @@ function renderMembres(){
         <span class="muted-dark" style="font-size:12px;margin-left:8px;">${esc(m.profile.email||"")}</span>
         <p class="muted-dark" style="font-size:11px;margin:2px 0 0;">${formatDerniereConnexion(m.profile.derniereConnexion)}</p>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
+      <div class="member-etat">
+        ${pillEtat(m)}
         ${!m.partage? "" : `<span style="font-size:13px;font-weight:700;color:${t.prevSolde>=0?'var(--green)':'var(--coral)'};">${t.prevSolde>=0?'+':''}${fmt(t.prevSolde)}/mois</span>`}
         <span class="${consent?'consent-yes':'consent-no'}" style="font-size:12px;">${consent? 'Conseil autorisé' : 'Budget privé'}</span>
       </div>
@@ -317,6 +330,7 @@ function renderMemberDetail(m){
     <div class="card" style="background:linear-gradient(135deg, var(--card-light), var(--card));margin-bottom:16px;">
       <h2 class="display" style="font-size:20px;">${esc(m.profile.prenom||"(sans prénom)")}</h2>
       <p class="muted-dark" style="font-size:13px;">${esc(m.profile.email||"")}</p>
+      <p style="margin-top:8px;">${pillEtat(m)}</p>
       <p class="muted" style="font-size:13px;margin-top:6px;">
         ${m.profile.situation==="couple"? `En couple · ${Number(m.profile.nombreRevenus)||1} revenu${(Number(m.profile.nombreRevenus)||1)>1?'s':''}` : "Célibataire"}
         ${m.profile.aEnfants? ` · ${(Array.isArray(m.profile.enfants)?m.profile.enfants.length:0)} enfant${((Array.isArray(m.profile.enfants)?m.profile.enfants.length:0))>1?'s':''}` : ""}

@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-048. Script de la page app.html */
+/* Projet : Aurya — Version V01-049. Script de la page app.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let profile = null;
 let items = [];
@@ -35,18 +35,31 @@ async function loadUserDoc(){
   const snap = await userDocRef().get({ source:"server" });
   return snap.exists ? snap.data() : null;
 }
+/* Le règlement a changé (point 3 : Hélène voit si le budget est en plus ou en moins).
+   Chaque membre le relit et l'accepte ; rien n'est transmis avant. */
+const ROI_VERSION = 2;
+const roiAJour = p => !!p.roiAccepteLe && p.roiVersion === ROI_VERSION;
+/* État du budget prévu, sans aucun montant : positif, negatif, vide, ou masque au choix du membre */
+let etatEnvoye = null;
+function etatBudget(){
+  if(!roiAJour(profile)) return "";
+  if(profile.masquerEtat) return "masque";
+  return etatDuBudget(items, projects);
+}
 /* Fiche visible par l'admin : jamais de montant. Le budget reste dans auryaUsers. */
+function majEtat(){ if(currentUser && profile && etatBudget() !== etatEnvoye) majFiche(); }
 function majFiche(){
   if(!currentUser || !profile) return;
+  const etat = etatBudget(); etatEnvoye = etat;
   fbDb.collection("membres_fiches").doc(currentUser.uid).set({
     prenom: String(profile.prenom||"").slice(0,100), email: String(profile.email||currentUser.email||"").slice(0,200),
     consentementAdmin: !!profile.consentementAdmin, suppressionDemandee: !!profile.suppressionDemandee,
-    derniereConnexion: new Date().toISOString(), vuLe: firebase.firestore.FieldValue.serverTimestamp(),
+    etatBudget: etat, derniereConnexion: new Date().toISOString(), vuLe: firebase.firestore.FieldValue.serverTimestamp(),
   }, { merge:true }).catch(e=>console.error(e));
 }
 function saveProfile(){ if(currentUser) userDocRef().set({ profile }, { merge:true }).then(majFiche).catch(e=>console.error(e)); }
-function saveItems(){ if(currentUser) userDocRef().set({ items }, { merge:true }).catch(e=>console.error(e)); }
-function saveProjects(){ if(currentUser) userDocRef().set({ projects }, { merge:true }).catch(e=>console.error(e)); }
+function saveItems(){ if(currentUser) userDocRef().set({ items }, { merge:true }).then(majEtat).catch(e=>console.error(e)); }
+function saveProjects(){ if(currentUser) userDocRef().set({ projects }, { merge:true }).then(majEtat).catch(e=>console.error(e)); }
 function saveActuals(){ if(currentUser) userDocRef().set({ actuals }, { merge:true }).catch(e=>console.error(e)); }
 
 /* ---------------------------------- INIT / SESSION ---------------------------------- */
@@ -57,7 +70,7 @@ function goToLogin(){ window.location.href = "connexion.html"; }
    2) renouvellement du mot de passe si expiré
    3) application normale */
 function nextStageAfterProfile(p){
-  if(!p.roiAccepteLe) return "roi";
+  if(!roiAJour(p)) return "roi";
   if(p.mdpDefaut || motDePasseExpire(p)) return "pwdexpired";
   return "app";
 }
@@ -212,6 +225,7 @@ function renderRoi(){
       </div>
       <div class="card">
         <h2 class="display" style="font-size:18px;margin-bottom:10px;">Règlement d'ordre intérieur</h2>
+        ${profile && profile.roiAccepteLe ? `<p class="compte-info ok">Le point 3 a changé. Hélène voit maintenant si votre budget prévu est en plus ou en moins, sans aucun montant, pour pouvoir vous proposer son aide. Vous pouvez masquer cette information dans votre profil.</p>` : ""}
         <div style="max-height:280px;overflow-y:auto;padding-right:6px;margin-bottom:14px;border-bottom:1px solid var(--card-lighter);">
           ${paragraphs}
         </div>
@@ -231,7 +245,7 @@ function attachRoiListeners(){
   if(!checkbox) return;
   checkbox.addEventListener("change", ()=>{ btn.disabled = !checkbox.checked; });
   btn.addEventListener("click", ()=>{
-    profile = { ...profile, roiAccepteLe: new Date().toISOString() };
+    profile = { ...profile, roiAccepteLe: new Date().toISOString(), roiVersion: ROI_VERSION };
     saveProfile();
     appStage = nextStageAfterProfile(profile);
     render();
@@ -1574,6 +1588,10 @@ function renderProfil(){
           <input type="checkbox" id="profil-consentement" ${profile.consentementAdmin? 'checked':''} style="margin-top:3px;width:16px;height:16px;flex-shrink:0;" />
           <span style="font-size:13px;color:var(--muted);">Autoriser Hélène à consulter et, si besoin, modifier mes informations pour me conseiller sur mon budget. Sans cette autorisation, elle ne voit aucun de mes montants.</span>
         </label>
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-top:12px;">
+          <input type="checkbox" id="profil-masquer-etat" ${profile.masquerEtat? 'checked':''} style="margin-top:3px;width:16px;height:16px;flex-shrink:0;" />
+          <span style="font-size:13px;color:var(--muted);">Ne pas montrer à Hélène si mon budget prévu est en plus ou en moins. Elle ne pourra pas voir que j'ai besoin d'aide.</span>
+        </label>
       </div>
 
       <div style="height:14px;"></div>
@@ -1699,6 +1717,7 @@ function attachProfilListeners(){
       aEnfants: profilState.aEnfants,
       enfants: profilState.aEnfants ? profilState.enfants : [],
       consentementAdmin: document.getElementById("profil-consentement").checked,
+      masquerEtat: document.getElementById("profil-masquer-etat").checked,
     };
     saveProfile();
     render();
@@ -1908,7 +1927,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${situation}</span>
-          <span class="version-tag">V01-048</span>
+          <span class="version-tag">V01-049</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
