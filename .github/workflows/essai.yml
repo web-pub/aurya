@@ -1,0 +1,15 @@
+name: Essai photos
+on: push
+permissions: { contents: write }
+jobs:
+  essai:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p p
+          while read -r i; do curl -fsSL --max-time 30 -o "p/$i.webp" "https://images.unsplash.com/photo-$i?w=420&h=220&fit=crop&crop=entropy&q=60&fm=webp" || { echo "absente $i"; rm -f "p/$i.webp"; }; done < ids.txt
+          git config user.name "photos-essai"; git config user.email "actions@users.noreply.github.com"
+          git add p && git commit -m "essai" && git push
