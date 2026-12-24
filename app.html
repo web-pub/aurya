@@ -1904,7 +1904,7 @@ function renderShell(){
   ];
   let content = "";
   if(activeTab==="accueil") content = renderDashboard();
-  else if(activeTab==="postes") content = renderPostes();
+  else if(activeTab==="postes") content = (profile.situation==="couple" ? `<a class="card article-carte" href="simulateur-couple.html"><h3 class="display">Répartir les dépenses du couple</h3><p class="muted" style="font-size:14px;">Calculez la part de chacun selon les revenus.</p></a>` : "") + renderPostes();
   else if(activeTab==="reel") content = renderReelTab();
   else if(activeTab==="projets") content = renderProjets();
   else if(activeTab==="chat") content = renderChat();

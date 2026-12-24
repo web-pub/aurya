@@ -245,3 +245,30 @@ a{color:var(--royal);text-decoration:none;}
   .blog-table tr{border-top:1px solid var(--card-lighter);padding:10px 0;}
   .blog-table td{border:0;padding:4px 0;}
 }
+
+/* Simulateur de couple (V01-037) */
+.simulateur input,.simulateur select{font-size:16px;min-height:44px;}
+.simulateur [aria-invalid="true"]{border-color:var(--coral);}
+.sim-personnes,.sim-parts{display:grid;gap:14px;grid-template-columns:1fr 1fr;}
+.sim-personnes .field{margin-bottom:10px;}
+.sim-ligne{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr auto;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--card-lighter);}
+.sim-ligne .icon-btn{min-width:44px;min-height:44px;display:grid;place-items:center;}
+.simulateur h2,.sim-texte h2{font-size:18px;margin:0 0 12px;}
+.sim-barre{height:14px;border-radius:999px;background:var(--gold);overflow:hidden;margin:14px 0;}
+.sim-barre span{display:block;height:100%;background:var(--royal);transition:width .4s;}
+.sim-part{margin:0 0 14px;}
+.sim-part h3{font-size:16px;overflow-wrap:anywhere;}
+.sim-part p{margin:4px 0;font-size:14px;line-height:1.5;}
+.sim-part .sim-montant{font-size:26px;font-weight:700;color:var(--royal);}
+.sim-part dl{margin:12px 0;font-size:14px;}
+.sim-part dl div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--card-lighter);}
+.sim-part dd{margin:0;font-weight:600;}
+.sim-part .sim-versement{font-weight:600;overflow-wrap:anywhere;}
+.sim-texte p,.sim-texte li{font-size:16px;line-height:1.7;}
+@media (max-width:700px){
+  .sim-ligne{grid-template-columns:1fr 1fr;}
+  .sim-ligne .field:first-child{grid-column:1/-1;}
+  .sim-ligne .icon-btn{justify-self:end;}
+}
+@media (max-width:520px){.sim-personnes,.sim-parts{grid-template-columns:1fr;}}
+@media (prefers-reduced-motion:reduce){.sim-barre span{transition:none;}}

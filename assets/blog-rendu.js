@@ -84,6 +84,7 @@ ${corpsHtml(a.contenu)}
 <div class="card article-appel">
   <p>Envie de faire le point sur votre budget ?</p>
   <a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte</a>
+  <a href="simulateur-couple.html" class="btn btn-ghost">Simulateur couple</a>
   <a href="reservation.html" class="btn btn-ghost">Réserver un rendez-vous</a>
 </div>${autres.length ? `
 <section aria-labelledby="titre-suite"><h2 class="display article-suite-titre" id="titre-suite">À lire aussi</h2>

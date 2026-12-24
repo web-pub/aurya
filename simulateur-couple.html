@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<!-- Projet : Aurya — Version V01-037 -->
+<meta charset="UTF-8" />
+<base href="/aurya/" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulateur : répartir les dépenses du couple | Aurya</title>
+<meta name="description" content="Calculez la part de chacun dans les dépenses du couple, en proportion des revenus. Gratuit, sans inscription, rien n&#x27;est enregistré." />
+<link rel="canonical" href="https://web-pub.github.io/aurya/simulateur-couple.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aurya" />
+<meta property="og:locale" content="fr_BE" />
+<meta property="og:title" content="Simulateur : répartir les dépenses du couple | Aurya" />
+<meta property="og:description" content="Calculez la part de chacun dans les dépenses du couple, en proportion des revenus. Gratuit, sans inscription, rien n&#x27;est enregistré." />
+<meta property="og:url" content="https://web-pub.github.io/aurya/simulateur-couple.html" />
+<meta property="og:image" content="https://web-pub.github.io/aurya/assets/og-aurya.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=V01-037" />
+<link rel="alternate" type="application/rss+xml" title="Blog d'Aurya" href="blog/flux.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simulateur de répartition des dépenses du couple","url":"https://web-pub.github.io/aurya/simulateur-couple.html","applicationCategory":"FinanceApplication","operatingSystem":"Tous","inLanguage":"fr-BE","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body data-page="simulateur">
+  <div id="site-topbar-mount"></div>
+  <main class="wrap article-wrap">
+    <h1 class="display article-titre-page">Répartir les dépenses du couple selon les revenus</h1>
+    <p class="muted article-intro">Chacun participe en proportion de ce qu'il gagne. Le calcul se fait sur votre appareil : rien n'est envoyé ni enregistré.</p>
+    <form class="simulateur" id="simulateur" autocomplete="off">
+      <div class="card">
+        <h2 class="display">Vos revenus nets par mois</h2>
+        <div class="sim-personnes">
+          <div><div class="field"><label for="prenom-a">Prénom (facultatif)</label><input id="prenom-a" maxlength="30" /></div><div class="field"><label for="revenu-a">Revenu net (€)</label><input id="revenu-a" inputmode="decimal" placeholder="0" /></div></div>
+          <div><div class="field"><label for="prenom-b">Prénom (facultatif)</label><input id="prenom-b" maxlength="30" /></div><div class="field"><label for="revenu-b">Revenu net (€)</label><input id="revenu-b" inputmode="decimal" placeholder="0" /></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="display">Vos dépenses communes</h2>
+        <div id="sim-lignes"></div>
+        <button type="button" class="btn btn-ghost" id="sim-ajouter">Ajouter une dépense</button>
+      </div>
+    </form>
+    <section class="card" aria-live="polite" aria-labelledby="titre-resultat">
+      <h2 class="display" id="titre-resultat" style="font-size:18px;margin-bottom:10px;">La part de chacun</h2>
+      <p class="muted" id="sim-attente">Indiquez au moins un revenu et une dépense : le résultat apparaît ici.</p>
+      <div id="sim-resultat" hidden></div>
+    </section>
+    <section class="card sim-texte">
+      <h2 class="display">Comment se fait le calcul</h2>
+      <p>On additionne les deux revenus, puis on regarde la part de chacun. Cette part s'applique aux dépenses communes. Une dépense annuelle est divisée par 12.</p>
+      <p>Exemple : l'un gagne 2&#8239;400&nbsp;€ net, l'autre 1&#8239;600&nbsp;€. Le total est de 4&#8239;000&nbsp;€, donc 60&nbsp;% et 40&nbsp;%. Pour 2&#8239;000&nbsp;€ de dépenses communes, le premier paie 1&#8239;200&nbsp;€ et le second 800&nbsp;€. À 50/50, chacun paierait 1&#8239;000&nbsp;€, et il resterait 600&nbsp;€ au second au lieu de 800&nbsp;€.</p>
+      <h2 class="display">Avant de vous décider</h2>
+      <ul>
+        <li>Mettez-vous d'accord sur ce qui est commun. Les loisirs et les achats personnels restent souvent à part.</li>
+        <li>Refaites le calcul quand un revenu change : temps partiel, congé parental, nouvel emploi.</li>
+        <li>Le travail à la maison et la garde des enfants ne se voient pas dans les chiffres. Parlez-en aussi.</li>
+      </ul>
+      <p>En Belgique, les époux et les cohabitants légaux contribuent aux charges de la vie commune selon leurs moyens. Ce simulateur est une aide à la discussion et ne remplace pas l'avis d'un notaire ou d'un avocat.</p>
+    </section>
+    <div class="card article-appel"><p>Envie de suivre tout votre budget ?</p><a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte</a> <a href="blog.html" class="btn btn-ghost">Lire le blog</a></div>
+  </main>
+  <footer class="legal-footer">
+    <div class="legal-links" id="legal-links-mount"></div>
+    <div class="copyright-block">
+      <p>© <span id="year"></span> Hélène Laruelle — Tous droits réservés. Toute copie du site ou de son code est interdite.</p>
+      <p>Site développé par Hélène Laruelle.</p>
+      <p>Contenu sous la responsabilité de Hélène Laruelle</p>
+    </div>
+  </footer>
+  <div class="hl-badge-wrap"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" title="Un site d'Hélène Laruelle, Hexelya"><img class="hl-logo" src="assets/hl-logo.png" alt="HL" width="50" height="50" /></a></div>
+<script src="assets/aurya-shared.js?v=V01-037"></script>
+<script src="assets/page-publique.js?v=V01-037"></script>
+<script type="module" src="assets/simulateur-couple.js?v=V01-037"></script>
+</body>
+</html>

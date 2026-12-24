@@ -68,6 +68,7 @@ const SITE_NAV_PAGES = [
   {id:"histoire", href:"histoire.html", label:"Notre histoire"},
   {id:"conseils", href:"conseils.html", label:"Conseils"},
   {id:"blog", href:"blog.html", label:"Blog"},
+  {id:"simulateur", href:"simulateur-couple.html", label:"Simulateur couple"},
   {id:"reservation", href:"reservation.html", label:"Réserver un RDV"},
   {id:"contact", href:"contact.html", label:"Contact"},
   {id:"livre-or", href:"livre-or.html", label:"Livre d'or"},
