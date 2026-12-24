@@ -1,6 +1,6 @@
 /* Projet : Aurya — Version V01-038. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
-let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false;
+let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
 let adminTab = "membres"; // membres | demandes | motsdepasse | ajouter
 
@@ -37,8 +37,16 @@ async function loadAll(){
     try{
       const snap = await fbDb.collection("admins").doc(user.uid).get();
       isAdmin = snap.exists;
-    }catch(e){ isAdmin = false; }
+      // Deux rôles : « admin » pour le travail courant, super admin (HeleneL) pour le coffre et les comptes admin
+      isSuper = isAdmin && (snap.data().role || "superadmin") === "superadmin";
+      if(isAdmin){
+        const jeton = await user.getIdTokenResult(), dateMdp = await dateMdpFirebase(user), defaut = snap.data().mdpDefaut;
+        const resteParDefaut = defaut && dateMdp && new Date(dateMdp) - new Date(defaut) < 60000;
+        if(jeton.signInProvider !== "google.com" && dateMdp && (resteParDefaut || motDePasseExpire({ pwdChangedAt:dateMdp }))){ appStage = "mdp"; render(); return; }
+      }
+    }catch(e){ console.error(e); isAdmin = isSuper = false; }
     appStage = isAdmin ? "app" : "denied";
+    if(isAdmin) purgerFormulaires();
     render();
   });
 }
@@ -64,8 +72,32 @@ function render(){
     </div>`;
     return;
   }
+  if(appStage === "mdp"){ renderMdpAdmin(app); return; }
   app.innerHTML = renderShell();
   attachShellListeners();
+}
+
+function renderMdpAdmin(app){
+  app.innerHTML = `<div class="center-screen"><div class="card" style="max-width:420px;width:100%;">
+    <h2 class="display" style="font-size:18px;margin-bottom:8px;">Mot de passe à changer</h2>
+    <p class="muted" style="font-size:14px;line-height:1.6;">À la première connexion, puis chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre).</p>
+    <div class="field"><label for="am-ancien">Mot de passe actuel</label><input id="am-ancien" type="password" autocomplete="current-password" /></div><div style="height:10px;"></div>
+    <div class="field"><label for="am-nouveau">Nouveau mot de passe (12 caractères minimum)</label><input id="am-nouveau" type="password" autocomplete="new-password" /></div>
+    <p class="compte-info" id="am-info" role="status" hidden></p><div style="height:14px;"></div>
+    <button class="btn btn-primary" id="am-ok" style="width:100%;">Changer et continuer</button>
+    <button class="btn btn-ghost" id="am-sortir" style="width:100%;margin-top:8px;">Se déconnecter</button></div></div>`;
+  const info = t=>{ const el = document.getElementById("am-info"); el.textContent = t; el.className = "compte-info erreur"; el.hidden = false; };
+  document.getElementById("am-sortir").addEventListener("click", logout);
+  document.getElementById("am-ok").addEventListener("click", async ()=>{
+    const ancien = document.getElementById("am-ancien").value, nouveau = document.getElementById("am-nouveau").value;
+    if(nouveau.length < PWD_MIN || nouveau === ancien){ info("Choisissez un nouveau mot de passe d'au moins 12 caractères, différent de l'actuel."); return; }
+    try{
+      await currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(currentUser.email, ancien));
+      await currentUser.updatePassword(nouveau);
+      fbDb.collection("mots_de_passe").doc(currentUser.uid).delete().catch(()=>{});
+      appStage = "app"; purgerFormulaires(); render();
+    }catch(e){ info(translateAuthError(e.code)); }
+  });
 }
 
 /* ---------------------------------- SHELL ---------------------------------- */
@@ -78,7 +110,7 @@ function renderShell(){
     {id:"livreor", label:"Livre d'or"},
     {id:"blog", label:"Blog"},
     {id:"conseils", label:"Conseils"},
-    {id:"motsdepasse", label:"Mots de passe"},
+    ...(isSuper ? [{id:"motsdepasse", label:"Mots de passe"}, {id:"admins", label:"Comptes admin"}] : []),
     {id:"ajouter", label:"Ajouter un membre"},
     {id:"contenu", label:"Contenu du site"},
   ];
@@ -90,7 +122,8 @@ function renderShell(){
   else if(adminTab==="livreor") content = renderLivreOr();
   else if(adminTab==="blog") content = `<div id="blog-admin"></div>`;
   else if(adminTab==="conseils") content = renderConseilsAdmin();
-  else if(adminTab==="motsdepasse") content = renderMotsDePasse();
+  else if(adminTab==="motsdepasse" && isSuper) content = renderMotsDePasse();
+  else if(adminTab==="admins" && isSuper) content = renderAdmins();
   else if(adminTab==="ajouter") content = renderAjouterMembre();
   else if(adminTab==="contenu") content = renderContenuSite();
 
@@ -101,7 +134,7 @@ function renderShell(){
         <img src="${LOGO_WORDMARK}" alt="Aurya" />
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
-          <span class="status-badge">Admin</span>
+          <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
           <span class="version-tag">V01-038</span>
         </div>
       </div>
@@ -144,7 +177,8 @@ function attachShellListeners(){
   if(adminTab==="livreor") attachLivreOrListeners();
   if(adminTab==="blog") window.auryaBlogAdmin(document.getElementById("blog-admin"), fbDb);
   if(adminTab==="conseils") attachConseilsAdminListeners();
-  if(adminTab==="motsdepasse") attachMotsDePasseListeners();
+  if(adminTab==="motsdepasse" && isSuper) attachMotsDePasseListeners();
+  if(adminTab==="admins" && isSuper) attachAdminsListeners();
   if(adminTab==="ajouter") attachAjouterMembreListeners();
   if(adminTab==="contenu") attachContenuSiteListeners();
 }
@@ -158,7 +192,7 @@ async function migrerFiches(){
   for(const d of docs){
     const p = d.profile || {}, ref = fbDb.collection("membres_fiches").doc(d.id);
     try{
-      if(!(await ref.get()).exists) await ref.set({ prenom:String(p.prenom||""), email:String(p.email||""), consentementAdmin:!!p.consentementAdmin, suppressionDemandee:!!p.suppressionDemandee, derniereConnexion:String(p.derniereConnexion||""), archived:!!d.archived });
+      if(!(await ref.get()).exists) await ref.set({ prenom:String(p.prenom||""), email:String(p.email||""), consentementAdmin:!!p.consentementAdmin, suppressionDemandee:!!p.suppressionDemandee, derniereConnexion:String(p.derniereConnexion||""), vuLe: isNaN(new Date(p.derniereConnexion||NaN)) ? new Date() : new Date(p.derniereConnexion), archived:!!d.archived });
       if(p._pwdPlain){
         await fbDb.collection("mots_de_passe").doc(d.id).set({ identifiant:String(p.email||p.prenom||""), mdp:String(p._pwdPlain), majLe:String(p.pwdChangedAt||"") });
         await fbDb.collection("auryaUsers").doc(d.id).update({ "profile._pwdPlain": firebase.firestore.FieldValue.delete() });
@@ -181,7 +215,7 @@ async function loadMembers(){
     const list = [];
     fiches.forEach(doc=>{
       const f = doc.data(), d = budgets[doc.id];
-      list.push({ uid: doc.id, partage: !!d, archived: !!f.archived,
+      list.push({ uid: doc.id, partage: !!d, archived: !!f.archived, vuLe: f.vuLe && f.vuLe.toDate ? +f.vuLe.toDate() : 0,
         profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
         items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
     });
@@ -247,7 +281,7 @@ function renderMembres(){
       <button class="btn btn-ghost" id="btn-toggle-archived" style="font-size:12px;padding:6px 12px;">${showArchivedMembers? 'Masquer les archivés' : `Voir aussi les membres archivés (${archives.length})`}</button>
     </div>`;
 
-  return renderAnniversairesBlock() + renderSuppressionsBlock() + (archives.length>0? toggleRow : "") + visibles.map(m=>{
+  return renderInactifsBlock() + renderAnniversairesBlock() + renderSuppressionsBlock() + (archives.length>0? toggleRow : "") + visibles.map(m=>{
     const t = computeTotalsFor(m.items, m.projects);
     const consent = m.profile.consentementAdmin;
     return `
@@ -474,7 +508,7 @@ function attachMembresListeners(){
       }catch(e){
         console.error(e);
         alert("Erreur lors de la suppression. Réessayez ou vérifiez les règles Firestore.");
-        btn.disabled = false; btn.textContent = "Valider la suppression";
+        btn.disabled = false; btn.textContent = "Supprimer";
       }
     });
   });
@@ -490,23 +524,27 @@ function attachMembresListeners(){
   if(toggleArchived) toggleArchived.addEventListener("click", ()=>{ showArchivedMembers = !showArchivedMembers; render(); });
 }
 
-/* ---------------------------------- CONSERVATION : 12 mois après réception, une fois traité ---------------------------------- */
-function aPurger(liste){
-  const limite = new Date(); limite.setFullYear(limite.getFullYear()-1);
-  return Array.isArray(liste) ? liste.filter(x=> /^trait/.test(x.statut||"") && x.creeLe && new Date(x.creeLe) < limite) : [];
+/* ---------------------------------- CONSERVATION : 1 an (décision d'Hélène, 24/12/2026) ----------------------------------
+   Formulaires : effacés 1 an après réception. Comptes : proposés à la suppression après 1 an
+   sans connexion ; un membre qui se connecte garde toutes ses données. */
+const UN_AN = 365 * 86400000;
+async function purgerFormulaires(){
+  const limite = new Date(Date.now() - UN_AN).toISOString();
+  for(const col of ["demandes","reservations","contacts"]){
+    try{
+      const vieux = []; (await fbDb.collection(col).where("creeLe","<",limite).get()).forEach(d=> vieux.push(d.ref));
+      for(const r of vieux) await r.delete();
+    }catch(e){ console.error("Conservation", col, e.code || e); }
+  }
 }
-function blocPurge(liste, collection){
-  const n = aPurger(liste).length;
-  return n ? `<div class="card dashed between"><span style="font-size:14px;">${n} élément${n>1?"s":""} traité${n>1?"s":""} de plus de 12 mois, à effacer (RGPD).</span><button class="btn btn-ghost" data-purge="${collection}">Effacer</button></div>` : "";
+const estInactif = m => m.vuLe && Date.now() - m.vuLe > UN_AN;
+function renderInactifsBlock(){
+  const l = membersList.filter(estInactif);
+  if(!l.length) return "";
+  return `<div class="card dashed" style="margin-bottom:16px;"><h3 class="display" style="font-size:15px;margin-bottom:6px;">Sans connexion depuis plus d'un an (${l.length})</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 10px;">Durée de conservation dépassée : ces comptes sont à supprimer.</p>
+    ${l.map(m=>`<div class="between" style="margin-bottom:8px;"><span style="font-size:14px;">${esc(m.profile.prenom||"(sans prénom)")} <span class="muted">${esc(m.profile.email||"")}</span></span><button class="btn btn-ghost" data-valider-suppression="${esc(m.uid)}">Supprimer</button></div>`).join("")}</div>`;
 }
-document.addEventListener("click", async (ev)=>{
-  const b = ev.target.closest("[data-purge]"); if(!b) return;
-  const col = b.dataset.purge, liste = aPurger({ demandes:demandesList, reservations:reservationsList, contacts:messagesList }[col]);
-  if(!confirm(`Effacer définitivement ${liste.length} élément(s) ?`)) return;
-  try{ for(const x of liste) await fbDb.collection(col).doc(x.id).delete(); }catch(e){ console.error(e); alert("Suppression incomplète. Réessayez."); }
-  if(col==="demandes") demandesList = null; else if(col==="reservations") reservationsList = null; else messagesList = null;
-  render();
-});
 
 /* ---------------------------------- DEMANDES ---------------------------------- */
 async function loadDemandes(){
@@ -533,7 +571,7 @@ function renderDemandes(){
   const nouvelles = demandesList.filter(d=>d.statut!=="traitee");
   const traitees = demandesList.filter(d=>d.statut==="traitee");
   return `
-    ${blocPurge(demandesList,"demandes")}<h3 class="display" style="font-size:16px;margin-bottom:10px;">Nouvelles demandes (${nouvelles.length})</h3>
+    <h3 class="display" style="font-size:16px;margin-bottom:10px;">Nouvelles demandes (${nouvelles.length})</h3>
     ${nouvelles.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucune nouvelle demande.</p></div>` :
       nouvelles.map(d=>`
       <div class="card" style="margin-bottom:10px;">
@@ -676,7 +714,7 @@ function renderReservations(){
   const nouvelles = reservationsList.filter(r=>r.statut!=="traitee");
   const traitees = reservationsList.filter(r=>r.statut==="traitee");
   return `
-    ${blocPurge(reservationsList,"reservations")}<h3 class="display" style="font-size:16px;margin-bottom:10px;">Demandes de rendez-vous (${nouvelles.length})</h3>
+    <h3 class="display" style="font-size:16px;margin-bottom:10px;">Demandes de rendez-vous (${nouvelles.length})</h3>
     ${nouvelles.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucune demande pour l'instant.</p></div>` :
       nouvelles.map(r=>`
       <div class="card" style="margin-bottom:10px;">
@@ -730,7 +768,7 @@ function renderMessages(){
   const nouveaux = messagesList.filter(m=>m.statut!=="traite");
   const traites = messagesList.filter(m=>m.statut==="traite");
   return `
-    ${blocPurge(messagesList,"contacts")}<h3 class="display" style="font-size:16px;margin-bottom:10px;">Nouveaux messages (${nouveaux.length})</h3>
+    <h3 class="display" style="font-size:16px;margin-bottom:10px;">Nouveaux messages (${nouveaux.length})</h3>
     ${nouveaux.length===0? `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucun message pour l'instant.</p></div>` :
       nouveaux.map(m=>`
       <div class="card" style="margin-bottom:10px;">
@@ -984,9 +1022,44 @@ function attachConseilsAdminListeners(){
 
 async function enregistrerNouveauMembre(uid, profil, identifiant, mdp){
   await fbDb.collection("auryaUsers").doc(uid).set({ profile:profil, items:[], projects:[], actuals:{} });
-  await fbDb.collection("membres_fiches").doc(uid).set({ prenom:profil.prenom, email:profil.email||"", consentementAdmin:false, suppressionDemandee:false, derniereConnexion:"", archived:false });
+  await fbDb.collection("membres_fiches").doc(uid).set({ prenom:profil.prenom, email:profil.email||"", consentementAdmin:false, suppressionDemandee:false, derniereConnexion:"", vuLe:new Date(), archived:false });
   await fbDb.collection("mots_de_passe").doc(uid).set({ identifiant, mdp, majLe:new Date().toISOString() });
   coffre = null;
+}
+
+/* ---------------------------------- COMPTES ADMIN (super admin seul) ---------------------------------- */
+let adminsList = null, adminCree = null;
+function renderAdmins(){
+  if(adminsList === null) return "";
+  return `
+    ${adminsList.map(a=>`<div class="card between"><strong>${esc(a.identifiant || (a.id===currentUser.uid? "HeleneL" : "Compte admin"))}</strong><span class="status-badge">${(a.role||"superadmin")==="superadmin"? "Super Admin" : "Admin"}</span></div>`).join("")}
+    ${adminCree? `<div class="card dashed"><p style="margin:0 0 6px;"><strong>Compte créé.</strong> À noter maintenant :</p><p style="margin:0;">Identifiant : <strong>${esc(adminCree.identifiant)}</strong><br>Mot de passe par défaut : <strong>${esc(adminCree.mdp)}</strong></p><p class="muted" style="font-size:13px;margin:8px 0 0;">Il est à changer à la première connexion. Il reste visible dans l'onglet « Mots de passe » jusque-là.</p></div>` : ""}
+    <div class="card"><h3 class="display" style="font-size:16px;margin-bottom:8px;">Créer un compte admin</h3>
+      <p class="muted" style="font-size:14px;">Pour le travail courant : membres, messages, blog, conseils. Ce compte ne voit ni les mots de passe ni les comptes admin.</p>
+      <div class="field"><label for="adm-id">Identifiant</label><input id="adm-id" value="${adminsList.some(a=>a.identifiant==="Admin")? "" : "Admin"}" /></div>
+      <p class="compte-info" id="adm-info" role="status" hidden></p><div style="height:12px;"></div>
+      <button class="btn btn-primary" id="adm-creer">Créer le compte</button></div>`;
+}
+function attachAdminsListeners(){
+  if(adminsList === null){
+    fbDb.collection("admins").get().then(s=>{ const l = []; s.forEach(d=> l.push({ id:d.id, ...d.data() })); adminsList = l; }).catch(e=>{ console.error(e); adminsList = []; }).then(render);
+    return;
+  }
+  document.getElementById("adm-creer").addEventListener("click", async (ev)=>{
+    const identifiant = document.getElementById("adm-id").value.trim(), btn = ev.currentTarget;
+    const info = t=>{ const el = document.getElementById("adm-info"); el.textContent = t; el.className = "compte-info erreur"; el.hidden = false; };
+    if(!slugifyId(identifiant)){ info("Indiquez un identifiant."); return; }
+    btn.disabled = true;
+    try{
+      const mdp = genererMotDePasse(), auth2 = getSecondaryFirebaseApp().auth();
+      const cred = await auth2.createUserWithEmailAndPassword(loginToEmail(identifiant), mdp), uid = cred.user.uid;
+      await auth2.signOut();
+      const maintenant = new Date().toISOString();
+      await fbDb.collection("admins").doc(uid).set({ role:"admin", identifiant, mdpDefaut:maintenant });
+      await fbDb.collection("mots_de_passe").doc(uid).set({ identifiant, mdp, majLe:maintenant });
+      adminCree = { identifiant, mdp }; adminsList = null; coffre = null; render();
+    }catch(e){ info(translateAuthError(e.code)); btn.disabled = false; }
+  });
 }
 
 /* ---------------------------------- MOTS DE PASSE (coffre, super admin seul) ---------------------------------- */
@@ -1001,7 +1074,7 @@ function renderMotsDePasse(){
   if(coffre.length===0){
     return `<div class="card"><p class="muted" style="text-align:center;margin:0;">Le coffre est vide. Il garde le mot de passe par défaut d'un compte que vous créez, jusqu'à ce que le membre le change.</p></div>`;
   }
-  const withPwd = coffre.map(c=>({ ...c, profile:(membersList.find(m=>m.uid===c.uid)||{profile:{}}).profile }));
+  const withPwd = coffre.map(c=>({ ...c, profile:(membersList.find(m=>m.uid===c.uid)||{profile:{ prenom:c.identifiant }}).profile }));
   return `
     ${withPwd.map(m=>`
     <div class="card" style="margin-bottom:10px;">

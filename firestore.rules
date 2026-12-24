@@ -8,9 +8,16 @@ service cloud.firestore {
     function authOK() {
       return request.auth != null
         && (request.auth.token.firebase.sign_in_provider != 'google.com'
-            || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+            || (exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+                && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', 'superadmin') == 'superadmin'));
     }
 
+    // Super admin (HeleneL) : fiche sans rôle (compte d'origine) ou rôle « superadmin ».
+    function estSuper() {
+      return authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', 'superadmin') == 'superadmin';
+    }
+    // Admin : travail courant. Le super admin a aussi ces droits.
     function estAdmin() {
       return authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
@@ -35,8 +42,9 @@ service cloud.firestore {
         || (estAdmin() && resource.data.profile.consentementAdmin == true && request.resource.data.profile.consentementAdmin == true));
 
       // Suppression : le membre lui-même (mot de passe redemandé par le site), ou
-      // l'admin si le membre en a fait la demande.
-      allow delete: if authOK() && (request.auth.uid == userId || (estAdmin() && resource.data.profile.suppressionDemandee == true));
+      // l'admin si le membre l'a demandé ou ne s'est plus connecté depuis 1 an.
+      allow delete: if authOK() && (request.auth.uid == userId || (estAdmin() && (resource.data.profile.get('suppressionDemandee', false) == true
+        || get(/databases/$(database)/documents/membres_fiches/$(userId)).data.vuLe < request.time - duration.value(365, 'd'))));
     }
 
     // Fiche du membre vue par l'admin : aucun montant (V01-038)
@@ -44,29 +52,35 @@ service cloud.firestore {
       let d = request.resource.data;
       return d.prenom is string && d.prenom.size() <= 100 && d.email is string && d.email.size() <= 200
         && d.derniereConnexion is string && d.derniereConnexion.size() <= 40
-        && d.consentementAdmin is bool && d.suppressionDemandee is bool;
+        && d.consentementAdmin is bool && d.suppressionDemandee is bool && d.vuLe == request.time;
     }
     match /membres_fiches/{userId} {
       allow read: if estAdmin() || (authOK() && request.auth.uid == userId);
       allow create: if estAdmin() || (authOK() && request.auth.uid == userId && ficheValide()
         && exists(/databases/$(database)/documents/auryaUsers/$(userId))
-        && request.resource.data.keys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion']));
+        && request.resource.data.keys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion','vuLe']));
       allow update: if estAdmin() || (authOK() && request.auth.uid == userId && ficheValide()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion']));
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prenom','email','consentementAdmin','suppressionDemandee','derniereConnexion','vuLe']));
       allow delete: if estAdmin() || (authOK() && request.auth.uid == userId);
     }
 
     // Coffre des mots de passe par défaut : lu par le super admin seul.
     // Le membre peut seulement effacer sa ligne (après un changement).
     match /mots_de_passe/{userId} {
-      allow read, create, update: if estAdmin();
+      allow read: if estSuper();
+      allow create, update: if estAdmin(); // l'admin qui crée un compte y dépose le mot de passe, sans pouvoir relire
       allow delete: if estAdmin() || (authOK() && request.auth.uid == userId);
     }
 
-    // Liste des administrateurs (ajoutée manuellement depuis la console Firebase)
+    // Comptes admin : créés par le super admin seul, toujours avec le rôle « admin ».
+    // Personne ne peut devenir super admin depuis le site.
     match /admins/{adminId} {
       allow get: if authOK() && request.auth.uid == adminId;
-      allow list, create, update, delete: if false;
+      allow list: if estSuper();
+      allow create: if estSuper() && request.resource.data.keys().hasOnly(['role','identifiant','mdpDefaut'])
+        && request.resource.data.role == 'admin' && request.resource.data.identifiant is string && request.resource.data.identifiant.size() <= 100;
+      allow update: if false;
+      allow delete: if estSuper() && resource.data.get('role', 'superadmin') == 'admin';
     }
 
     // Discussion membre <-> admin (sous-collection : chaque message est un document,

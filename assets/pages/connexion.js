@@ -74,7 +74,7 @@ if(!initFirebaseApp()){
     errEl.style.display = "none";
     const provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
-    const estAdmin = async (u)=>{ try{ return (await db.collection("admins").doc(u.uid).get()).exists; }catch(e){ return false; } };
+    const estAdmin = async (u)=>{ try{ const d = await db.collection("admins").doc(u.uid).get(); return d.exists && (d.data().role || "superadmin") === "superadmin"; }catch(e){ return false; } };
     googleEnCours = true;
     try{
       if(idVal && pwdVal){

@@ -1,16 +1,16 @@
 import { initializeTestEnvironment, assertSucceeds as ok, assertFails as non } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
-import { doc, getDoc, setDoc, updateDoc, getDocs, collection, addDoc, deleteDoc, query, where, setLogLevel } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, getDocs, collection, addDoc, deleteDoc, serverTimestamp, Timestamp, query, where, setLogLevel } from 'firebase/firestore';
 setLogLevel('silent');
-const env = await initializeTestEnvironment({ projectId:'demo-aurya', firestore:{ rules: readFileSync('firestore.rules','utf8') } });
+const env = await initializeTestEnvironment({ projectId:'demo-aurya', firestore:{ host:'127.0.0.1', port:8080, rules: readFileSync('firestore.rules','utf8') } });
 const ctx=(id,t)=>env.authenticatedContext(id,{ firebase:{sign_in_provider:'password'}, ...t }).firestore();
 const hier=new Date(Date.now()-864e5), demain=new Date(Date.now()+864e5);
 const art=(d,b)=>({titre:'t',titreSeo:'',description:'',enBref:'e',theme:'monde',contenu:'c',image:'',imageAlt:'',motsCles:'',datePublication:d,brouillon:b});
 await env.withSecurityRulesDisabled(async c=>{ const d=c.firestore();
- await setDoc(doc(d,'admins/adm'),{}); await setDoc(doc(d,'auryaUsers/m1'),{profile:{prenom:'A'}}); await setDoc(doc(d,'auryaUsers/m2'),{profile:{prenom:'B',consentementAdmin:true}}); await setDoc(doc(d,'mots_de_passe/m1'),{mdp:'x'}); await setDoc(doc(d,'membres_fiches/m1'),{prenom:'A',email:'',derniereConnexion:'',consentementAdmin:false,suppressionDemandee:false,archived:true}); await setDoc(doc(d,'chats/m1/messages/a'),{text:'x',senderId:'m1',ts:'2026'});
+ await setDoc(doc(d,'admins/sup'),{}); await setDoc(doc(d,'admins/adm'),{role:'admin'}); const vieux=Timestamp.fromMillis(Date.now()-400*864e5); await setDoc(doc(d,'auryaUsers/vieux'),{profile:{prenom:'V'}}); await setDoc(doc(d,'membres_fiches/vieux'),{prenom:'V',vuLe:vieux}); await setDoc(doc(d,'membres_fiches/m2'),{prenom:'B',vuLe:Timestamp.now()}); await setDoc(doc(d,'auryaUsers/m1'),{profile:{prenom:'A'}}); await setDoc(doc(d,'auryaUsers/m2'),{profile:{prenom:'B',consentementAdmin:true}}); await setDoc(doc(d,'mots_de_passe/m1'),{mdp:'x'}); await setDoc(doc(d,'membres_fiches/m1'),{prenom:'A',email:'',derniereConnexion:'',consentementAdmin:false,suppressionDemandee:false,archived:true}); await setDoc(doc(d,'chats/m1/messages/a'),{text:'x',senderId:'m1',ts:'2026'});
  await setDoc(doc(d,'articles_blog/paru'),art(hier,false)); await setDoc(doc(d,'articles_blog/avenir'),art(demain,false)); await setDoc(doc(d,'articles_blog/brou'),art(hier,true));
  await setDoc(doc(d,'articles_blog_index/ids'),{ids:[],maj:hier}); await setDoc(doc(d,'infos_membres/i'),{titre:'t',texte:'x',date:hier}); });
-const pub=env.unauthenticatedContext().firestore(), adm=ctx('adm',{}), m1=ctx('m1',{email_verified:false}), neufOK=ctx('n1',{email_verified:true}), neufNon=ctx('n2',{email_verified:false});
+const pub=env.unauthenticatedContext().firestore(), adm=ctx('adm',{}), sup=ctx('sup',{}), m1=ctx('m1',{email_verified:false}), neufOK=ctx('n1',{email_verified:true}), neufNon=ctx('n2',{email_verified:false});
 const T=[
 ['inscription, e-mail confirmé',()=>ok(setDoc(doc(neufOK,'auryaUsers/n1'),{profile:{prenom:'N'}},{merge:true}))],
 ['inscription, e-mail non confirmé refusée',()=>non(setDoc(doc(neufNon,'auryaUsers/n2'),{profile:{prenom:'N'}}))],
@@ -42,10 +42,21 @@ const T=[
 ['admin : liste des membres d’accord',()=>ok(getDocs(query(collection(adm,'auryaUsers'),where('profile.consentementAdmin','==',true))))],
 ['admin ne peut pas donner l’accord à la place du membre',()=>non(updateDoc(doc(adm,'auryaUsers/m1'),{'profile.consentementAdmin':true}))],
 ['admin lit les fiches',()=>ok(getDocs(collection(adm,'membres_fiches')))],
-['membre met à jour sa fiche',()=>ok(setDoc(doc(m1,'membres_fiches/m1'),{prenom:'A',email:'a',derniereConnexion:'x',consentementAdmin:false,suppressionDemandee:false},{merge:true}))],
+['membre met à jour sa fiche',()=>ok(setDoc(doc(m1,'membres_fiches/m1'),{prenom:'A',email:'a',derniereConnexion:'x',consentementAdmin:false,suppressionDemandee:false,vuLe:serverTimestamp()},{merge:true}))],
+['membre antidate sa connexion : refusé',()=>non(updateDoc(doc(m1,'membres_fiches/m1'),{vuLe:Timestamp.fromMillis(1)}))],
 ['membre se désarchive : refusé',()=>non(updateDoc(doc(m1,'membres_fiches/m1'),{archived:false}))],
 ['membre lit une autre fiche : refusé',()=>non(getDoc(doc(m1,'membres_fiches/m2')))],
-['coffre lu par l’admin',()=>ok(getDocs(collection(adm,'mots_de_passe')))],
+['coffre lu par le super admin',()=>ok(getDocs(collection(sup,'mots_de_passe')))],
+['coffre lu par l’admin : refusé',()=>non(getDocs(collection(adm,'mots_de_passe')))],
+['coffre : l’admin dépose un mot de passe par défaut',()=>ok(setDoc(doc(adm,'mots_de_passe/m9'),{identifiant:'x',mdp:'y',majLe:''}))],
+['super admin crée un admin',()=>ok(setDoc(doc(sup,'admins/a2'),{role:'admin',identifiant:'Admin',mdpDefaut:'x'}))],
+['super admin ne crée pas un autre super admin',()=>non(setDoc(doc(sup,'admins/a3'),{role:'superadmin',identifiant:'X',mdpDefaut:'x'}))],
+['admin ne crée pas d’admin',()=>non(setDoc(doc(adm,'admins/a4'),{role:'admin',identifiant:'X',mdpDefaut:'x'}))],
+['admin ne change pas son rôle',()=>non(updateDoc(doc(adm,'admins/adm'),{role:'superadmin'}))],
+['admin ne liste pas les admins',()=>non(getDocs(collection(adm,'admins')))],
+['admin par Google refusé, super admin par Google accepté',async()=>{const g=(id)=>env.authenticatedContext(id,{firebase:{sign_in_provider:'google.com'}}).firestore(); await non(getDocs(collection(g('adm'),'membres_fiches'))); await ok(getDocs(collection(g('sup'),'membres_fiches')));}],
+['compte inactif depuis 1 an : supprimé par l’admin',()=>ok(deleteDoc(doc(adm,'auryaUsers/vieux')))],
+['compte actif : suppression refusée à l’admin',()=>non(deleteDoc(doc(adm,'auryaUsers/m2')))],
 ['coffre lu par le membre : refusé',()=>non(getDoc(doc(m1,'mots_de_passe/m1')))],
 ['coffre écrit par le membre : refusé',()=>non(setDoc(doc(m1,'mots_de_passe/m1'),{mdp:'y'}))],
 ['photo extérieure refusée',()=>non(setDoc(doc(adm,'articles_blog/n'),{...art(demain,true),image:'https://x/y.png'}))],

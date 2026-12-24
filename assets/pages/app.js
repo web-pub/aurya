@@ -41,7 +41,7 @@ function majFiche(){
   fbDb.collection("membres_fiches").doc(currentUser.uid).set({
     prenom: String(profile.prenom||"").slice(0,100), email: String(profile.email||currentUser.email||"").slice(0,200),
     consentementAdmin: !!profile.consentementAdmin, suppressionDemandee: !!profile.suppressionDemandee,
-    derniereConnexion: new Date().toISOString(),
+    derniereConnexion: new Date().toISOString(), vuLe: firebase.firestore.FieldValue.serverTimestamp(),
   }, { merge:true }).catch(e=>console.error(e));
 }
 function saveProfile(){ if(currentUser) userDocRef().set({ profile }, { merge:true }).then(majFiche).catch(e=>console.error(e)); }
