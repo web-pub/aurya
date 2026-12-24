@@ -1,3 +1,3 @@
-/* Projet : Aurya — Version V01-043. Script de la page mentions-legales.html */
+/* Projet : Aurya — Version V01-044. Script de la page mentions-legales.html */
 document.getElementById("logo").src = LOGO_WORDMARK;
 document.getElementById("home-icon").innerHTML = ICONS.home;
