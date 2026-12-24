@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-040. Script de la page admin.html */
+/* Projet : Aurya — Version V01-041. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -38,7 +38,7 @@ async function loadAll(){
       const snap = await fbDb.collection("admins").doc(user.uid).get();
       isAdmin = snap.exists;
       // Deux rôles : « admin » pour le travail courant, super admin (HeleneL) pour le coffre et les comptes admin
-      isSuper = isAdmin && (snap.data().role || "superadmin") === "superadmin";
+      isSuper = isAdmin && estRoleSuper(snap.data());
       if(isAdmin){
         const jeton = await user.getIdTokenResult(), dateMdp = await dateMdpFirebase(user), defaut = snap.data().mdpDefaut;
         const resteParDefaut = defaut && dateMdp && new Date(dateMdp) - new Date(defaut) < 60000;
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-040</span>
+          <span class="version-tag">V01-041</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -1032,7 +1032,7 @@ let adminsList = null, adminCree = null;
 function renderAdmins(){
   if(adminsList === null) return "";
   return `
-    ${adminsList.map(a=>`<div class="card between"><strong>${esc(a.identifiant || (a.id===currentUser.uid? "HeleneL" : "Compte admin"))}</strong><span class="status-badge">${(a.role||"superadmin")==="superadmin"? "Super Admin" : "Admin"}</span></div>`).join("")}
+    ${adminsList.map(a=>`<div class="card between"><strong>${esc(a.identifiant || (a.id===currentUser.uid? "Super admin" : "Compte admin"))}</strong><span class="status-badge">${estRoleSuper(a)? "Super Admin" : "Admin"}</span></div>`).join("")}
     ${adminCree? `<div class="card dashed"><p style="margin:0 0 6px;"><strong>Compte créé.</strong> À noter maintenant :</p><p style="margin:0;">Identifiant : <strong>${esc(adminCree.identifiant)}</strong><br>Mot de passe par défaut : <strong>${esc(adminCree.mdp)}</strong></p><p class="muted" style="font-size:13px;margin:8px 0 0;">Il est à changer à la première connexion. Il reste visible dans l'onglet « Mots de passe » jusque-là.</p></div>` : ""}
     <div class="card"><h3 class="display" style="font-size:16px;margin-bottom:8px;">Créer un compte admin</h3>
       <p class="muted" style="font-size:14px;">Pour le travail courant : membres, messages, blog, conseils. Ce compte ne voit ni les mots de passe ni les comptes admin.</p>

@@ -151,6 +151,8 @@ async function dateMdpFirebase(user){
     return ms ? new Date(ms).toISOString() : null;
   }catch(e){ return null; }
 }
+/* Rôle de la fiche admins : le compte d'origine porte « super_admin » (ou rien) */
+function estRoleSuper(fiche){ return ["superadmin", "super_admin"].includes((fiche && fiche.role) || "superadmin"); }
 /* Compte créé avec une vraie adresse e-mail (et non un identifiant attribué) */
 function compteAvecEmail(user){ return !!(user && user.email && !user.email.endsWith("@"+AURYA_AUTH_DOMAIN)); }
 /* Connexion : une adresse e-mail est prise telle quelle, un identifiant est converti */

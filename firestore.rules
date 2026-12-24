@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-040
+// Projet : Aurya — Version V01-041
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -9,13 +9,13 @@ service cloud.firestore {
       return request.auth != null
         && (request.auth.token.firebase.sign_in_provider != 'google.com'
             || (exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-                && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', 'superadmin') == 'superadmin'));
+                && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', 'superadmin') in ['superadmin', 'super_admin']));
     }
 
-    // Super admin (HeleneL) : fiche sans rôle (compte d'origine) ou rôle « superadmin ».
+    // Super admin (HeleneL) : rôle « super_admin » (compte d'origine) ou « superadmin », ou fiche sans rôle.
     function estSuper() {
       return authOK() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', 'superadmin') == 'superadmin';
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', 'superadmin') in ['superadmin', 'super_admin'];
     }
     // Admin : travail courant. Le super admin a aussi ces droits.
     function estAdmin() {
@@ -47,7 +47,7 @@ service cloud.firestore {
         || get(/databases/$(database)/documents/membres_fiches/$(userId)).data.vuLe < request.time - duration.value(365, 'd'))));
     }
 
-    // Fiche du membre vue par l'admin : aucun montant (V01-040)
+    // Fiche du membre vue par l'admin : aucun montant (V01-041)
     function ficheValide() {
       let d = request.resource.data;
       return d.prenom is string && d.prenom.size() <= 100 && d.email is string && d.email.size() <= 200

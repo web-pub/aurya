@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-040. Script de la page connexion.html */
+/* Projet : Aurya — Version V01-041. Script de la page connexion.html */
 document.getElementById("logo").src = LOGO_WORDMARK;
 document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -74,7 +74,7 @@ if(!initFirebaseApp()){
     errEl.style.display = "none";
     const provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
-    const estAdmin = async (u)=>{ try{ const d = await db.collection("admins").doc(u.uid).get(); return d.exists && (d.data().role || "superadmin") === "superadmin"; }catch(e){ return false; } };
+    const estAdmin = async (u)=>{ try{ const d = await db.collection("admins").doc(u.uid).get(); return d.exists && estRoleSuper(d.data()); }catch(e){ return false; } };
     googleEnCours = true;
     try{
       if(idVal && pwdVal){
