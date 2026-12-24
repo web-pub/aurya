@@ -12,7 +12,8 @@ export const THEMES = {
   monde: 'Le budget dans le monde',
   conseils: 'Conseils pratiques',
   epargne: 'Épargne et projets',
-  aurya: 'Utiliser Aurya'
+  aurya: 'Utiliser Aurya',
+  enfants: 'L\'argent expliqué aux enfants'
 };
 
 export function esc(t) {

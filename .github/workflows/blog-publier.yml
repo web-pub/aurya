@@ -1,10 +1,13 @@
-# Aurya — publication du blog : dimanche 20 h 35 (heure belge, été comme hiver),
+# Aurya — publication du blog : dimanche 18 h 05 et mercredi 17 h 35
+# (Enfants, 1er mercredi du mois), heure belge, été comme hiver,
 # plus un rattrapage chaque matin. Aucun secret.
 name: Publication du blog
 on:
   schedule:
-    - cron: '35 18 * * 0'
-    - cron: '35 19 * * 0'
+    - cron: '5 16 * * 0'   # dimanche, heure d'été
+    - cron: '5 17 * * 0'   # dimanche, heure d'hiver
+    - cron: '35 15 * * 3'  # mercredi, heure d'été
+    - cron: '35 16 * * 3'  # mercredi, heure d'hiver
     - cron: '35 5 * * *'
   workflow_dispatch:
 permissions:

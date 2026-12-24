@@ -3,7 +3,7 @@
 // Onglet « Blog » de l'administration (règle fixe d'Hélène, ne pas retirer).
 // Deux sous-onglets : « Blog public » (visible sans connexion) et « Infos
 // membres » (réservé aux membres connectés). Les pages publiques sont refaites
-// par la tâche GitHub « Publication du blog » (dimanche 20 h 35 et chaque matin).
+// par la tâche GitHub « Publication du blog » (dimanche 18 h 05, mercredi 17 h 35 et chaque matin).
 // ===================================================================
 import { esc, slugValide, THEMES, TITRE_MAX, META_MAX, SITE, texteGoogleBusiness } from './blog-rendu.js';
 import { ARTICLES_DEPART } from './nouveaux-articles.js';
@@ -23,7 +23,7 @@ function depuisChamp(v) {
   return new Date(t);
 }
 const dateLisible = d => new Intl.DateTimeFormat('fr-BE', { timeZone: 'Europe/Brussels', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d);
-const estDimanche = d => new Intl.DateTimeFormat('en', { timeZone: 'Europe/Brussels', weekday: 'short' }).format(d) === 'Sun';
+const jourSemaine = d => new Intl.DateTimeFormat('en', { timeZone: 'Europe/Brussels', weekday: 'short' }).format(d);
 const enLigne = a => !a.brouillon && a.date <= new Date();
 const echec = (quoi, e) => alert(`${quoi} (${e.code || 'erreur'}).`);
 const q = s => zone.querySelector(s);
@@ -56,10 +56,13 @@ function cadre() {
 
 // ---------------------------------------------------------------- Blog public
 function alerteStock() {
-  const prevus = articles.filter(a => !a.brouillon).map(a => +a.date);
-  const dernier = prevus.length ? Math.max(...prevus) : 0;
-  if (dernier > Date.now() + 28 * JOUR) return '';
-  return `<div class="card dashed"><strong>Bientôt plus d'articles.</strong> <span class="muted">${dernier > Date.now() ? 'Le dernier article programmé paraît le ' + dateLisible(new Date(dernier)) + '.' : 'Aucun article n\'est programmé.'} Pensez à en programmer.</span></div>`;
+  const alerte = (nom, jours, f) => {
+    const dernier = Math.max(0, ...articles.filter(a => !a.brouillon && f(a)).map(a => +a.date));
+    if (dernier > Date.now() + jours * JOUR) return '';
+    return `<p style="margin:0 0 4px;"><strong>${nom} :</strong> <span class="muted">${dernier > Date.now() ? 'le dernier article programmé paraît le ' + dateLisible(new Date(dernier)) + '.' : 'aucun article n\'est programmé.'}</span></p>`;
+  };
+  const t = alerte('Articles généraux', 28, a => a.theme !== 'enfants') + alerte('Rubrique Enfants', 28, a => a.theme === 'enfants');
+  return t && `<div class="card dashed"><p style="margin:0 0 6px;"><strong>Bientôt plus d'articles.</strong> Pensez à en programmer.</p>${t}</div>`;
 }
 
 function listeArticles() {
@@ -67,7 +70,7 @@ function listeArticles() {
   const paru = tries.find(enLigne);
   const manquants = ARTICLES_DEPART.filter(d => !articles.some(a => a.id === d.id));
   zone.innerHTML = `${message ? `<p class="compte-info ok" role="status">${esc(message)}</p>` : ''}${alerteStock()}
-  <div class="between" style="margin-bottom:12px;"><p class="muted" style="font-size:14px;margin:0;flex:1;">Un article programmé se met en ligne tout seul, dans l'heure qui suit sa date le dimanche soir, sinon le lendemain matin.</p>
+  <div class="between" style="margin-bottom:12px;"><p class="muted" style="font-size:14px;margin:0;flex:1;">Articles généraux : dimanche à 18 h. Enfants : premier mercredi du mois à 17 h 30. La mise en ligne est automatique, dans l'heure qui suit. Pour un autre jour, elle se fait le lendemain matin.</p>
     <div class="blog-actions">${manquants.length ? `<button class="btn btn-ghost" id="b-depart">Ajouter les ${manquants.length} articles préparés</button>` : ''}<button class="btn btn-primary" id="b-nouveau">Nouvel article</button></div></div>
   <div class="card">${tries.length ? `<table class="blog-table"><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody>${tries.map(a => `<tr>
     <td><strong>${esc(a.titre)}</strong><br><span class="muted" style="font-size:12px;">${esc(THEMES[a.theme] || '')}</span></td>
@@ -117,12 +120,16 @@ async function supprimer(a) {
   listeArticles();
 }
 
-// Prochain dimanche libre à 20 h 30, 14 jours après le dernier article prévu.
-function prochaineDate() {
-  const futurs = articles.map(a => +a.date).filter(t => t > Date.now());
-  let d = new Date(futurs.length ? Math.max(...futurs) + 14 * JOUR : Date.now() + JOUR);
-  while (!estDimanche(d)) d = new Date(+d + JOUR);
-  return depuisChamp(versChamp(d).slice(0, 10) + 'T20:30');
+// Horaires fixés par Hélène (24/12/2026), heure belge :
+// articles généraux le dimanche à 18 h, tous les 15 jours ; rubrique Enfants
+// le 1er mercredi du mois à 17 h 30.
+function prochaineDate(theme) {
+  const enfants = theme === 'enfants';
+  const futurs = articles.filter(a => (a.theme === 'enfants') === enfants).map(a => +a.date).filter(t => t > Date.now());
+  let d = new Date(futurs.length ? Math.max(...futurs) + (enfants ? 1 : 14) * JOUR : Date.now() + JOUR);
+  const convient = x => enfants ? jourSemaine(x) === 'Wed' && +versChamp(x).slice(8, 10) <= 7 : jourSemaine(x) === 'Sun';
+  while (!convient(d)) d = new Date(+d + JOUR);
+  return depuisChamp(versChamp(d).slice(0, 10) + (enfants ? 'T17:30' : 'T18:00'));
 }
 function identifiant(titre) {
   const s = titre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').slice(0, 65).replace(/^-+|-+$/g, '') || 'article';
@@ -131,7 +138,7 @@ function identifiant(titre) {
 }
 
 function editer(art) {
-  const a = art || { titre: '', theme: 'monde', enBref: '', contenu: '', brouillon: true, date: prochaineDate() };
+  const a = art || { titre: '', theme: 'monde', enBref: '', contenu: '', brouillon: true, date: prochaineDate('monde') };
   const champ = (id, nom, v, max) => `<div class="field"><label for="ba-${id}">${nom}${max ? ` (${max} caractères maximum) <span class="blog-compteur" data-compte="${id}" data-max="${max}"></span>` : ''}</label>`;
   zone.innerHTML = `<button class="btn btn-ghost blog-petit" id="b-retour">Retour à la liste</button>
   <div class="card" style="margin-top:12px;display:grid;gap:12px;">
@@ -147,6 +154,7 @@ function editer(art) {
     <div class="blog-actions"><button class="btn btn-primary" data-enregistrer="non">${art && !art.brouillon ? 'Enregistrer' : 'Programmer'}</button><button class="btn btn-ghost" data-enregistrer="oui">Garder en brouillon</button></div>
   </div>`;
   zone.querySelectorAll('[data-compte]').forEach(c => { const el = q('#ba-' + c.dataset.compte), max = +c.dataset.max; const maj = () => { c.textContent = `${el.value.length} / ${max}`; c.classList.toggle('trop', el.value.length > max); }; el.addEventListener('input', maj); maj(); });
+  if (!art) q('#ba-theme').addEventListener('change', e => { q('#ba-date').value = versChamp(prochaineDate(e.target.value)); });
   q('#b-retour').onclick = listeArticles;
   zone.querySelectorAll('[data-enregistrer]').forEach(b => b.addEventListener('click', () => enregistrer(art, b.dataset.enregistrer === 'oui')));
 }
