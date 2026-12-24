@@ -102,7 +102,7 @@ a{color:var(--royal);text-decoration:none;}
 .site-topbar .topbar-auth .btn{padding:8px 14px;font-size:13px;}
 .topbar-burger{display:none;background:none;border:1px solid var(--card-lighter);border-radius:10px;width:40px;height:36px;font-size:18px;line-height:1;color:var(--cream);cursor:pointer;flex-shrink:0;}
 .topbar-spacer{height:74px;}
-@media (max-width:1180px){
+@media (max-width:1260px){
   .site-topbar{padding:10px 14px;}
   .site-topbar .topbar-logo img{height:34px;}
   .site-topbar .topbar-slogan{font-size:10px;}
@@ -195,7 +195,7 @@ a{color:var(--royal);text-decoration:none;}
 .hl-logo{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));opacity:.92;transition:opacity .2s,transform .2s;}
 .hl-logo:hover{opacity:1;transform:scale(1.06);}
 .topbar-burger{display:none;align-items:center;justify-content:center;}
-@media (max-width:1180px){.topbar-burger{display:inline-flex;}}
+@media (max-width:1260px){.topbar-burger{display:inline-flex;}}
 .article-wrap{max-width:760px;padding:24px 16px 60px;}
 .article-titre-page{font-size:26px;margin-bottom:8px;}
 .article-intro{margin:0 0 20px;line-height:1.6;}
