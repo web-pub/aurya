@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-049. Script de la page reservation.html */
+/* Projet : Aurya — Version V01-050. Script de la page reservation.html */
 document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("reservation");
 document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
 document.getElementById("year").textContent = new Date().getFullYear();

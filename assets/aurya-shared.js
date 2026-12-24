@@ -367,6 +367,9 @@ function uid(){ return Math.random().toString(36).slice(2,10); }
 function fmt(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:0,maximumFractionDigits:0})+" €"; }
 function fmtPrecise(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"; }
 function fmtNumberOnly(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+/* Jour en Belgique (AAAA-MM-JJ). Un conseil daté paraît tout seul ce jour-là. */
+function jourBruxelles(){ return new Date().toLocaleDateString('sv-SE', { timeZone:'Europe/Brussels' }); }
+function conseilParu(c){ return !c.dateParution || String(c.dateParution) <= jourBruxelles(); }
 function monthKey(y,m){ return `${y}-${String(m+1).padStart(2,"0")}`; }
 /* Même calcul pour le membre et pour l'admin : revenus prévus moins dépenses et épargne prévues */
 function etatDuBudget(postes, projets){

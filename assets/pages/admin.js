@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-049. Script de la page admin.html */
+/* Projet : Aurya — Version V01-050. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-049</span>
+          <span class="version-tag">V01-050</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -899,6 +899,30 @@ const CONSEILS_SEED = [
   {titre:"6. La règle des 24 heures", texte:"Un achat non prévu et non urgent vous tente ? Laissez-le dans le panier et attendez demain. Si vous le voulez toujours et que vous pouvez vous le permettre, achetez-le. Sinon, vous venez d'éviter une dépense."},
 ];
 
+/* Un conseil par mois, le 1er, mis en ligne tout seul à sa date (demande d'Hélène, 24/12/2026) */
+const CONSEILS_MENSUELS = [
+  {date:"2027-01-01", titre:"7. Faites le bilan de l'année passée", texte:"Reprenez vos extraits de compte de 2026. Notez vos trois plus grosses dépenses, logement mis à part. Vous saurez où regarder en premier si vous voulez alléger votre budget cette année."},
+  {date:"2027-02-01", titre:"8. Relisez un contrat par semaine", texte:"Énergie, assurances, téléphone, internet : prenez un contrat par semaine ce mois-ci. Vérifiez le prix payé, comparez avec une autre offre et lisez les conditions de sortie avant de changer."},
+  {date:"2027-03-01", titre:"9. Commencez à payer vos vacances maintenant", texte:"Des vacances à 900 € en juillet, c'est 225 € par mois si vous commencez en mars. En juin, il faudrait tout sortir d'un coup. Ouvrez une enveloppe « vacances » et versez-y un montant fixe chaque mois."},
+  {date:"2027-04-01", titre:"10. Gardez vos preuves d'achat", texte:"Un ticket de caisse s'efface avec le temps. Prenez-le en photo le jour de l'achat et rangez l'image dans un dossier « garanties ». En cas de panne, vous retrouverez la date et le prix en quelques secondes."},
+  {date:"2027-05-01", titre:"11. Prévoyez les repas de la semaine", texte:"Avant les courses, regardez ce qu'il reste dans le frigo et les armoires. Notez les repas de la semaine, puis faites votre liste. Vous achetez ce qui manque et vous jetez moins."},
+  {date:"2027-06-01", titre:"12. Décidez avant de recevoir une prime", texte:"Pécule de vacances, prime ou remboursement : décidez de son usage avant qu'il arrive sur votre compte. Par exemple, la moitié pour un projet, 30 % pour la réserve et 20 % pour vous faire plaisir."},
+  {date:"2027-07-01", titre:"13. Fixez un montant par jour en vacances", texte:"Vous avez 560 € pour 7 jours sur place ? Cela fait 80 € par jour. Si vous dépensez 60 € aujourd'hui, il vous reste 100 € pour demain. Notez le solde chaque soir."},
+  {date:"2027-08-01", titre:"14. Faites l'inventaire avant la rentrée", texte:"Videz les cartables et les tiroirs avant d'aller au magasin. Cochez sur la liste de l'école ce que vous avez déjà. Achetez ensuite seulement ce qui manque."},
+  {date:"2027-09-01", titre:"15. Additionnez vos petites dépenses", texte:"Une boisson à 3,50 € chaque jour de travail, c'est 70 € sur quatre semaines. Notez vos petits achats pendant un mois, puis choisissez ceux qui valent vraiment leur prix pour vous."},
+  {date:"2027-10-01", titre:"16. Relevez vos compteurs chaque mois", texte:"Choisissez une date fixe et notez vos compteurs d'eau, de gaz et d'électricité. Une hausse inhabituelle se repère tôt : une fuite, un appareil en panne ou un chauffage mal réglé."},
+  {date:"2027-11-01", titre:"17. Écrivez votre liste avant les promotions", texte:"Notez ce dont vous avez besoin et le prix habituel, avant l'arrivée des promotions. Le jour venu, comparez avec votre liste. Un article qui n'y figure pas reste une dépense en plus, même à moitié prix."},
+  {date:"2027-12-01", titre:"18. Donnez un plafond aux fêtes", texte:"Fixez un montant total pour décembre, puis partagez-le : cadeaux, repas, déplacements, sorties. Quand vous dépassez dans une case, diminuez une autre. Janvier commencera plus légèrement."},
+];
+const dateConseilFr = d => new Date(d+"T12:00:00Z").toLocaleDateString('fr-BE', {day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Brussels'});
+/* Premier 1er du mois sans conseil prévu */
+function prochainMoisLibre(){
+  const pris = new Set(conseilsList.map(c=> String(c.dateParution||"").slice(0,7)));
+  let [a,m] = jourBruxelles().split("-").map(Number);
+  do { m++; if(m>12){ m = 1; a++; } } while(pris.has(`${a}-${String(m).padStart(2,"0")}`));
+  return `${a}-${String(m).padStart(2,"0")}-01`;
+}
+
 async function loadConseilsAdmin(){
   conseilsList = "loading"; render();
   try{
@@ -920,6 +944,8 @@ function renderConseilsAdmin(){
       <div class="field"><span>Titre</span><input id="${idPrefix}-titre" value="${esc(c.titre||'')}" /></div>
       <div style="height:10px;"></div>
       <div class="field"><span>Texte</span><textarea id="${idPrefix}-texte" rows="4" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;">${esc(c.texte||'')}</textarea></div>
+      <div style="height:10px;"></div>
+      <div class="field"><span>Mise en ligne le (vide : tout de suite)</span><input id="${idPrefix}-date" type="date" value="${esc(c.dateParution||'')}" /></div>
       <div style="height:12px;"></div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-primary" data-save-conseil="${idPrefix}">Enregistrer</button>
@@ -927,7 +953,7 @@ function renderConseilsAdmin(){
       </div>
     </div>`;
 
-  const addBtn = editingConseilId==="new" ? formCard({titre:"",texte:""}, "new") :
+  const addBtn = editingConseilId==="new" ? formCard({titre:"",texte:"",dateParution:prochainMoisLibre()}, "new") :
     `<button class="btn btn-primary" id="btn-nouveau-conseil" style="margin-bottom:16px;">Ajouter un conseil</button>`;
 
   const seedBtn = conseilsList.length===0 ? `<button class="btn btn-ghost" id="btn-seed-conseils" style="margin-bottom:16px;margin-left:8px;">Charger les 6 conseils de base</button>` : "";
@@ -935,15 +961,22 @@ function renderConseilsAdmin(){
   const aCorriger = conseilsList.filter(c=> /^[1-6]\. /.test(c.titre||"") && !CONSEILS_SEED.some(x=> x.titre===c.titre));
   const majBtn = aCorriger.length ? `<button class="btn btn-ghost" id="btn-maj-conseils" style="margin-bottom:16px;margin-left:8px;">Installer les ${aCorriger.length} conseils corrigés (vouvoiement)</button>` : "";
 
+  const mensuels = CONSEILS_MENSUELS.filter(x=> !conseilsList.some(c=> c.id===x.date));
+  const mensBtn = conseilsList.length && mensuels.length ? `<button class="btn btn-ghost" id="btn-conseils-mensuels" style="margin-bottom:16px;margin-left:8px;">Programmer les ${mensuels.length} conseils du mois</button>` : "";
+  // Prévenir quand il ne reste plus de conseil programmé d'ici deux mois
+  const dernier = conseilsList.filter(c=> c.statut==="publie" && !conseilParu(c)).map(c=> c.dateParution).sort().pop();
+  const bientotVide = !dernier || (new Date(dernier) - Date.now()) < 60*86400000;
+  const info = `<p class="${bientotVide?'compte-info erreur':'muted'}" id="info-conseils" style="font-size:14px;margin:0 0 14px;">${dernier ? `Un conseil paraît tout seul chaque 1er du mois. Dernier conseil programmé : ${dateConseilFr(dernier)}.` : "Aucun conseil n'est programmé pour les prochains mois."}${bientotVide ? " Pensez à en ajouter." : ""}</p>`;
+
   const items = conseilsList.map(c=>{
     if(editingConseilId===c.id) return formCard(c, c.id);
-    const publie = c.statut === "publie";
+    const publie = c.statut === "publie", prevu = publie && !conseilParu(c);
     return `
     <div class="card" style="margin-bottom:10px;">
       <div class="between">
         <div>
           <strong style="font-size:14px;">${esc(c.titre||'')}</strong>
-          <span class="${publie?'consent-yes':'consent-no'}" style="font-size:11px;margin-left:8px;">${publie? 'Publié':'Masqué'}</span>
+          <span class="${publie?'consent-yes':'consent-no'}" style="font-size:11px;margin-left:8px;">${prevu? 'Programmé le '+esc(dateConseilFr(c.dateParution)) : publie? 'Publié'+(c.dateParution? ' le '+esc(dateConseilFr(c.dateParution)) : '') : 'Masqué'}</span>
           <p class="muted-dark" style="font-size:12px;margin:6px 0 0;max-width:520px;">${esc((c.texte||'').slice(0,140))}${(c.texte||'').length>140?'…':''}</p>
         </div>
       </div>
@@ -955,7 +988,7 @@ function renderConseilsAdmin(){
     </div>`;
   }).join("");
 
-  return `${addBtn}${seedBtn}${majBtn}${items || `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucun conseil pour l'instant.</p></div>`}`;
+  return `${info}${addBtn}${seedBtn}${majBtn}${mensBtn}${items || `<div class="card"><p class="muted-dark" style="text-align:center;margin:0;">Aucun conseil pour l'instant.</p></div>`}`;
 }
 
 function attachConseilsAdminListeners(){
@@ -987,6 +1020,18 @@ function attachConseilsAdminListeners(){
     conseilsList = null; loadConseilsAdmin();
   });
 
+  const mens = document.getElementById("btn-conseils-mensuels");
+  if(mens) mens.addEventListener("click", async ()=>{
+    mens.disabled = true;
+    const lot = fbDb.batch();
+    CONSEILS_MENSUELS.forEach((x,i)=>{
+      if(conseilsList.some(c=> c.id===x.date)) return;
+      lot.set(fbDb.collection("conseils").doc(x.date), { titre:x.titre, texte:x.texte, statut:"publie", ordre:6+i, dateParution:x.date, creeLe:new Date().toISOString() });
+    });
+    try{ await lot.commit(); }catch(e){ console.error(e); alert("Ajout refusé. Réessayez."); }
+    conseilsList = null; loadConseilsAdmin();
+  });
+
   const newBtn = document.getElementById("btn-nouveau-conseil");
   if(newBtn) newBtn.addEventListener("click", ()=>{ editingConseilId = "new"; render(); });
 
@@ -1002,11 +1047,12 @@ function attachConseilsAdminListeners(){
       const titre = document.getElementById(`${prefix}-titre`).value.trim();
       const texte = document.getElementById(`${prefix}-texte`).value.trim();
       if(!titre || !texte) return;
+      const dateParution = document.getElementById(`${prefix}-date`).value;
       if(prefix === "new"){
         const ordre = conseilsList.length;
-        await fbDb.collection("conseils").add({ titre, texte, statut:"publie", ordre, creeLe:new Date().toISOString() }).catch(()=>{});
+        await fbDb.collection("conseils").add({ titre, texte, dateParution, statut:"publie", ordre, creeLe:new Date().toISOString() }).catch(()=>{});
       } else {
-        await fbDb.collection("conseils").doc(prefix).update({ titre, texte }).catch(()=>{});
+        await fbDb.collection("conseils").doc(prefix).update({ titre, texte, dateParution }).catch(()=>{});
       }
       editingConseilId = null;
       conseilsList = null;
