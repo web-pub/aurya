@@ -17,9 +17,9 @@ IMP = dict(Apprends='Apprenez', Construis='Construisez', Prends='Prenez', Prévo
   Définis='Définissez', Suis='Suivez', Établis='Établissez', Gère='Gérez', Intègre='Intégrez', Sépare='Séparez', Considère='Considérez', Préserve='Préservez', Découvre='Découvrez', Déduis='Déduisez', Recherche='Recherchez', Reconnais='Reconnaissez', Reconstruis='Reconstruisez', Inscris='Inscrivez')
 for v in ('Accepte Adapte Additionne Ajoute Ajuste Calcule Cherche Commence Compare Connecte Consulte Distingue Divise Donne Détermine Examine Identifie '
           'Installe Note Organise Prépare Rassemble Recense Renseigne Teste Transforme Utilise Vérifie Évite Essaye Essaie Recommence Oublie Valide Suppose Regarde Indique '
-          'Évalue Redécouvre Équipe Mesure Fixe Vide Réalise Échelonne Constitue Arrête Consacre Respecte Emporte Privilégie Réexamine Limite Pose Paie Conserve Ouvre Discute Explique Laisse Bloque Propose Contacte Demande Repars Anticipe Profite Méfie Garde Conserve Commence Revois Reporte Classe Crée Imagine Relève Fixe Mesure').split():
+          'Réutilise Confirme Procède Réévalue Évalue Redécouvre Équipe Mesure Fixe Vide Réalise Échelonne Constitue Arrête Consacre Respecte Emporte Privilégie Réexamine Limite Pose Paie Conserve Ouvre Discute Explique Laisse Bloque Propose Contacte Demande Repars Anticipe Profite Méfie Garde Conserve Commence Revois Reporte Classe Crée Imagine Relève Fixe Mesure').split():
     IMP.setdefault(v, v + 'z')
-IMP.update(Suis='Suivez', Méfie='Méfiez', Retrouve='Retrouvez', Repars='Repartez', Revois='Revoyez')
+IMP.update(Tiens='Tenez', Suis='Suivez', Méfie='Méfiez', Retrouve='Retrouvez', Repars='Repartez', Revois='Revoyez')
 NOMS = 'Réserve Liste Estime Contrôle Analyse Compte Mesure Note Classe Demande Garde'.split()   # aussi des noms communs
 DET = r"(?= (?:tes|ton|ta|les|la|le|l'|une|un|cinq|trois|chaque|plusieurs|ensuite|d'abord|également|aussi|vos|votre|ces|cette|ce|auprès|tout))"
 MID = [(a, b) for a, b in (('prends', 'prenez'), ('compare', 'comparez'), ('divise', 'divisez'), ('multiplie', 'multipliez'), ('détermine', 'déterminez'), ('ajoute', 'ajoutez'),
@@ -72,7 +72,7 @@ def vous(t, ou=''):
     t = re.sub(r"\b([a-zA-Zéè]+)ezz\b", r"\1ez", t)
     return t
 
-THEMES = [('premiers', 'premiers'), ('famille', 'famille'), ('profiter', 'plaisir'), ('suivi', 'budget'), ('jeunes', 'premiers'), ('logement', 'logement'), ('budget individuel', 'premiers'), ('vie quotidienne', 'budget'), ('consommation', 'achat'), ('fêtes', 'famille'), ('revenus et', 'revenus'), ('vacances et', 'plaisir'), ('loisirs', 'plaisir'), ('optimisation', 'achat'), ('éducation financière', 'famille'), ('épargne', 'epargne'), ('mobilité', 'mobilite'), ('salaires et', 'revenus'), ('fiscalité', 'fiscalite'), ("pouvoir d'achat", 'achat'), ('enfant', 'enfants')]
+THEMES = [('premiers', 'premiers'), ('famille', 'famille'), ('profiter', 'plaisir'), ('suivi', 'budget'), ('crédits', 'dettes'), ('difficultés financières et', 'dettes'), ('jeunes', 'premiers'), ('logement', 'logement'), ('budget individuel', 'premiers'), ('vie quotidienne', 'budget'), ('consommation', 'achat'), ('fêtes', 'famille'), ('revenus et', 'revenus'), ('vacances et', 'plaisir'), ('loisirs', 'plaisir'), ('optimisation', 'achat'), ('éducation financière', 'famille'), ('épargne', 'epargne'), ('mobilité', 'mobilite'), ('salaires et', 'revenus'), ('fiscalité', 'fiscalite'), ("pouvoir d'achat", 'achat'), ('enfant', 'enfants')]
 MOIS = dict(janvier=1, février=2, mars=3, avril=4, mai=5, juin=6, juillet=7, août=8, septembre=9, octobre=10, novembre=11, décembre=12)
 
 def lire(dossier):

@@ -1,5 +1,5 @@
 // ==========================================================================
-// Projet : Aurya — Version V01-044
+// Projet : Aurya — Version V01-045
 // Mise en forme des articles du blog. Module partagé : navigateur (onglet Blog
 // de l'administration) et script GitHub qui fabrique les pages (scripts/).
 // Tout texte venant de la base est échappé. Seuls les liens internes écrits
@@ -19,6 +19,7 @@ export const THEMES = {
   plaisir: 'Profiter de la vie',
   mobilite: 'Mobilité et quotidien',
   logement: 'Logement et énergie',
+  dettes: 'Crédits et dettes',
   revenus: 'Salaires et revenus en Belgique',
   fiscalite: 'Impôts et papiers en Belgique',
   aurya: 'Utiliser Aurya',

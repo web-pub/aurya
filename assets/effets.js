@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-044. Léger relief 3D des cartes à la souris (jamais au doigt, ni si le visiteur a réduit les animations). */
+/* Projet : Aurya — Version V01-045. Léger relief 3D des cartes à la souris (jamais au doigt, ni si le visiteur a réduit les animations). */
 (function(){
   if(!matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
   document.querySelectorAll(".relief").forEach(c => {
