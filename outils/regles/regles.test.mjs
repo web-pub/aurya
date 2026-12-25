@@ -69,6 +69,11 @@ const T=[
 ['membre supprime ses messages, son coffre, sa fiche et son budget',async()=>{for(const x of ['chats/m1/messages/a','mots_de_passe/m1','membres_fiches/m1','auryaUsers/m1','chartes_acceptees/m1_1','chartes_acceptees/m1_2']) await ok(deleteDoc(doc(m1,x)));}],
 ['archivage automatique : l’admin archive une fiche',()=>ok(updateDoc(doc(adm,'membres_fiches/m2'),{archived:true,archiveAuto:true,dateArchivage:'x',motifArchivage:'y'}))],
 ['archivage automatique : le membre ne touche pas à ses dates d’archivage',()=>non(updateDoc(doc(m1,'membres_fiches/m1'),{archiveAuto:false,dateReactivation:'x'}))],
+['veille admin : date lisible par tous',async()=>{await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'public/activite_admin'),{derniere:hier});}); await ok(getDoc(doc(pub,'public/activite_admin')));}],
+['veille admin : l’admin note sa connexion',()=>ok(setDoc(doc(adm,'public/activite_admin'),{derniere:serverTimestamp()}))],
+['veille admin : un membre ne peut pas la changer',()=>non(setDoc(doc(m1,'public/activite_admin'),{derniere:serverTimestamp()}))],
+['veille admin : date choisie à la main refusée',()=>non(setDoc(doc(adm,'public/activite_admin'),{derniere:demain}))],
+['veille admin : autre document public refusé',()=>non(getDoc(doc(pub,'public/autre')))],
 ];
 let ko=0; for(const [n,f] of T){ try{ await f(); console.log('OK   ',n);}catch(e){ko++;console.log('ECHEC',n,e.message.slice(0,120));} }
 console.log(ko?'GLOBAL ECHEC '+ko:'GLOBAL OK '+T.length); await env.cleanup(); process.exit(ko?1:0);

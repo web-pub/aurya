@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-052
+// Projet : Aurya — Version V01-055
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -55,6 +55,18 @@ service cloud.firestore {
         && d.consentementAdmin is bool && d.suppressionDemandee is bool
         && d.get('etatBudget', '') in ['', 'positif', 'negatif', 'vide', 'masque'] && d.vuLe == request.time;
     }
+    // V01-055 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion d'un admin ou du super
+    // admin, lisible par tous (une date, rien d'autre) pour la veille GitHub : sans connexion
+    // admin pendant 6 mois, le site est mis hors ligne (rien n'est supprimé).
+    match /public/{id} {
+      allow get: if id == 'activite_admin';
+      allow list: if false;
+      allow create, update: if estAdmin() && id == 'activite_admin'
+        && request.resource.data.keys().hasOnly(['derniere'])
+        && request.resource.data.derniere == request.time;
+      allow delete: if false;
+    }
+
     match /membres_fiches/{userId} {
       allow read: if estAdmin() || (authOK() && request.auth.uid == userId);
       allow create: if estAdmin() || (authOK() && request.auth.uid == userId && ficheValide()

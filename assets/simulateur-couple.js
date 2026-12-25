@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-054
+// Projet : Aurya — Version V01-055
 // Simulateur de répartition des dépenses du couple. Rien n'est envoyé ni enregistré.
 import { lireMontant, repartir } from './calcul-couple.js';
 import { esc } from './blog-rendu.js';
