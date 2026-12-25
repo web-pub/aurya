@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-055
+// Projet : Aurya — Version V01-056
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -101,14 +101,14 @@ service cloud.firestore {
         && request.resource.data.creeLe == request.time;
       allow update, delete: if false;
     }
-    // Preuve d'acceptation (identifiant « membre_version ») : écrite une fois par le membre lui-même,
+    // Preuve d'acceptation, une par changement de mot de passe (identifiant « membre_version_moment ») : écrite par le membre,
     // jamais modifiable. Elle ne peut partir qu'après la suppression du compte.
     match /chartes_acceptees/{id} {
       allow get: if authOK() && (estAdmin() || id.split('_')[0] == request.auth.uid);
-      allow list: if estAdmin();
+      allow list: if estAdmin() || (authOK() && resource.data.uid == request.auth.uid);
       allow create: if authOK() && request.resource.data.keys().hasOnly(['uid','version','luEtCompris','decideSeul','accepteLe'])
         && request.resource.data.uid == request.auth.uid && request.resource.data.version is int
-        && id == request.auth.uid + '_' + string(request.resource.data.version)
+        && id.matches(request.auth.uid + '_' + string(request.resource.data.version) + '(_[0-9]{1,15})?')
         && exists(/databases/$(database)/documents/charte_versions/$(string(request.resource.data.version)))
         && request.resource.data.luEtCompris == true && request.resource.data.decideSeul == true
         && request.resource.data.accepteLe == request.time;
