@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-051. Script de la page app.html */
+/* Projet : Aurya — Version V01-052. Script de la page app.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let profile = null;
 let items = [];
@@ -37,7 +37,7 @@ async function loadUserDoc(){
 }
 /* Le règlement a changé (point 3 : Hélène voit si le budget est en plus ou en moins).
    Chaque membre le relit et l'accepte ; rien n'est transmis avant. */
-const ROI_VERSION = 2;
+const ROI_VERSION = 3;
 const roiAJour = p => !!p.roiAccepteLe && p.roiVersion === ROI_VERSION;
 /* État du budget prévu, sans aucun montant : positif, negatif, vide, ou masque au choix du membre */
 let etatEnvoye = null;
@@ -69,8 +69,19 @@ function goToLogin(){ window.location.href = "connexion.html"; }
    1) validation du ROI (toujours en premier, avant toute autre chose)
    2) renouvellement du mot de passe si expiré
    3) application normale */
+/* Charte du membre : version en cours et date à laquelle ce membre l'a acceptée */
+let charte = null, charteAccepteeLe = null;
+const charteRef = v => fbDb.collection("chartes_acceptees").doc(currentUser.uid + "_" + v);
+async function lireCharte(){
+  charte = await chargerCharte(fbDb); charteAccepteeLe = null;
+  if(!charte) return;
+  const s = await charteRef(charte.version).get();
+  if(s.exists) charteAccepteeLe = s.data().accepteLe.toDate();
+}
+
 function nextStageAfterProfile(p){
   if(!roiAJour(p)) return "roi";
+  if(charte && !charteAccepteeLe) return "charte";
   if(p.mdpDefaut || motDePasseExpire(p)) return "pwdexpired";
   return "app";
 }
@@ -89,7 +100,7 @@ async function loadAll(){
       .then(snap => { isUserAlsoAdmin = snap.exists; if(appStage==="app") render(); })
       .catch(()=>{});
     let data;
-    try{ data = await loadUserDoc(); }
+    try{ data = await loadUserDoc(); await lireCharte(); }
     catch(e){ console.error("Lecture impossible", e); appStage = "erreur"; render(); return; }
     if(data && data.profile){
       profile = data.profile; items = data.items||[]; projects = data.projects||[]; actuals = data.actuals||{};
@@ -225,7 +236,7 @@ function renderRoi(){
       </div>
       <div class="card">
         <h2 class="display" style="font-size:18px;margin-bottom:10px;">Règlement d'ordre intérieur</h2>
-        ${profile && profile.roiAccepteLe ? `<p class="compte-info ok">Le point 3 a changé. Hélène voit maintenant si votre budget prévu est en plus ou en moins, sans aucun montant, pour pouvoir vous proposer son aide. Vous pouvez masquer cette information dans votre profil.</p>` : ""}
+        ${profile && profile.roiAccepteLe ? `<p class="compte-info ok">Les points 3 à 5 ont changé. Hélène voit maintenant si votre budget prévu est en plus ou en moins, sans aucun montant, pour pouvoir vous proposer son aide. Vous pouvez masquer cette information dans votre profil. Les conseils suivent désormais la charte du membre, présentée juste après.</p>` : ""}
         <div style="max-height:280px;overflow-y:auto;padding-right:6px;margin-bottom:14px;border-bottom:1px solid var(--card-lighter);">
           ${paragraphs}
         </div>
@@ -249,6 +260,48 @@ function attachRoiListeners(){
     saveProfile();
     appStage = nextStageAfterProfile(profile);
     render();
+  });
+}
+
+function renderCharteStage(){
+  return `
+  <div class="center-screen" style="background:radial-gradient(circle at 30% 20%, var(--card-light), var(--bg-deep) 70%);">
+    <div class="onboard-box">
+      <div style="text-align:center;margin-bottom:20px;"><img src="${LOGO_WORDMARK}" alt="Aurya" style="height:56px;" /></div>
+      <div class="card">
+        <h2 class="display" style="font-size:18px;margin-bottom:10px;">Charte du membre</h2>
+        <div tabindex="0" role="region" aria-label="Texte de la charte" style="max-height:340px;overflow-y:auto;padding-right:6px;margin-bottom:14px;border-bottom:1px solid var(--card-lighter);">${renderCharte(charte.texte)}</div>
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+          <input type="checkbox" id="charte-lu" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;" />
+          <span style="font-size:14px;color:var(--muted);">J'ai lu la charte et je comprends qu'un conseil est un avis, pas une vérité absolue.</span>
+        </label>
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:10px;">
+          <input type="checkbox" id="charte-decide" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;" />
+          <span style="font-size:14px;color:var(--muted);">Je prends mes décisions moi-même et j'en suis responsable.</span>
+        </label>
+        <p class="muted" style="font-size:12px;margin:12px 0;">Aurya garde la date de votre accord et la version acceptée, tant que votre compte existe.</p>
+        <p class="compte-info erreur" id="charte-info" role="status" hidden></p>
+        <button class="btn btn-primary" id="btn-charte" style="width:100%;" disabled>Valider la charte</button>
+        <button class="btn btn-ghost" id="charte-sortir" style="width:100%;margin-top:8px;">Se déconnecter</button>
+      </div>
+    </div>
+  </div>`;
+}
+function attachCharteListeners(){
+  const lu = document.getElementById("charte-lu"), decide = document.getElementById("charte-decide"), btn = document.getElementById("btn-charte");
+  const maj = ()=>{ btn.disabled = !(lu.checked && decide.checked); };
+  lu.addEventListener("change", maj); decide.addEventListener("change", maj);
+  document.getElementById("charte-sortir").addEventListener("click", logout);
+  btn.addEventListener("click", async ()=>{
+    btn.disabled = true;
+    try{
+      await charteRef(charte.version).set({ uid: currentUser.uid, version: charte.version, luEtCompris:true, decideSeul:true, accepteLe: firebase.firestore.FieldValue.serverTimestamp() });
+      charteAccepteeLe = new Date();
+      appStage = nextStageAfterProfile(profile); render();
+    }catch(e){
+      console.error(e);
+      const el = document.getElementById("charte-info"); el.textContent = "Votre accord n'a pas pu être enregistré. Réessayez."; el.hidden = false; maj();
+    }
   });
 }
 
@@ -336,6 +389,11 @@ function render(){
   if(appStage === "roi"){
     app.innerHTML = renderRoi();
     attachRoiListeners();
+    return;
+  }
+  if(appStage === "charte"){
+    app.innerHTML = renderCharteStage();
+    attachCharteListeners();
     return;
   }
   if(appStage === "pwdexpired"){
@@ -1754,6 +1812,7 @@ function attachProfilListeners(){
       msgs.forEach(d=> aEffacer.push(d.ref));
       for(const ref of aEffacer) await ref.delete();
       for(const c of ["mots_de_passe","membres_fiches","auryaUsers"]) await fbDb.collection(c).doc(id).delete();
+      for(let v = 1; charte && v <= charte.version; v++) await charteRef(v).delete(); // preuves : effaçables seulement après le compte
       await currentUser.delete();
       goToLogin();
     }catch(e){ info(e.code ? translateAuthError(e.code) : "La suppression n'est pas terminée. Réessayez."); btn.disabled = false; }
@@ -1927,7 +1986,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${situation}</span>
-          <span class="version-tag">V01-051</span>
+          <span class="version-tag">V01-052</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -1974,6 +2033,10 @@ function renderReglementTab(){
       ${paragraphs}
       ${accepteLe? `<p class="muted-dark" style="font-size:12px;margin-top:16px;border-top:1px solid var(--card-lighter);padding-top:12px;">Accepté le ${accepteLe}.</p>` : ""}
     </div>
+    ${charte ? `<h2 class="display" style="font-size:20px;margin:24px 0 16px;">Charte du membre</h2>
+    <div class="card">${renderCharte(charte.texte)}
+      <p class="muted" id="charte-acceptee" style="font-size:12px;margin-top:16px;border-top:1px solid var(--card-lighter);padding-top:12px;">Version ${Number(charte.version)}${charteAccepteeLe ? `, acceptée le ${dateHeureFr(charteAccepteeLe)}` : ""}.</p>
+    </div>` : ""}
   `;
 }
 

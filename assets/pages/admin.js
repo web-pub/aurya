@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-051. Script de la page admin.html */
+/* Projet : Aurya — Version V01-052. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-051</span>
+          <span class="version-tag">V01-052</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -200,22 +200,28 @@ async function migrerFiches(){
     }catch(e){ console.error("Migration", d.id, e.code || e); }
   }
 }
+let charteCourante = null;
+const ligneCharte = m => !charteCourante ? "" : m.charteLe ? `Charte V${Number(charteCourante.version)} acceptée le ${dateHeureFr(m.charteLe)}` : `Charte V${Number(charteCourante.version)} pas encore acceptée`;
 async function loadMembers(){
   membersList = "loading"; render();
   try{
     await migrerFiches();
     // Les fiches n'ont aucun montant ; le budget n'est lu que pour les membres qui l'autorisent.
-    const [fiches, partages] = await Promise.all([
+    const [fiches, partages, accords, ch] = await Promise.all([
       fbDb.collection("membres_fiches").get(),
       fbDb.collection("auryaUsers").where("profile.consentementAdmin","==",true).get(),
+      fbDb.collection("chartes_acceptees").get(),
+      chargerCharte(fbDb),
     ]);
+    charteCourante = ch;
+    const signe = {}; accords.forEach(d=>{ const a = d.data(); if(ch && a.version === ch.version && a.accepteLe) signe[a.uid] = a.accepteLe.toDate(); });
     const objets = x => Array.isArray(x) ? x.filter(o=> o && typeof o==="object") : []; // écrit par le membre : jamais de confiance
     const budgets = {};
     partages.forEach(doc=>{ const d = doc.data(); if(d.profile && d.profile.consentementAdmin === true) budgets[doc.id] = d; });
     const list = [];
     fiches.forEach(doc=>{
       const f = doc.data(), d = budgets[doc.id];
-      list.push({ uid: doc.id, partage: !!d, etat: d ? etatDuBudget(objets(d.items), objets(d.projects)) : f.etatBudget, archived: !!f.archived, vuLe: f.vuLe && f.vuLe.toDate ? +f.vuLe.toDate() : 0,
+      list.push({ uid: doc.id, partage: !!d, charteLe: signe[doc.id] || null, etat: d ? etatDuBudget(objets(d.items), objets(d.projects)) : f.etatBudget, archived: !!f.archived, vuLe: f.vuLe && f.vuLe.toDate ? +f.vuLe.toDate() : 0,
         profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
         items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
     });
@@ -302,6 +308,7 @@ function renderMembres(){
         <strong>${esc(m.profile.prenom||"(sans prénom)")}</strong>${m.archived? ' <span class="muted-dark">(archivé)</span>' : ''}${m.profile.suppressionDemandee? ' <span style="color:var(--coral-soft);">(suppression demandée)</span>' : ''}
         <span class="muted-dark" style="font-size:12px;margin-left:8px;">${esc(m.profile.email||"")}</span>
         <p class="muted-dark" style="font-size:11px;margin:2px 0 0;">${formatDerniereConnexion(m.profile.derniereConnexion)}</p>
+        <p class="muted-dark" style="font-size:11px;margin:2px 0 0;">${ligneCharte(m)}</p>
       </div>
       <div class="member-etat">
         ${pillEtat(m)}
@@ -331,6 +338,7 @@ function renderMemberDetail(m){
       <h2 class="display" style="font-size:20px;">${esc(m.profile.prenom||"(sans prénom)")}</h2>
       <p class="muted-dark" style="font-size:13px;">${esc(m.profile.email||"")}</p>
       <p style="margin-top:8px;">${pillEtat(m)}</p>
+      <p class="muted-dark" style="font-size:12px;margin-top:6px;">${ligneCharte(m)}</p>
       <p class="muted" style="font-size:13px;margin-top:6px;">
         ${m.profile.situation==="couple"? `En couple · ${Number(m.profile.nombreRevenus)||1} revenu${(Number(m.profile.nombreRevenus)||1)>1?'s':''}` : "Célibataire"}
         ${m.profile.aEnfants? ` · ${(Array.isArray(m.profile.enfants)?m.profile.enfants.length:0)} enfant${((Array.isArray(m.profile.enfants)?m.profile.enfants.length:0))>1?'s':''}` : ""}
@@ -515,6 +523,7 @@ function attachMembresListeners(){
         for(const r of refs) await r.delete();
         await fbDb.collection("mots_de_passe").doc(uid).delete();
         await fbDb.collection("auryaUsers").doc(uid).delete();
+        for(let v = 1; charteCourante && v <= charteCourante.version; v++) await fbDb.collection("chartes_acceptees").doc(uid+"_"+v).delete();
         await fbDb.collection("membres_fiches").doc(uid).delete();
         if(!accesSupprime) alert("Données supprimées. L'accès (e-mail et mot de passe) reste à supprimer dans la console Firebase, onglet Authentication.");
         membersList = membersList.filter(x=>x.uid!==uid);
@@ -1254,11 +1263,13 @@ let extraTexts = null; // { histoire, apropos, conseils, roi }
 async function loadSiteContent(){
   siteContent = "loading"; render();
   try{
-    const [histSnap, aproposSnap, roiSnap] = await Promise.all([
+    const [histSnap, aproposSnap, roiSnap, ch] = await Promise.all([
       fbDb.collection("siteContent").doc("histoire").get(),
       fbDb.collection("siteContent").doc("apropos").get(),
       fbDb.collection("siteContent").doc("roi").get(),
+      chargerCharte(fbDb),
     ]);
+    charteCourante = ch;
     siteContent = "pret";
     extraTexts = {
       histoire: (histSnap.exists && histSnap.data().texte) ? histSnap.data().texte : DEFAULT_HISTOIRE,
@@ -1297,6 +1308,15 @@ function renderContenuSite(){
 
     <p id="content-feedback" style="display:none;font-size:13px;margin-bottom:10px;"></p>
     <button class="btn btn-primary" id="btn-save-content">Enregistrer et publier</button>
+
+    <div class="card" style="margin-top:28px;">
+      <h3 class="display" style="font-size:16px;margin-bottom:6px;">Charte du membre</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:10px;">${charteCourante ? `Version ${Number(charteCourante.version)} en vigueur${charteCourante.creeLe && charteCourante.creeLe.toDate ? `, publiée le ${dateHeureFr(charteCourante.creeLe.toDate())}` : ""}. Une nouvelle version est à valider par tous les membres à leur prochaine connexion. Les anciennes versions restent gardées.` : "Aucune charte publiée. Dès la publication, chaque membre la valide à sa prochaine connexion."}</p>
+      <p class="muted" style="font-size:12px;margin-bottom:8px;">Séparez les points par une ligne vide. La première ligne de chaque point sert de titre.</p>
+      <textarea id="c-charte" rows="16" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;">${esc(charteCourante ? charteCourante.texte : DEFAULT_CHARTE)}</textarea>
+      <p class="compte-info erreur" id="charte-feedback" role="status" hidden></p>
+      <button class="btn btn-primary" id="btn-charte-publier" style="margin-top:12px;">Publier la version ${charteCourante ? Number(charteCourante.version)+1 : 1}</button>
+    </div>
   `;
 }
 
@@ -1304,6 +1324,19 @@ function attachContenuSiteListeners(){
   if(siteContent === null){ loadSiteContent(); return; }
   const saveBtn = document.getElementById("btn-save-content");
   if(!saveBtn) return;
+  document.getElementById("btn-charte-publier").addEventListener("click", async (ev)=>{
+    const btn = ev.currentTarget, info = t=>{ const el = document.getElementById("charte-feedback"); el.textContent = t; el.hidden = false; };
+    const texte = document.getElementById("c-charte").value.trim();
+    if(!texte) return info("Le texte est vide.");
+    if(charteCourante && texte === charteCourante.texte) return info("Le texte n'a pas changé.");
+    const version = charteCourante ? charteCourante.version+1 : 1;
+    if(!confirm(`Publier la version ${version} ? Chaque membre devra la valider. Elle ne pourra plus être modifiée.`)) return;
+    btn.disabled = true;
+    try{
+      await fbDb.collection("charte_versions").doc(String(version)).set({ version, texte, creeLe: firebase.firestore.FieldValue.serverTimestamp() });
+      membersList = null; siteContent = null; loadSiteContent();
+    }catch(e){ console.error(e); info("Publication refusée. Rechargez la page, puis réessayez."); btn.disabled = false; }
+  });
   saveBtn.addEventListener("click", async ()=>{
     const feedback = document.getElementById("content-feedback");
     try{

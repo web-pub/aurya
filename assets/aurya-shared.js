@@ -367,6 +367,19 @@ function uid(){ return Math.random().toString(36).slice(2,10); }
 function fmt(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:0,maximumFractionDigits:0})+" €"; }
 function fmtPrecise(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"; }
 function fmtNumberOnly(n){ const v=Number(n)||0; return v.toLocaleString("fr-BE",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+/* Charte du membre : la première ligne de chaque point sert de titre */
+function renderCharte(texte){
+  return String(texte||"").split(/\n\s*\n/).map(b=>{
+    const i = b.indexOf("\n"), titre = i<0 ? "" : b.slice(0,i), corps = i<0 ? b : b.slice(i+1);
+    return `<p style="font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 14px;white-space:pre-line;">${titre?`<strong style="color:var(--cream);">${esc(titre)}</strong>\n`:""}${esc(corps)}</p>`;
+  }).join("");
+}
+const dateHeureFr = d => new Date(d).toLocaleString('fr-BE', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+/* Dernière version publiée de la charte, ou null si aucune ne l'est */
+async function chargerCharte(db){
+  const l = []; (await db.collection("charte_versions").get()).forEach(d=> l.push(d.data()));
+  return l.sort((a,b)=> b.version-a.version)[0] || null;
+}
 /* Jour en Belgique (AAAA-MM-JJ). Un conseil daté paraît tout seul ce jour-là. */
 function jourBruxelles(){ return new Date().toLocaleDateString('sv-SE', { timeZone:'Europe/Brussels' }); }
 function conseilParu(c){ return !c.dateParution || String(c.dateParution) <= jourBruxelles(); }
