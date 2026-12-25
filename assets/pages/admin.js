@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-052. Script de la page admin.html */
+/* Projet : Aurya — Version V01-053. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-052</span>
+          <span class="version-tag">V01-053</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -1330,7 +1330,10 @@ function attachContenuSiteListeners(){
     if(!texte) return info("Le texte est vide.");
     if(charteCourante && texte === charteCourante.texte) return info("Le texte n'a pas changé.");
     const version = charteCourante ? charteCourante.version+1 : 1;
-    if(!confirm(`Publier la version ${version} ? Chaque membre devra la valider. Elle ne pourra plus être modifiée.`)) return;
+    if(btn.dataset.sur !== texte){ // confirmation dans la page : un second clic, sur le même texte
+      btn.dataset.sur = texte; btn.textContent = `Confirmer la version ${version}`;
+      return info(`Chaque membre devra valider la version ${version}. Elle ne pourra plus être modifiée. Cliquez encore une fois pour confirmer.`);
+    }
     btn.disabled = true;
     try{
       await fbDb.collection("charte_versions").doc(String(version)).set({ version, texte, creeLe: firebase.firestore.FieldValue.serverTimestamp() });

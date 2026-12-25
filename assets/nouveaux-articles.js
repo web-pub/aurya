@@ -1,4 +1,4 @@
-// Projet : Aurya — Version V01-052
+// Projet : Aurya — Version V01-053
 // Articles préparés, ajoutés depuis l'onglet Blog de l'administration.
 export const ARTICLES_DEPART = [
 // Conseils déjà publiés sur le site depuis septembre 2026, relus et complétés.
