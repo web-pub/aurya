@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-055. Script de la page contact.html */
+/* Projet : Aurya — Version V01-056. Script de la page contact.html */
 document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("contact");
 document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
 document.getElementById("year").textContent = new Date().getFullYear();

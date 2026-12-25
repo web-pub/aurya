@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-055. Script de la page admin.html */
+/* Projet : Aurya — Version V01-056. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -47,7 +47,7 @@ async function loadAll(){
     }catch(e){ console.error(e); isAdmin = isSuper = false; }
     appStage = isAdmin ? "app" : "denied";
     if(isAdmin) purgerFormulaires();
-    // V01-055 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
+    // V01-056 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
     if(isAdmin) fbDb.collection("public").doc("activite_admin").set({ derniere: firebase.firestore.FieldValue.serverTimestamp() }).catch(()=>{});
     render();
   });
@@ -137,7 +137,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-055</span>
+          <span class="version-tag">V01-056</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -216,7 +216,7 @@ async function loadMembers(){
       chargerCharte(fbDb),
     ]);
     charteCourante = ch;
-    const signe = {}; accords.forEach(d=>{ const a = d.data(); if(ch && a.version === ch.version && a.accepteLe) signe[a.uid] = a.accepteLe.toDate(); });
+    const signe = {}; accords.forEach(d=>{ const a = d.data(); if(ch && a.version === ch.version && a.accepteLe){ const le = a.accepteLe.toDate(); if(!signe[a.uid] || le > signe[a.uid]) signe[a.uid] = le; } });
     const objets = x => Array.isArray(x) ? x.filter(o=> o && typeof o==="object") : []; // écrit par le membre : jamais de confiance
     const budgets = {};
     partages.forEach(doc=>{ const d = doc.data(); if(d.profile && d.profile.consentementAdmin === true) budgets[doc.id] = d; });
@@ -227,7 +227,7 @@ async function loadMembers(){
         profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
         items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
     });
-    // RÈGLE FIXE D'HÉLÈNE (V01-055, tous ses sites) : un membre sans connexion depuis 3 mois
+    // RÈGLE FIXE D'HÉLÈNE (V01-056, tous ses sites) : un membre sans connexion depuis 3 mois
     // est archivé automatiquement (jamais un admin ni le super admin, qui n'ont pas de fiche ici).
     // Archivage seulement, jamais de suppression. Sans aucune date connue : on ne touche à rien.
     const limite = new Date(); limite.setMonth(limite.getMonth() - 3);
@@ -540,7 +540,7 @@ function attachMembresListeners(){
         for(const r of refs) await r.delete();
         await fbDb.collection("mots_de_passe").doc(uid).delete();
         await fbDb.collection("auryaUsers").doc(uid).delete();
-        for(let v = 1; charteCourante && v <= charteCourante.version; v++) await fbDb.collection("chartes_acceptees").doc(uid+"_"+v).delete();
+        for(const a of await accordsCharte(fbDb, uid)) await a.ref.delete();
         await fbDb.collection("membres_fiches").doc(uid).delete();
         if(!accesSupprime) alert("Données supprimées. L'accès (e-mail et mot de passe) reste à supprimer dans la console Firebase, onglet Authentication.");
         membersList = membersList.filter(x=>x.uid!==uid);
@@ -1328,7 +1328,7 @@ function renderContenuSite(){
 
     <div class="card" style="margin-top:28px;">
       <h3 class="display" style="font-size:16px;margin-bottom:6px;">Charte du membre</h3>
-      <p class="muted" style="font-size:14px;margin-bottom:10px;">${charteCourante ? `Version ${Number(charteCourante.version)} en vigueur${charteCourante.creeLe && charteCourante.creeLe.toDate ? `, publiée le ${dateHeureFr(charteCourante.creeLe.toDate())}` : ""}. Une nouvelle version est à valider par tous les membres à leur prochaine connexion. Les anciennes versions restent gardées.` : "Aucune charte publiée. Dès la publication, chaque membre la valide à sa prochaine connexion."}</p>
+      <p class="muted" style="font-size:14px;margin-bottom:10px;">${charteCourante ? `Version ${Number(charteCourante.version)} en vigueur${charteCourante.creeLe && charteCourante.creeLe.toDate ? `, publiée le ${dateHeureFr(charteCourante.creeLe.toDate())}` : ""}. Chaque membre la valide à chaque changement de mot de passe, donc au moins une fois par trimestre. Une nouvelle version est à valider dès la prochaine connexion. Les anciennes versions restent gardées.` : "Aucune charte publiée. Dès la publication, chaque membre la valide à sa prochaine connexion."}</p>
       <p class="muted" style="font-size:12px;margin-bottom:8px;">Séparez les points par une ligne vide. La première ligne de chaque point sert de titre.</p>
       <textarea id="c-charte" rows="16" style="width:100%;background:var(--bg-deep);border:1px solid var(--card-lighter);color:var(--cream);border-radius:12px;padding:10px 12px;font-family:'Inter';font-size:14px;">${esc(charteCourante ? charteCourante.texte : DEFAULT_CHARTE)}</textarea>
       <p class="compte-info erreur" id="charte-feedback" role="status" hidden></p>

@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-055. Script de la page app.html */
+/* Projet : Aurya — Version V01-056. Script de la page app.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let profile = null;
 let items = [];
@@ -71,18 +71,21 @@ function goToLogin(){ window.location.href = "connexion.html"; }
    3) application normale */
 /* Charte du membre : version en cours et date à laquelle ce membre l'a acceptée */
 let charte = null, charteAccepteeLe = null;
-const charteRef = v => fbDb.collection("chartes_acceptees").doc(currentUser.uid + "_" + v);
 async function lireCharte(){
   charte = await chargerCharte(fbDb); charteAccepteeLe = null;
   if(!charte) return;
-  const s = await charteRef(charte.version).get();
-  if(s.exists) charteAccepteeLe = s.data().accepteLe.toDate();
+  const l = (await accordsCharte(fbDb, currentUser.uid)).filter(a=> a.version === charte.version).map(a=> +a.le);
+  if(l.length) charteAccepteeLe = new Date(Math.max(...l));
 }
+/* La charte se valide à chaque changement de mot de passe, donc au moins chaque trimestre (règle d'Hélène).
+   Dix minutes de marge : l'accord est écrit juste avant le nouveau mot de passe. */
+const charteAJour = p => !charte || (!!charteAccepteeLe && !(+charteAccepteeLe < new Date(p.pwdChangedAt||0) - 600000));
+const accordRecent = ()=> !!charteAccepteeLe && Date.now() - charteAccepteeLe < 600000;
 
 function nextStageAfterProfile(p){
   if(!roiAJour(p)) return "roi";
-  if(charte && !charteAccepteeLe) return "charte";
-  if(p.mdpDefaut || motDePasseExpire(p)) return "pwdexpired";
+  if(p.mdpDefaut || motDePasseExpire(p)) return "pwdexpired"; // la charte est affichée sur ce même écran
+  if(!charteAJour(p)) return "charte"; // nouvelle version, ou mot de passe changé ailleurs (profil, e-mail)
   return "app";
 }
 
@@ -263,14 +266,11 @@ function attachRoiListeners(){
   });
 }
 
-function renderCharteStage(){
+/* Texte de la charte et les deux cases à cocher */
+function blocCharte(){
   return `
-  <div class="center-screen" style="background:radial-gradient(circle at 30% 20%, var(--card-light), var(--bg-deep) 70%);">
-    <div class="onboard-box">
-      <div style="text-align:center;margin-bottom:20px;"><img src="${LOGO_WORDMARK}" alt="Aurya" style="height:56px;" /></div>
-      <div class="card">
-        <h2 class="display" style="font-size:18px;margin-bottom:10px;">Charte du membre</h2>
         <div tabindex="0" role="region" aria-label="Texte de la charte" style="max-height:340px;overflow-y:auto;padding-right:6px;margin-bottom:14px;border-bottom:1px solid var(--card-lighter);">${renderCharte(charte.texte)}</div>
+        ${charteAccepteeLe ? `<p class="muted" id="charte-deja" style="font-size:13px;margin:0 0 12px;">Dernière validation : le ${dateHeureFr(charteAccepteeLe)}. Merci de la relire et de la valider à nouveau.</p>` : ""}
         <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
           <input type="checkbox" id="charte-lu" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;" />
           <span style="font-size:14px;color:var(--muted);">J'ai lu la charte et je comprends qu'un conseil est un avis, pas une vérité absolue.</span>
@@ -279,7 +279,22 @@ function renderCharteStage(){
           <input type="checkbox" id="charte-decide" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;" />
           <span style="font-size:14px;color:var(--muted);">Je prends mes décisions moi-même et j'en suis responsable.</span>
         </label>
-        <p class="muted" style="font-size:12px;margin:12px 0;">Aurya garde la date de votre accord et la version acceptée, tant que votre compte existe.</p>
+        <p class="muted" style="font-size:12px;margin:12px 0;">La charte se valide à chaque changement de mot de passe. Aurya garde la date de vos accords et la version acceptée, tant que votre compte existe.</p>`;
+}
+const charteCochee = ()=> !charte || (document.getElementById("charte-lu").checked && document.getElementById("charte-decide").checked);
+async function accepterCharte(){
+  if(!charte || accordRecent()) return; // second essai après une erreur : un seul accord suffit
+  await fbDb.collection("chartes_acceptees").doc(`${currentUser.uid}_${charte.version}_${Date.now()}`).set({ uid: currentUser.uid, version: charte.version, luEtCompris:true, decideSeul:true, accepteLe: firebase.firestore.FieldValue.serverTimestamp() });
+  charteAccepteeLe = new Date();
+}
+function renderCharteStage(){
+  return `
+  <div class="center-screen" style="background:radial-gradient(circle at 30% 20%, var(--card-light), var(--bg-deep) 70%);">
+    <div class="onboard-box">
+      <div style="text-align:center;margin-bottom:20px;"><img src="${LOGO_WORDMARK}" alt="Aurya" style="height:56px;" /></div>
+      <div class="card">
+        <h2 class="display" style="font-size:18px;margin-bottom:10px;">Charte du membre</h2>
+        ${blocCharte()}
         <p class="compte-info erreur" id="charte-info" role="status" hidden></p>
         <button class="btn btn-primary" id="btn-charte" style="width:100%;" disabled>Valider la charte</button>
         <button class="btn btn-ghost" id="charte-sortir" style="width:100%;margin-top:8px;">Se déconnecter</button>
@@ -289,14 +304,13 @@ function renderCharteStage(){
 }
 function attachCharteListeners(){
   const lu = document.getElementById("charte-lu"), decide = document.getElementById("charte-decide"), btn = document.getElementById("btn-charte");
-  const maj = ()=>{ btn.disabled = !(lu.checked && decide.checked); };
+  const maj = ()=>{ btn.disabled = !charteCochee(); };
   lu.addEventListener("change", maj); decide.addEventListener("change", maj);
   document.getElementById("charte-sortir").addEventListener("click", logout);
   btn.addEventListener("click", async ()=>{
     btn.disabled = true;
     try{
-      await charteRef(charte.version).set({ uid: currentUser.uid, version: charte.version, luEtCompris:true, decideSeul:true, accepteLe: firebase.firestore.FieldValue.serverTimestamp() });
-      charteAccepteeLe = new Date();
+      await accepterCharte();
       appStage = nextStageAfterProfile(profile); render();
     }catch(e){
       console.error(e);
@@ -323,7 +337,8 @@ function renderPwdExpired(){
         <div class="field"><span>Nouveau mot de passe (10 caractères minimum)</span>
           <div class="pwd-field"><input id="pwd-new" type="password" autocomplete="new-password" /><button type="button" class="pwd-toggle" data-toggle-target="pwd-new"></button></div>
         </div>
-        <p id="pwd-feedback" style="display:none;font-size:13px;margin-top:8px;"></p>
+        ${charte ? `<h2 class="display" style="font-size:18px;margin:24px 0 10px;">Charte du membre</h2>${blocCharte()}` : ""}
+        <p id="pwd-feedback" role="status" style="display:none;font-size:13px;margin-top:8px;"></p>
         <div style="height:14px;"></div>
         <button class="btn btn-primary" id="btn-change-pwd" style="width:100%;">Mettre à jour et continuer →</button>
         <button class="btn btn-ghost" id="btn-switch-profile" style="width:100%;margin-top:8px;">Se déconnecter</button>
@@ -347,6 +362,18 @@ function attachPwdExpiredListeners(){
     feedback.style.display = "none";
     if(!oldPwd || newPwd.length < PWD_MIN){
       feedback.textContent = "Indiquez votre mot de passe actuel et un nouveau mot de passe d'au moins 10 caractères.";
+      feedback.style.color = "var(--coral)"; feedback.style.display = "block";
+      return;
+    }
+    if(!charteCochee()){
+      feedback.textContent = "Cochez les deux cases de la charte pour continuer.";
+      feedback.style.color = "var(--coral)"; feedback.style.display = "block";
+      return;
+    }
+    try{ await accepterCharte(); }
+    catch(e){
+      console.error(e);
+      feedback.textContent = "Votre accord n'a pas pu être enregistré. Votre mot de passe n'a pas changé. Réessayez.";
       feedback.style.color = "var(--coral)"; feedback.style.display = "block";
       return;
     }
@@ -1811,8 +1838,9 @@ function attachProfilListeners(){
       const id = currentUser.uid, msgs = await fbDb.collection("chats").doc(id).collection("messages").get(), aEffacer = [];
       msgs.forEach(d=> aEffacer.push(d.ref));
       for(const ref of aEffacer) await ref.delete();
+      const accords = await accordsCharte(fbDb, id);
       for(const c of ["mots_de_passe","membres_fiches","auryaUsers"]) await fbDb.collection(c).doc(id).delete();
-      for(let v = 1; charte && v <= charte.version; v++) await charteRef(v).delete(); // preuves : effaçables seulement après le compte
+      for(const a of accords) await a.ref.delete(); // preuves : effaçables seulement après le compte
       await currentUser.delete();
       goToLogin();
     }catch(e){ info(e.code ? translateAuthError(e.code) : "La suppression n'est pas terminée. Réessayez."); btn.disabled = false; }
@@ -1837,6 +1865,7 @@ function attachProfilListeners(){
     }
     try{
       await doChangePassword(oldPwd, newPwd);
+      if(!charteAJour(profile)){ appStage = "charte"; render(); return; } // nouveau mot de passe : charte à valider
       document.getElementById("pwd-current").value = "";
       document.getElementById("pwd-new").value = "";
       feedback.textContent = "Mot de passe mis à jour. Prochain renouvellement dans 3 mois.";
@@ -1986,7 +2015,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${situation}</span>
-          <span class="version-tag">V01-055</span>
+          <span class="version-tag">V01-056</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">

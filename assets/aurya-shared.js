@@ -375,6 +375,11 @@ function renderCharte(texte){
   }).join("");
 }
 const dateHeureFr = d => new Date(d).toLocaleString('fr-BE', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+/* Accords d'un membre sur la charte, tous gardés */
+async function accordsCharte(db, uid){
+  const l = []; (await db.collection("chartes_acceptees").where("uid","==",uid).get()).forEach(d=> l.push({ ref:d.ref, version:d.data().version, le:d.data().accepteLe.toDate() }));
+  return l;
+}
 /* Dernière version publiée de la charte, ou null si aucune ne l'est */
 async function chargerCharte(db){
   const l = []; (await db.collection("charte_versions").get()).forEach(d=> l.push(d.data()));

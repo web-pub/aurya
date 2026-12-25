@@ -1,5 +1,5 @@
 // ==========================================================================
-// Projet : Aurya — Version V01-055
+// Projet : Aurya — Version V01-056
 // Mise en forme des articles du blog. Module partagé : navigateur (onglet Blog
 // de l'administration) et script GitHub qui fabrique les pages (scripts/).
 // Tout texte venant de la base est échappé. Seuls les liens internes écrits

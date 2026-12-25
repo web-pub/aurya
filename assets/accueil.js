@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-055. Accueil : factures annuelles divisées par 12, calculées sur l'appareil. */
+/* Projet : Aurya — Version V01-056. Accueil : factures annuelles divisées par 12, calculées sur l'appareil. */
 (function(){
   const f = document.getElementById("douzieme"), total = document.getElementById("douzieme-total");
   const champs = [...f.querySelectorAll("input")];
