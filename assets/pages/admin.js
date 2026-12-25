@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-053. Script de la page admin.html */
+/* Projet : Aurya — Version V01-054. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -135,7 +135,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-053</span>
+          <span class="version-tag">V01-054</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -224,6 +224,21 @@ async function loadMembers(){
       list.push({ uid: doc.id, partage: !!d, charteLe: signe[doc.id] || null, etat: d ? etatDuBudget(objets(d.items), objets(d.projects)) : f.etatBudget, archived: !!f.archived, vuLe: f.vuLe && f.vuLe.toDate ? +f.vuLe.toDate() : 0,
         profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
         items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
+    });
+    // RÈGLE FIXE D'HÉLÈNE (V01-054, tous ses sites) : un membre sans connexion depuis 3 mois
+    // est archivé automatiquement (jamais un admin ni le super admin, qui n'ont pas de fiche ici).
+    // Archivage seulement, jamais de suppression. Sans aucune date connue : on ne touche à rien.
+    const limite = new Date(); limite.setMonth(limite.getMonth() - 3);
+    const versMs = v => !v ? 0 : (v.toDate ? +v.toDate() : (isNaN(Date.parse(v)) ? 0 : Date.parse(v)));
+    fiches.forEach(doc=>{
+      const f = doc.data(), m = list.find(x=> x.uid === doc.id);
+      if(!m || m.archived || String(f.prenom||"") === "Hexelya") return;
+      const trace = Math.max(versMs(f.vuLe), versMs(f.derniereConnexion), versMs(f.dateReactivation));
+      if(trace > 0 && trace < +limite){
+        const champs = { archived:true, archiveAuto:true, dateArchivage:new Date().toISOString(), motifArchivage:"Aucune connexion depuis 3 mois (archivage automatique)" };
+        Object.assign(m, { archived:true, archiveAuto:true });
+        fbDb.collection("membres_fiches").doc(doc.id).update(champs).catch(e=>console.error("Archivage automatique impossible :", e));
+      }
     });
     membersList = list;
   }catch(e){ console.error(e); membersList = []; }
@@ -440,7 +455,7 @@ function attachMembresListeners(){
     document.getElementById("btn-back-members").addEventListener("click", ()=>{ selectedMember=null; chatMessages=null; render(); });
     document.getElementById("btn-toggle-archive-member").addEventListener("click", async ()=>{
       const nouveauStatut = !selectedMember.archived;
-      await fbDb.collection("membres_fiches").doc(selectedMember.uid).update({ archived: nouveauStatut }).catch(e=>console.error(e));
+      await fbDb.collection("membres_fiches").doc(selectedMember.uid).update(nouveauStatut ? { archived: true } : { archived: false, archiveAuto: false, dateReactivation: new Date().toISOString() }).catch(e=>console.error(e));
       selectedMember = { ...selectedMember, archived: nouveauStatut };
       membersList = membersList.map(m=> m.uid===selectedMember.uid? {...m, archived: nouveauStatut} : m);
       render();
