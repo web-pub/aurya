@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-057. Script de la page admin.html */
+/* Projet : Aurya — Version V01-058. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -47,7 +47,7 @@ async function loadAll(){
     }catch(e){ console.error(e); isAdmin = isSuper = false; }
     appStage = isAdmin ? "app" : "denied";
     if(isAdmin) purgerFormulaires();
-    // V01-057 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
+    // V01-058 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
     if(isAdmin) fbDb.collection("public").doc("activite_admin").set({ derniere: firebase.firestore.FieldValue.serverTimestamp() }).catch(()=>{});
     render();
   });
@@ -112,7 +112,7 @@ function renderShell(){
     {id:"livreor", label:"Livre d'or"},
     {id:"blog", label:"Blog"},
     {id:"conseils", label:"Conseils"},
-    ...(isSuper ? [{id:"motsdepasse", label:"Mots de passe"}, {id:"admins", label:"Comptes admin"}] : []),
+    ...(isSuper ? [{id:"motsdepasse", label:"Mots de passe"}, {id:"admins", label:"Comptes admin"}, {id:"stats", label:"Statistiques"}] : []),
     {id:"ajouter", label:"Ajouter un membre"},
     {id:"contenu", label:"Contenu du site"},
   ];
@@ -126,6 +126,7 @@ function renderShell(){
   else if(adminTab==="conseils") content = renderConseilsAdmin();
   else if(adminTab==="motsdepasse" && isSuper) content = renderMotsDePasse();
   else if(adminTab==="admins" && isSuper) content = renderAdmins();
+  else if(adminTab==="stats" && isSuper) content = renderStats();
   else if(adminTab==="ajouter") content = renderAjouterMembre();
   else if(adminTab==="contenu") content = renderContenuSite();
 
@@ -137,7 +138,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-057</span>
+          <span class="version-tag">V01-058</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -181,6 +182,7 @@ function attachShellListeners(){
   if(adminTab==="conseils") attachConseilsAdminListeners();
   if(adminTab==="motsdepasse" && isSuper) attachMotsDePasseListeners();
   if(adminTab==="admins" && isSuper) attachAdminsListeners();
+  if(adminTab==="stats" && isSuper) document.getElementById("stats-periode")?.addEventListener("change", e=>{ statsJours = Number(e.target.value); statsVues = null; render(); });
   if(adminTab==="ajouter") attachAjouterMembreListeners();
   if(adminTab==="contenu") attachContenuSiteListeners();
 }
@@ -227,7 +229,7 @@ async function loadMembers(){
         profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
         items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
     });
-    // RÈGLE FIXE D'HÉLÈNE (V01-057, tous ses sites) : un membre sans connexion depuis 3 mois
+    // RÈGLE FIXE D'HÉLÈNE (V01-058, tous ses sites) : un membre sans connexion depuis 3 mois
     // est archivé automatiquement (jamais un admin ni le super admin, qui n'ont pas de fiche ici).
     // Archivage seulement, jamais de suppression. Sans aucune date connue : on ne touche à rien.
     const limite = new Date(); limite.setMonth(limite.getMonth() - 3);
@@ -584,6 +586,39 @@ function renderInactifsBlock(){
   return `<div class="card dashed" style="margin-bottom:16px;"><h3 class="display" style="font-size:15px;margin-bottom:6px;">Sans connexion depuis plus d'un an (${l.length})</h3>
     <p class="muted" style="font-size:14px;margin:0 0 10px;">Durée de conservation dépassée : ces comptes sont à supprimer.</p>
     ${l.map(m=>`<div class="between" style="margin-bottom:8px;"><span style="font-size:14px;">${esc(m.profile.prenom||"(sans prénom)")} <span class="muted">${esc(m.profile.email||"")}</span></span><button class="btn btn-ghost" data-valider-suppression="${esc(m.uid)}">Supprimer</button></div>`).join("")}</div>`;
+}
+
+/* ---------------------------------- STATISTIQUES : compteur sans cookie (assets/compteur.js) ---------------------------------- */
+let statsJours = 30, statsVues = null;
+const STATS_NOMS = { "p-index":"Accueil", "p-404":"Page introuvable (404)", "s-google":"Google", "s-autre-moteur":"Autre moteur de recherche", "s-facebook":"Facebook", "s-instagram":"Instagram", "s-autre-site":"Autre site", "s-direct":"Accès direct (lien, favori)" };
+async function loadStats(){
+  statsVues = "loading";
+  const debut = new Date(Date.now() - (statsJours-1)*86400000).toLocaleDateString('sv-SE', { timeZone:'Europe/Brussels' });
+  try{
+    const l = []; (await fbDb.collection("stats_vues").where("jour",">=",debut).get()).forEach(d=> l.push(d.data()));
+    statsVues = l;
+  }catch(e){ console.error(e); statsVues = "erreur"; }
+  render();
+}
+function statsTableau(titre, lignes){
+  const total = lignes.reduce((s,x)=> s+x[1], 0);
+  return `<div class="card" style="margin-bottom:16px;"><h3 class="display" style="font-size:15px;margin-bottom:10px;">${titre} (${total})</h3>
+    ${lignes.map(([nom,n])=>`<div class="between" style="font-size:14px;margin-bottom:6px;"><span>${esc(nom)}</span><span class="muted">${n} · ${Math.round(n/total*100)} %</span></div>`).join("") || `<p class="muted" style="font-size:14px;margin:0;">Pas encore de chiffres.</p>`}</div>`;
+}
+function renderStats(){
+  if(statsVues === null) loadStats();
+  if(statsVues === "loading") return "";
+  if(statsVues === "erreur") return `<p class="compte-info erreur">Statistiques indisponibles pour le moment.</p>`;
+  const somme = (debut, champ)=>{
+    const o = {}; statsVues.filter(v=> String(v.cle).startsWith(debut)).forEach(v=> o[v[champ]] = (o[v[champ]]||0) + Number(v.n||0));
+    return Object.entries(o);
+  };
+  const nom = c => STATS_NOMS[c] || (c.startsWith("p-blog-") ? "Article : " + c.slice(7) : c.slice(2)).replace(/-/g," ");
+  const parVues = debut => somme(debut,"cle").sort((a,b)=> b[1]-a[1]).map(([c,n])=> [nom(c), n]);
+  return `<div class="field" style="max-width:260px;margin-bottom:16px;"><span>Période</span><select id="stats-periode">${[7,30,90].map(j=>`<option value="${j}" ${j===statsJours?"selected":""}>${j} derniers jours</option>`).join("")}</select></div>
+    ${statsTableau("Pages vues", parVues("p-"))}
+    ${statsTableau("Arrivées sur le site", parVues("s-"))}
+    ${statsTableau("Vues par jour", somme("p-","jour").sort((a,b)=> a[0]<b[0]?1:-1).map(([j,n])=> [j.split("-").reverse().join("/"), n]))}`;
 }
 
 /* ---------------------------------- DEMANDES ---------------------------------- */

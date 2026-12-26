@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-057. Script de la page livre-or.html */
+/* Projet : Aurya — Version V01-058. Script de la page livre-or.html */
 document.getElementById("site-topbar-mount").innerHTML = renderSiteTopbar("livre-or");
 document.getElementById("hl-badge").innerHTML = LOGO_HL_BADGE;
 document.getElementById("year").textContent = new Date().getFullYear();

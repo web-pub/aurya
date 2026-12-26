@@ -1,5 +1,5 @@
 // ==========================================================================
-// Projet : Aurya — Version V01-057
+// Projet : Aurya — Version V01-058
 // Mise en forme des articles du blog. Module partagé : navigateur (onglet Blog
 // de l'administration) et script GitHub qui fabrique les pages (scripts/).
 // Tout texte venant de la base est échappé. Seuls les liens internes écrits
@@ -102,7 +102,7 @@ ${corpsHtml(a.contenu)}
   <p class="article-avert">Les informations et conseils proposés par Aurya ont un caractère informatif et pédagogique. Ils ne constituent pas une consultation financière, comptable, fiscale ou juridique réglementée et ne garantissent aucun résultat. Chaque situation étant différente, il appartient au lecteur d'apprécier la pertinence des conseils au regard de sa situation personnelle et, si nécessaire, de consulter un professionnel compétent. La responsabilité de l'auteure ne peut être engagée du seul fait de l'application de ces conseils, dans les limites prévues par la législation applicable.${a.theme === 'enfants' ? ' Si tu es mineur, parle de tes décisions financières avec un parent, un représentant légal ou un adulte de confiance.' : ''}</p>
 </article>
 <div class="card article-appel">
-  <p>${a.theme === 'enfants' ? 'Envie de suivre ton budget ? Ton compte Aurya est possible dès 16 ans.' : 'Envie de faire le point sur votre budget ?'}</p>
+  <p>${a.theme === 'enfants' ? 'Envie de suivre ton budget ? Ton compte Aurya est possible dès 16 ans, avec l\'accord d\'un parent.' : 'Envie de faire le point sur votre budget ?'}</p>
   <a href="connexion.html#creer-compte" class="btn btn-primary">Créer mon compte</a>
   <a href="simulateur-couple.html" class="btn btn-ghost">Simulateur couple</a>
   <a href="reservation.html" class="btn btn-ghost">Réserver un rendez-vous</a>
