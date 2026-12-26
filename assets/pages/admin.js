@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-056. Script de la page admin.html */
+/* Projet : Aurya — Version V01-057. Script de la page admin.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let fbAuth = null, fbDb = null, currentUser = null, isAdmin = false, isSuper = false;
 let appStage = "loading"; // loading | denied | app
@@ -47,7 +47,7 @@ async function loadAll(){
     }catch(e){ console.error(e); isAdmin = isSuper = false; }
     appStage = isAdmin ? "app" : "denied";
     if(isAdmin) purgerFormulaires();
-    // V01-056 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
+    // V01-057 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
     if(isAdmin) fbDb.collection("public").doc("activite_admin").set({ derniere: firebase.firestore.FieldValue.serverTimestamp() }).catch(()=>{});
     render();
   });
@@ -137,7 +137,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${isSuper? "Super Admin" : "Admin"}</span>
-          <span class="version-tag">V01-056</span>
+          <span class="version-tag">V01-057</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -227,7 +227,7 @@ async function loadMembers(){
         profile: { ...(d ? d.profile : {}), prenom:f.prenom, email:f.email, derniereConnexion:f.derniereConnexion, suppressionDemandee:f.suppressionDemandee, consentementAdmin: !!d },
         items: d ? objets(d.items) : [], projects: d ? objets(d.projects) : [] });
     });
-    // RÈGLE FIXE D'HÉLÈNE (V01-056, tous ses sites) : un membre sans connexion depuis 3 mois
+    // RÈGLE FIXE D'HÉLÈNE (V01-057, tous ses sites) : un membre sans connexion depuis 3 mois
     // est archivé automatiquement (jamais un admin ni le super admin, qui n'ont pas de fiche ici).
     // Archivage seulement, jamais de suppression. Sans aucune date connue : on ne touche à rien.
     const limite = new Date(); limite.setMonth(limite.getMonth() - 3);

@@ -13,7 +13,7 @@ const DEFAULT_ROI = `En utilisant Aurya, vous acceptez le présent règlement d'
 
 6. Pour la sécurité de vos données, votre mot de passe change chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre).
 
-7. Vous pouvez supprimer votre compte et vos données vous-même, depuis votre profil. Un compte sans aucune connexion pendant 1 an est supprimé. Tant que vous vous connectez, vos données restent.
+7. Vous pouvez supprimer votre compte et vos données vous-même, depuis votre profil. Après 3 mois sans connexion, votre compte est archivé : rien n'est effacé. Après 1 an sans connexion, il est supprimé, avec vos données (RGPD). Tant que vous vous connectez, vos données restent.
 
 8. Hélène se réserve le droit de suspendre un accès en cas d'usage abusif du service.`;
 

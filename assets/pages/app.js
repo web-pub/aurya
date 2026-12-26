@@ -1,4 +1,4 @@
-/* Projet : Aurya — Version V01-056. Script de la page app.html */
+/* Projet : Aurya — Version V01-057. Script de la page app.html */
 /* ---------------------------------- STATE ---------------------------------- */
 let profile = null;
 let items = [];
@@ -37,7 +37,7 @@ async function loadUserDoc(){
 }
 /* Le règlement a changé (point 3 : Hélène voit si le budget est en plus ou en moins).
    Chaque membre le relit et l'accepte ; rien n'est transmis avant. */
-const ROI_VERSION = 3;
+const ROI_VERSION = 4;
 const roiAJour = p => !!p.roiAccepteLe && p.roiVersion === ROI_VERSION;
 /* État du budget prévu, sans aucun montant : positif, negatif, vide, ou masque au choix du membre */
 let etatEnvoye = null;
@@ -239,7 +239,7 @@ function renderRoi(){
       </div>
       <div class="card">
         <h2 class="display" style="font-size:18px;margin-bottom:10px;">Règlement d'ordre intérieur</h2>
-        ${profile && profile.roiAccepteLe ? `<p class="compte-info ok">Les points 3 à 5 ont changé. Hélène voit maintenant si votre budget prévu est en plus ou en moins, sans aucun montant, pour pouvoir vous proposer son aide. Vous pouvez masquer cette information dans votre profil. Les conseils suivent désormais la charte du membre, présentée juste après.</p>` : ""}
+        ${profile && profile.roiAccepteLe ? `<p class="compte-info ok">Les points 3, 4, 5 et 7 ont changé. Hélène voit maintenant si votre budget prévu est en plus ou en moins, sans aucun montant, pour pouvoir vous proposer son aide. Vous pouvez masquer cette information dans votre profil. Les conseils suivent désormais la charte du membre, présentée juste après. Un compte sans connexion est archivé après 3 mois, puis supprimé après 1 an.</p>` : ""}
         <div style="max-height:280px;overflow-y:auto;padding-right:6px;margin-bottom:14px;border-bottom:1px solid var(--card-lighter);">
           ${paragraphs}
         </div>
@@ -2015,7 +2015,7 @@ function renderShell(){
         <span class="brand-slogan">Chaque euro trouve sa place.</span>
         <div class="status-row">
           <span class="status-badge">${situation}</span>
-          <span class="version-tag">V01-056</span>
+          <span class="version-tag">V01-057</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
